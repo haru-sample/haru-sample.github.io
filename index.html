@@ -297,7 +297,7 @@ footer .note{max-width:720px;line-height:1.9}
 footer .logo{font-size:16px;color:var(--ink)}
 
 
-/* ================= LIGHT THEME (?theme=light) ================= */
+/* ================= LIGHT THEME (default; ?theme=dark for dark) ================= */
 html.light{--bg:#f5f2ec;--bg2:#ebe6de;--ink:#18171b;--sub:#5f5a53;--mute:#8a847b;--line:rgba(24,23,27,.12);--pink:#f0336f;--pink2:#e0245f}
 html.light body{background:var(--bg)}
 html.light #bg3d{filter:saturate(1.4)}
@@ -337,8 +337,8 @@ html.anim [data-in]{opacity:0}
   .btn-main::before,.svc::before,.browser,.card .frame video{transition:none}
 }
 </style>
-<script>/* light theme preview: ?theme=light (kept within the tab) */
-(function(){var l=/[?&]theme=light\b/.test(location.search),d=/[?&]theme=dark\b/.test(location.search);try{if(l)sessionStorage.setItem('haru-theme','light');if(d)sessionStorage.removeItem('haru-theme');l=l||(!d&&sessionStorage.getItem('haru-theme')==='light');}catch(e){}if(l){document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').setAttribute('content','#f5f2ec');}})();</script>
+<script>/* light theme is the default; ?theme=dark shows the dark version (kept within the tab) */
+(function(){var q=location.search,d=/[?&]theme=dark\b/.test(q),l=/[?&]theme=light\b/.test(q);try{if(d)sessionStorage.setItem('haru-theme','dark');if(l)sessionStorage.removeItem('haru-theme');d=d||(!l&&sessionStorage.getItem('haru-theme')==='dark');}catch(e){}if(!d){document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').setAttribute('content','#f5f2ec');}})();</script>
 </head>
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
