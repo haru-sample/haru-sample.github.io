@@ -119,6 +119,35 @@ img,video{display:block;max-width:100%}
 @keyframes mq{to{transform:translateX(-50%)}}
 .marquee.off .track{animation-play-state:paused}
 
+/* ---------- flowing gallery ---------- */
+.gal{padding:clamp(90px,11vw,150px) 0 0;overflow:hidden;overflow:clip}
+.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(34px,4vw,56px)}
+.gal-head h2{font-weight:900;font-size:clamp(28px,4.2vw,60px);line-height:1.2;letter-spacing:-.02em;margin-top:14px}
+.gal-head p{color:var(--sub);font-size:14px;max-width:420px}
+.row{position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.row.drag{cursor:grabbing}
+.row+.row{margin-top:clamp(28px,3vw,44px)}
+.row-track{display:flex;gap:clamp(16px,1.8vw,26px);width:max-content;will-change:transform;padding:0 0 8px}
+.row::before,.row::after{content:"";position:absolute;top:0;bottom:0;width:min(12vw,160px);z-index:2;pointer-events:none}
+.row::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.row::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.gsite{display:block;width:clamp(260px,30vw,440px);flex:none;-webkit-user-drag:none}
+.gsite .browser{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.gsite:hover .browser{transform:translateY(-8px) scale(1.02);box-shadow:0 0 0 1px rgba(255,79,135,.5),0 40px 80px -30px rgba(255,79,135,.35)}
+.gsite img{pointer-events:none}
+.gsite .cap{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;font-weight:700}
+.gsite .cap span{color:var(--sub);font-weight:500;font-size:12px}
+.gphone{flex:none;width:clamp(150px,15vw,210px)}
+.gphone .ph{aspect-ratio:9/19.2;border-radius:30px;background:#000;padding:7px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px -20px rgba(0,0,0,.9);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gphone:hover .ph{transform:translateY(-8px) rotate(-1.5deg)}
+.gphone .scr{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#1a1a1d}
+.gphone .scr::after{content:"";position:absolute;top:7px;left:50%;width:32%;height:14px;border-radius:10px;background:#000;transform:translateX(-50%)}
+.gphone video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.gphone .cap{margin-top:12px;font-size:13px;font-weight:700;line-height:1.5}
+.gphone .cap a{display:inline-block;margin-top:4px;font-size:11px;color:var(--pink2)}
+html.nomo .row{overflow-x:auto;cursor:auto}
+@media (max-width:620px){.gphone .ph{border-radius:22px;padding:5px}.gphone .scr{border-radius:17px}}
+
 /* ---------- sections ---------- */
 section{position:relative}
 .sec{padding:clamp(96px,13vw,180px) 0 0}
@@ -286,6 +315,7 @@ html.anim [data-in]{opacity:0}
     <a class="logo" href="#top" aria-label="HARU トップへ"><i></i>HARU<small>動画編集・LP制作</small></a>
     <nav aria-label="メイン">
       <ul>
+        <li><a href="#gallery">GALLERY</a></li>
         <li><a href="#video">VIDEO</a></li>
         <li><a href="#web">WEB</a></li>
         <li><a href="#service">SERVICE</a></li>
@@ -327,6 +357,19 @@ html.anim [data-in]{opacity:0}
     <span>SHORT VIDEO<b>✦</b><span class="o">MOTION GRAPHICS</span><b>✦</b>SNS ADS<b>✦</b><span class="o">YOUTUBE EDIT</span><b>✦</b>LANDING PAGE<b>✦</b><span class="o">WEB DESIGN</span><b>✦</b></span>
   </div>
 </div>
+
+
+<!-- ================= GALLERY ================= -->
+<section class="gal" id="gallery" aria-label="作品ギャラリー">
+  <div class="wrap">
+    <div class="gal-head">
+      <div><p class="sec-no"><b>✦</b> — Gallery</p><h2 data-split>いろんな作品を、<br>流れるように。</h2></div>
+      <p data-in>サイトの見本と、スマホで流れるショート動画。ドラッグやスワイプでも動かせます。気になる作品はクリックでどうぞ。</p>
+    </div>
+  </div>
+  <div class="row" data-row data-speed="-38"><div class="row-track"><a class="gsite" href="house/" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/house/</span></div><div class="view"><img src="works/house.jpg" alt="工務店のホームページ" loading="lazy" draggable="false"></div></div><div class="cap">工務店のホームページ<span>住まい</span></div></a><a class="gsite" href="flower/" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/flower/</span></div><div class="view"><img src="works/flower.jpg" alt="花屋のホームページ" loading="lazy" draggable="false"></div></div><div class="cap">花屋のホームページ<span>お店</span></div></a><a class="gsite" href="juice/" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/juice/</span></div><div class="view"><img src="works/juice.jpg" alt="ジューススタンドのLP" loading="lazy" draggable="false"></div></div><div class="cap">ジューススタンドのLP<span>飲食</span></div></a><a class="gsite" href="pilates/" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/pilates/</span></div><div class="view"><img src="works/pilates.jpg" alt="ピラティスの集客LP" loading="lazy" draggable="false"></div></div><div class="cap">ピラティスの集客LP<span>美容・健康</span></div></a><a class="gsite" href="b2b/" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/b2b/</span></div><div class="view"><img src="works/b2b.jpg" alt="営業代行のLP" loading="lazy" draggable="false"></div></div><div class="cap">営業代行のLP<span>法人</span></div></a><a class="gsite" href="house/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/house/</span></div><div class="view"><img src="works/house.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">工務店のホームページ<span>住まい</span></div></a><a class="gsite" href="flower/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/flower/</span></div><div class="view"><img src="works/flower.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">花屋のホームページ<span>お店</span></div></a><a class="gsite" href="juice/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/juice/</span></div><div class="view"><img src="works/juice.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">ジューススタンドのLP<span>飲食</span></div></a><a class="gsite" href="pilates/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/pilates/</span></div><div class="view"><img src="works/pilates.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">ピラティスの集客LP<span>美容・健康</span></div></a><a class="gsite" href="b2b/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/b2b/</span></div><div class="view"><img src="works/b2b.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">営業代行のLP<span>法人</span></div></a><a class="gsite" href="house/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/house/</span></div><div class="view"><img src="works/house.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">工務店のホームページ<span>住まい</span></div></a><a class="gsite" href="flower/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/flower/</span></div><div class="view"><img src="works/flower.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">花屋のホームページ<span>お店</span></div></a><a class="gsite" href="juice/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/juice/</span></div><div class="view"><img src="works/juice.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">ジューススタンドのLP<span>飲食</span></div></a><a class="gsite" href="pilates/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/pilates/</span></div><div class="view"><img src="works/pilates.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">ピラティスの集客LP<span>美容・健康</span></div></a><a class="gsite" href="b2b/" tabindex="-1" aria-hidden="true" draggable="false"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/b2b/</span></div><div class="view"><img src="works/b2b.jpg" alt="" loading="lazy" draggable="false"></div></div><div class="cap">営業代行のLP<span>法人</span></div></a></div></div>
+  <div class="row" data-row data-speed="30"><div class="row-track"><div class="gphone"><div class="ph"><div class="scr"><video src="media/explainer.mp4" poster="media/explainer.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">図解アニメの解説動画<br><a href="https://youtube.com/shorts/mbrXomaCfL4" target="_blank" rel="noopener">▶ 音ありで見る</a></div></div><div class="gphone"><div class="ph"><div class="scr"><video src="media/pilates.mp4" poster="media/pilates.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ピラティスの広告<br><a href="https://youtube.com/shorts/WEC7AKjEpbA" target="_blank" rel="noopener">▶ 音ありで見る</a></div></div><div class="gphone"><div class="ph"><div class="scr"><video src="media/gym.mp4" poster="media/gym.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ジムの広告<br><a href="https://youtube.com/shorts/sTiiwXWG-rE" target="_blank" rel="noopener">▶ 音ありで見る</a></div></div><div class="gphone"><div class="ph"><div class="scr"><video src="media/kakeibo.mp4" poster="media/kakeibo.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">家計簿アプリの広告<br><a href="https://youtube.com/shorts/-b0DG3bByC8" target="_blank" rel="noopener">▶ 音ありで見る</a></div></div><div class="gphone"><div class="ph"><div class="scr"><video src="media/eikaiwa.mp4" poster="media/eikaiwa.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">英会話の広告<br><a href="https://youtube.com/shorts/tn8CDbmpUMo" target="_blank" rel="noopener">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/explainer.mp4" poster="media/explainer.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">図解アニメの解説動画<br><a href="https://youtube.com/shorts/mbrXomaCfL4" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/pilates.mp4" poster="media/pilates.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ピラティスの広告<br><a href="https://youtube.com/shorts/WEC7AKjEpbA" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/gym.mp4" poster="media/gym.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ジムの広告<br><a href="https://youtube.com/shorts/sTiiwXWG-rE" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/kakeibo.mp4" poster="media/kakeibo.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">家計簿アプリの広告<br><a href="https://youtube.com/shorts/-b0DG3bByC8" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/eikaiwa.mp4" poster="media/eikaiwa.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">英会話の広告<br><a href="https://youtube.com/shorts/tn8CDbmpUMo" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/explainer.mp4" poster="media/explainer.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">図解アニメの解説動画<br><a href="https://youtube.com/shorts/mbrXomaCfL4" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/pilates.mp4" poster="media/pilates.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ピラティスの広告<br><a href="https://youtube.com/shorts/WEC7AKjEpbA" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/gym.mp4" poster="media/gym.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">ジムの広告<br><a href="https://youtube.com/shorts/sTiiwXWG-rE" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/kakeibo.mp4" poster="media/kakeibo.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">家計簿アプリの広告<br><a href="https://youtube.com/shorts/-b0DG3bByC8" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div><div class="gphone" aria-hidden="true"><div class="ph"><div class="scr"><video src="media/eikaiwa.mp4" poster="media/eikaiwa.jpg" muted loop playsinline preload="none" data-gv aria-hidden="true"></video></div></div><div class="cap">英会話の広告<br><a href="https://youtube.com/shorts/tn8CDbmpUMo" target="_blank" rel="noopener" tabindex="-1">▶ 音ありで見る</a></div></div></div></div>
+</section>
 
 <!-- ================= VIDEO ================= -->
 <section class="sec" id="video">
@@ -682,6 +725,50 @@ html.anim [data-in]{opacity:0}
 
   if (document.fonts) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* flowing gallery rows: drift slowly, speed up with page scroll, slow on hover, drag/swipe with inertia */
+(function(){
+  var rows = [].slice.call(document.querySelectorAll('[data-row]')); if (!rows.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]shot/.test(location.search);
+  var gal = document.getElementById('gallery');
+  var vids = [].slice.call(gal.querySelectorAll('video[data-gv]'));
+  var visible = false;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      visible = es[0].isIntersecting;
+      vids.forEach(function(v){ if (visible && !reduce && !document.hidden){ v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); });
+    }, {rootMargin:'100px'}).observe(gal);
+  }
+  if (reduce){ document.documentElement.classList.add('nomo'); return; }
+  var lastY = window.scrollY, boost = 0;
+  var R = rows.map(function(r){
+    var o = {tr:r.querySelector('.row-track'), x:0, base:+r.dataset.speed, f:1, ft:1, drag:false, px:0, vx:0, moved:0, set:0};
+    function measure(){ o.set = o.tr.scrollWidth / 3; }
+    measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
+    r.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') o.ft = .12; });
+    r.addEventListener('pointerleave', function(){ o.ft = 1; });
+    r.addEventListener('pointerdown', function(e){ o.drag = true; o.px = e.clientX; o.vx = 0; o.moved = 0; r.classList.add('drag'); });
+    window.addEventListener('pointermove', function(e){ if (!o.drag) return; var dx = e.clientX - o.px; o.px = e.clientX; o.x += dx; o.vx = dx; o.moved += Math.abs(dx); });
+    function up(){ if (!o.drag) return; o.drag = false; r.classList.remove('drag'); }
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    r.addEventListener('click', function(e){ if (o.moved > 6){ e.preventDefault(); e.stopPropagation(); } o.moved = 0; }, true);
+    return o;
+  });
+  var t0 = performance.now();
+  function tick(t){
+    var dt = Math.min(.05, (t - t0) / 1000); t0 = t;
+    var y = window.scrollY; boost += ((y - lastY) * .6 - boost) * .1; lastY = y;
+    if (visible) R.forEach(function(o){
+      o.f += (o.ft - o.f) * .06;
+      if (!o.drag){ o.vx *= .93; o.x += o.vx + o.base * o.f * dt + Math.abs(boost) * Math.sign(o.base) * .5; }
+      if (o.set){ while (o.x <= -o.set) o.x += o.set; while (o.x > 0) o.x -= o.set; }
+      o.tr.style.transform = 'translate3d(' + o.x.toFixed(2) + 'px,0,0)';
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 <script>
