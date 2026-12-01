@@ -81,10 +81,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     loader.load(src, function(tx){ tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mat.map = tx; mat.needsUpdate = true; mat.userData.ok = true; });
     return mat;
   });
-  /* pattern: ?wall=tilt (default) | tunnel | drum | float — remembered for the tab */
-  var MODE = 'tilt';
+  /* pattern: ?wall=drum (default) | tilt | tunnel | float — remembered for the tab */
+  var MODE = 'drum';
   try { var mq = (location.search.match(/[?&]wall=(tilt|tunnel|drum|float)\b/) || [])[1];
-    if (mq) sessionStorage.setItem('haru-wall', mq); MODE = mq || sessionStorage.getItem('haru-wall') || 'tilt'; } catch (e) {}
+    if (mq) sessionStorage.setItem('haru-wall', mq); MODE = mq || sessionStorage.getItem('haru-wall') || 'drum'; } catch (e) {}
   var TW = 2.6, TH = 1.625, GAP = .26, STEP = TH + GAP;
   var tgeo = new THREE.PlaneGeometry(TW, TH);
   var wall = new THREE.Group(); scene.add(wall);
