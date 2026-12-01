@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花屋 よすが|フラワーショップの見本LP</title>
+<meta name="description" content="季節を、ひと束に。小さな花屋のホームページ制作見本(架空)です。">
+<meta name="theme-color" content="#100e0c">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;700&family=Italiana&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100e0c; --bg2:#191512; --ink:#f1e8dc; --sub:#a59784; --line:rgba(241,232,220,.13);
+  --acc:#f0a46e; --acc2:#f6c9a1;
+  --min:"Shippori Mincho B1",serif; --en:"Italiana","Shippori Mincho B1",serif; --go:"Zen Kaku Gothic New",sans-serif;
+  --gut:clamp(16px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--go);line-height:1.9;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.en{font-family:var(--en);letter-spacing:.08em}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;background:rgba(241,232,220,.92);color:#100e0c;font-size:11px;padding:6px 14px;border-radius:99px;letter-spacing:.06em;white-space:nowrap}
+.sample a{text-decoration:underline;margin-left:8px}
+
+.nav{position:fixed;inset:0 0 auto;z-index:60;mix-blend-mode:difference;color:#fff}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:78px;padding:0 var(--gut)}
+.logo{font-family:var(--min);font-weight:500;font-size:19px;letter-spacing:.3em}
+.nav ul{display:flex;gap:36px;list-style:none;font-family:var(--en);font-size:15px;letter-spacing:.16em}
+@media (max-width:820px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1.05fr;align-items:stretch}
+.hero .txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 60px}
+.hero h1{font-family:var(--min);font-weight:500;font-size:clamp(40px,5.6vw,88px);line-height:1.45;letter-spacing:.14em}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln i{display:block;font-style:normal}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .sub{margin-top:36px;color:var(--sub);font-size:14px;line-height:2.2;max-width:400px}
+.hero .open{margin-top:44px;display:flex;gap:28px;font-size:12px;letter-spacing:.14em;color:var(--sub);flex-wrap:wrap}
+.hero .open b{display:block;color:var(--ink);font-family:var(--en);font-size:22px;font-weight:400;letter-spacing:.1em}
+.hero .pic{position:relative;overflow:hidden;clip-path:inset(0 0 0 0)}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.hero .tag{position:absolute;left:var(--gut);bottom:30px;font-family:var(--en);font-size:clamp(70px,9vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(241,232,220,.18);pointer-events:none;letter-spacing:.02em}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{height:72vh;order:-1}.hero .txt{padding:56px var(--gut) 80px}.hero .tag{display:none}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0}
+.mq .tr{display:flex;width:max-content;animation:mq 46s linear infinite;font-family:var(--en);font-size:clamp(30px,4vw,60px);letter-spacing:.06em;white-space:nowrap}
+.mq .tr span{padding-right:.6em}
+.mq .tr i{font-style:normal;color:var(--acc);padding-right:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* concept */
+.concept{padding:clamp(110px,14vw,210px) 0;position:relative}
+.concept .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.lab{font-family:var(--en);font-size:16px;letter-spacing:.2em;color:var(--acc)}
+.concept h2{font-family:var(--min);font-weight:500;font-size:clamp(26px,3vw,44px);line-height:1.9;letter-spacing:.12em;margin:22px 0 30px}
+.concept p{color:var(--sub);line-height:2.3;font-size:15px}
+.concept .stack{position:relative;aspect-ratio:1/1.05}
+.concept .stack figure{position:absolute;overflow:hidden}
+.concept .stack .a{left:0;top:0;width:66%;aspect-ratio:4/5}
+.concept .stack .b{right:0;bottom:0;width:52%;aspect-ratio:4/5;box-shadow:0 0 0 10px var(--bg)}
+.concept .stack img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.concept .grid{grid-template-columns:1fr}}
+
+/* bouquets */
+.bq{padding:0 0 clamp(110px,14vw,200px)}
+.bq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
+.bq-head h2{font-family:var(--en);font-weight:400;font-size:clamp(56px,8vw,130px);line-height:.9;letter-spacing:.02em}
+.bq-head p{color:var(--sub);font-size:14px;max-width:360px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.card{position:relative;display:block;border:1px solid var(--line);padding:16px 16px 22px;transition:border-color .5s,background .5s}
+.card:hover{border-color:rgba(240,164,110,.55);background:rgba(240,164,110,.04)}
+.card .im{aspect-ratio:4/5;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.card:hover .im img{transform:scale(1.06);filter:brightness(1.08)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
+.card h3{font-family:var(--min);font-weight:500;font-size:19px;letter-spacing:.12em}
+.card .pr{font-family:var(--en);font-size:22px;letter-spacing:.06em;color:var(--acc2)}
+.card .pr small{font-family:var(--go);font-size:11px;color:var(--sub);margin-left:4px}
+.card p{color:var(--sub);font-size:13px;margin-top:6px}
+.card .no{position:absolute;top:26px;left:26px;font-family:var(--en);font-size:15px;letter-spacing:.14em;color:#fff;mix-blend-mode:difference}
+.card:nth-child(2){margin-top:70px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}.card:nth-child(2){margin-top:0}}
+
+/* subscription (pinned zoom) */
+.sub-sec{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
+.sub-sec .bgimg{position:absolute;inset:0}
+.sub-sec .bgimg img{width:100%;height:100%;object-fit:cover}
+.sub-sec .bgimg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(16,14,12,.62),rgba(16,14,12,.9))}
+.sub-sec .win{position:absolute;inset:0;background:var(--bg);clip-path:inset(18% 30% 18% 30%)}
+.sub-sec .win img{width:100%;height:100%;object-fit:cover}
+.sub-sec .in{position:relative;z-index:2;padding:0 var(--gut)}
+.sub-sec h2{font-family:var(--min);font-weight:500;font-size:clamp(30px,4.4vw,68px);letter-spacing:.16em;line-height:1.6;margin:20px 0 26px}
+.sub-sec p{color:#e7dccd;max-width:520px;margin:0 auto;font-size:15px}
+.plans{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+.plans span{border:1px solid rgba(241,232,220,.4);padding:12px 22px;font-size:13px;letter-spacing:.1em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(16,14,12,.3)}
+.plans b{font-family:var(--en);font-weight:400;font-size:20px;margin-left:8px;color:var(--acc2)}
+
+/* order */
+.order{padding:clamp(110px,14vw,200px) 0}
+.order h2{font-family:var(--min);font-weight:500;font-size:clamp(26px,3.2vw,46px);letter-spacing:.14em;margin:20px 0 clamp(40px,6vw,80px)}
+.order ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);counter-reset:o}
+.order li{border-top:1px solid var(--acc);padding-top:22px}
+.order li::before{counter-increment:o;content:"0" counter(o);font-family:var(--en);font-size:44px;line-height:1;color:var(--acc);display:block;margin-bottom:16px}
+.order b{display:block;font-family:var(--min);font-weight:500;font-size:18px;letter-spacing:.1em;margin-bottom:8px}
+.order li p{color:var(--sub);font-size:13px}
+@media (max-width:820px){.order ol{grid-template-columns:1fr 1fr;gap:34px 16px}}
+
+/* shop */
+.shop{display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid var(--line)}
+.shop .im{position:relative;min-height:520px;overflow:hidden}
+.shop .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop .info{padding:clamp(60px,8vw,110px) var(--gut)}
+.shop h2{font-family:var(--en);font-weight:400;font-size:clamp(48px,6vw,90px);line-height:1;letter-spacing:.04em;margin:14px 0 36px}
+.shop dl{display:grid;grid-template-columns:90px 1fr;gap:14px 20px;font-size:14px}
+.shop dt{color:var(--sub);letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:40px;background:var(--acc);color:#1a120c;padding:18px 32px;font-size:14px;letter-spacing:.12em;font-weight:500;transition:background .4s}
+.btn:hover{background:var(--ink)}
+@media (max-width:820px){.shop{grid-template-columns:1fr}.shop .im{min-height:340px}}
+footer{border-top:1px solid var(--line);padding:40px 0 80px;color:var(--sub);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+[data-lines]>span{display:block}
+html.anim [data-in]{opacity:0}
+@media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<p class="sample">※架空の花屋の制作見本です<a href="../#web">← 一覧へ</a></p>
+<header class="nav"><div class="in"><a class="logo" href="#top">よすが</a><nav aria-label="メイン"><ul><li><a href="#concept">Concept</a></li><li><a href="#bouquet">Bouquet</a></li><li><a href="#subscription">Subscription</a></li><li><a href="#shop">Shop</a></li></ul></nav></div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="txt">
+    <p class="lab" data-in>Flower Shop — Yosuga</p>
+    <h1 aria-label="季節を、ひと束に。" style="margin-top:26px"><span class="ln" aria-hidden="true"><i>季節を、</i></span><span class="ln" aria-hidden="true"><i>ひと<em>束</em>に。</i></span></h1>
+    <p class="sub" data-in>市場で出会った、その日いちばんの花を。<br>贈る人の顔を思い浮かべながら、<br>一束ずつ手で組み上げています。</p>
+    <div class="open" data-in><span>OPEN<b>11:00 — 19:00</b></span><span>CLOSED<b>Wednesday</b></span></div>
+    <span class="tag" aria-hidden="true">Yosuga</span>
+  </div>
+  <div class="pic"><img src="images/hero.jpg" alt="暗い背景に浮かぶ、アプリコット色のバラとラナンキュラスの花束" id="heroImg"></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tr"><span>Bouquet</span><i>✿</i><span>Gift</span><i>✿</i><span>Subscription</span><i>✿</i><span>Wedding</span><i>✿</i><span>Dried flower</span><i>✿</i><span>Bouquet</span><i>✿</i><span>Gift</span><i>✿</i><span>Subscription</span><i>✿</i><span>Wedding</span><i>✿</i><span>Dried flower</span><i>✿</i></div></div>
+
+<section class="concept" id="concept">
+  <div class="wrap grid">
+    <div>
+      <p class="lab" data-in>Concept</p>
+      <h2 data-lines><span>花は、ことばの</span><span>かわりになる。</span></h2>
+      <p data-in>「おめでとう」も「ありがとう」も、うまく言えないときがあります。よすがは、そんな気持ちのよりどころになる花屋でありたい。贈る相手のこと、その日のこと、少しだけ聞かせてください。色と香りで、ちゃんと届くひと束にします。</p>
+    </div>
+    <div class="stack">
+      <figure class="a" data-par="-10"><img src="images/wrap.jpg" alt="クリーム色の紙で花束を包む手元" loading="lazy"></figure>
+      <figure class="b" data-par="12"><img src="images/single.jpg" alt="黒い背景に浮かぶ一輪のラナンキュラス" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bq" id="bouquet">
+  <div class="wrap">
+    <div class="bq-head"><h2 data-in>Bouquet</h2><p data-in>ご予算と贈る相手を教えていただければ、季節の花でおまかせでお作りします。前日までのご予約で、当日11時からお渡しできます。</p></div>
+    <div class="cards">
+      <a class="card" href="#order" data-in><span class="no">No.01</span><div class="im"><img src="images/hero.jpg" alt="アプリコット色のバラの花束" loading="lazy"></div><div class="row"><h3>アプリコット</h3><span class="pr">¥5,500<small>〜</small></span></div><p>誕生日や記念日に。あたたかい色のバラを中心に。</p></a>
+      <a class="card" href="#order" data-in><span class="no">No.02</span><div class="im"><img src="images/single.jpg" alt="一輪のラナンキュラス" loading="lazy"></div><div class="row"><h3>ひとつぶ</h3><span class="pr">¥1,650<small>〜</small></span></div><p>一輪だけの、ちいさな贈りもの。ちょっとしたお礼に。</p></a>
+      <a class="card" href="#order" data-in><span class="no">No.03</span><div class="im"><img src="images/wrap.jpg" alt="紙で包んだブーケ" loading="lazy"></div><div class="row"><h3>てがみ</h3><span class="pr">¥3,300<small>〜</small></span></div><p>メッセージカード付き。送別や「おつかれさま」に。</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" id="subscription">
+  <div class="bgimg" aria-hidden="true"><img src="images/shop.jpg" alt="" loading="lazy"></div>
+  <div class="win" id="win" aria-hidden="true"><img src="images/shop.jpg" alt="" loading="lazy"></div>
+  <div class="in">
+    <p class="lab">Subscription</p>
+    <h2>毎月、季節がとどく。</h2>
+    <p>月に1回か2回、季節の花をご自宅までお届けします。花瓶ひとつで、部屋の空気が変わります。</p>
+    <div class="plans"><span>月1回<b>¥2,980</b></span><span>月2回<b>¥5,480</b></span><span>送料<b>無料</b></span></div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <p class="lab" data-in>How to order</p>
+    <h2 data-lines><span>ご注文の流れ。</span></h2>
+    <ol>
+      <li data-in><b>ご相談</b><p>LINEかお電話で、ご予算・用途・お渡し日を教えてください。</p></li>
+      <li data-in><b>イメージ確認</b><p>使う花の写真をお送りします。色の好みもお気軽に。</p></li>
+      <li data-in><b>お作りします</b><p>当日の朝、市場の花でひと束ずつ組み上げます。</p></li>
+      <li data-in><b>お渡し・配達</b><p>店頭受け取りのほか、市内は配達もできます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="im"><img src="images/shop.jpg" alt="夜に明かりの灯る、小さな花屋の店内" loading="lazy" data-par="8"></div>
+  <div class="info">
+    <p class="lab" data-in>Shop</p>
+    <h2 data-in>Yosuga</h2>
+    <dl data-in>
+      <dt>住所</dt><dd>〇〇市 花園町 2-14 1F</dd>
+      <dt>営業</dt><dd>11:00 — 19:00(水曜定休)</dd>
+      <dt>駐車場</dt><dd>店の前に2台</dd>
+      <dt>お支払い</dt><dd>現金・カード・各種QR決済</dd>
+    </dl>
+    <a class="btn" href="#order" data-in>LINEで相談する <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>花屋 よすが</span><span>※このページは制作見本です。店名・住所・料金はすべて架空です。写真はAIで生成したイメージです。</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || /[?&]shot/.test(location.search)) return;
+  document.documentElement.classList.add('anim');
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){ var l = new Lenis({lerp:.085}); l.on('scroll', ScrollTrigger.update); gsap.ticker.add(function(t){ l.raf(t*1000); }); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (el){ e.preventDefault(); l.scrollTo(el); } }); }); }
+
+  /* hero: photo unveils from the bottom, copy rises */
+  gsap.fromTo('.hero .pic', {clipPath:'inset(100% 0 0 0)'}, {clipPath:'inset(0% 0 0 0)', duration:1.8, ease:'power4.inOut'});
+  gsap.to('#heroImg', {scale:1, duration:2.6, ease:'power3.out', delay:.2});
+  gsap.from('.hero h1 i', {yPercent:110, duration:1.4, ease:'power4.out', stagger:.18, delay:.7});
+  gsap.utils.toArray('.hero [data-in]').forEach(function(el, i){ gsap.to(el, {opacity:1, duration:1.2, delay:1.2 + i * .12}); });
+  /* soft mouse drift on the hero photo */
+  var pic = document.querySelector('.hero .pic');
+  if (window.matchMedia('(pointer:fine)').matches){
+    var qx = gsap.quickTo('#heroImg', 'x', {duration:1.4, ease:'power3'}), qy = gsap.quickTo('#heroImg', 'y', {duration:1.4, ease:'power3'});
+    pic.addEventListener('mousemove', function(e){ var r = pic.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * -24); qy(((e.clientY - r.top) / r.height - .5) * -24); });
+  }
+
+  document.querySelectorAll('[data-lines]').forEach(function(h){
+    h.querySelectorAll('span').forEach(function(s){ s.style.display = 'block'; s.style.overflow = 'hidden'; s.innerHTML = '<i style="display:block;font-style:normal">' + s.innerHTML + '</i>'; });
+    gsap.from(h.querySelectorAll('i'), {yPercent:110, duration:1.3, ease:'power4.out', stagger:.14, scrollTrigger:{trigger:h, start:'top 85%', once:true}});
+  });
+  gsap.utils.toArray('[data-in]').forEach(function(el){
+    if (el.closest('.hero')) return;
+    gsap.to(el, {opacity:1, y:0, duration:1.3, ease:'power3.out', startAt:{y:34}, scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+  gsap.utils.toArray('[data-par]').forEach(function(el){ gsap.to(el, {yPercent:+el.dataset.par, ease:'none', scrollTrigger:{trigger:el, scrub:true}}); });
+
+  /* subscription: a small window grows to fill the screen while pinned */
+  gsap.timeline({scrollTrigger:{trigger:'#subscription', start:'top top', end:'+=160%', pin:true, scrub:1}})
+    .to('#win', {clipPath:'inset(0% 0% 0% 0%)', ease:'none'})
+    .to('#win', {opacity:0, ease:'none', duration:.35})
+    .from('#subscription .in > *', {opacity:0, y:30, stagger:.08, duration:.3}, '<')
+    .to({}, {duration:.8});
+})();
+</script>
+</body>
+</html>

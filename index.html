@@ -79,30 +79,35 @@ img,video{display:block;max-width:100%}
 .tags span::before{content:"✓";color:var(--pink);margin-right:7px;font-weight:900}
 .bgword{position:absolute;right:-2vw;bottom:-5vw;font-family:var(--en);font-weight:800;font-size:clamp(160px,30vw,460px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(243,239,232,.07);pointer-events:none;user-select:none;z-index:0}
 .hero .wrap>*{position:relative;z-index:1}
-.hero .wrap>div:first-child::before{content:"";position:absolute;inset:-12% -18% -14% -30%;background:radial-gradient(closest-side,rgba(12,12,14,.94),rgba(12,12,14,.78) 60%,transparent);z-index:-1;pointer-events:none}
 
-.phones{position:relative;height:min(640px,72vh);min-height:460px}
-.phone{position:absolute;width:min(220px,16.5vw);aspect-ratio:9/19.2;border-radius:34px;background:#000;padding:9px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(255,79,135,.35);top:50%;left:50%}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#1a1a1d}
-.phone video{width:100%;height:100%;object-fit:cover}
-.phone .scr::after{content:"";position:absolute;top:8px;left:50%;width:30%;height:16px;border-radius:12px;background:#000;transform:translateX(-50%)}
-.p1{transform:translate(-122%,-46%) rotate(-8deg);z-index:1}
-.p2{transform:translate(-50%,-52%);z-index:3;width:min(244px,18.5vw)}
-.p3{transform:translate(22%,-44%) rotate(8deg);z-index:2}
-.phones .lbl{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:11px;color:var(--mute);white-space:nowrap;letter-spacing:.06em}
+.wall-wrap{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.wall{position:absolute;left:50%;top:50%;width:max(2500px,175vw);transform:translate(-50%,-50%) perspective(2600px) rotateX(46deg) rotateZ(-20deg)}
+.wall-in{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;height:2600px;overflow:hidden;align-items:start;will-change:transform}
+.col{display:flex;flex-direction:column;animation:wallUp 90s linear infinite;will-change:transform}
+.col:nth-child(even){animation-name:wallDown;animation-duration:110s}
+@keyframes wallUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes wallDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.tile{margin-bottom:20px;border-radius:12px;overflow:hidden;background:#1b1b1f;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 70px -30px #000}
+.tile img{width:100%;height:auto}
+.tile.v{aspect-ratio:9/16}.tile.v img{height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(12,12,14,.9) 0%,rgba(12,12,14,.78) 30%,rgba(12,12,14,.3) 52%,transparent 68%),
+  radial-gradient(ellipse 50% 70% at 22% 56%,rgba(12,12,14,.6) 0%,transparent 100%),
+  linear-gradient(180deg,rgba(12,12,14,.7) 0%,transparent 18%,transparent 70%,var(--bg) 100%)}
+.hero .wrap.solo{grid-template-columns:1fr}
+.hero .count{position:absolute;right:var(--gut);bottom:34px;z-index:2;display:flex;gap:26px;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--sub)}
+.hero .count b{display:block;font-size:clamp(30px,3.2vw,46px);line-height:1;color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
 .scrollcue{position:absolute;left:var(--gut);bottom:28px;font-family:var(--en);font-size:11px;letter-spacing:.24em;color:var(--mute);display:flex;align-items:center;gap:12px;z-index:1}
 .scrollcue::after{content:"";width:60px;height:1px;background:linear-gradient(90deg,var(--mute),transparent)}
-
 @media (max-width:900px){
-  .hero{padding:104px 0 64px;min-height:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .hero{padding:110px 0 120px;min-height:100svh}
   .hero h1{font-size:clamp(36px,10.4vw,72px);margin:20px 0 22px}
-  .phones{height:auto;min-height:0;aspect-ratio:1/0.92;max-width:460px;width:100%;margin:6px auto 0}
-  .phone{width:34%;border-radius:22px;padding:6px}
-  .p2{width:38%}
-  .phone .scr{border-radius:17px}
-  .phone .scr::after{height:10px;top:6px}
+  .hero .eyebrow{letter-spacing:.12em;font-size:11px}
+  .wall{width:1700px;transform:translate(-42%,-50%) perspective(1400px) rotateX(46deg) rotateZ(-22deg)}
+  .wall-in{gap:16px;height:2000px}.tile{margin-bottom:16px;border-radius:8px}
+  .hero-shade{background:linear-gradient(180deg,rgba(12,12,14,.55) 0%,rgba(12,12,14,.82) 38%,rgba(12,12,14,.9) 70%,var(--bg) 100%)}
   .scrollcue{display:none}
+  .hero .count{left:var(--gut);right:auto;bottom:30px}
 }
 
 /* ---------- marquee ---------- */
@@ -143,26 +148,57 @@ section{position:relative}
 @media (max-width:1000px){.reel{grid-template-columns:repeat(3,1fr)}.reel .card:nth-child(even){margin-top:0}.reel .card:nth-child(3n+2){margin-top:48px}}
 @media (max-width:620px){.reel{grid-template-columns:repeat(2,1fr);gap:22px 12px}.reel .card:nth-child(3n+2){margin-top:0}.reel .card:nth-child(even){margin-top:40px}.card .frame{border-radius:14px}.card .meta b{font-size:13px}.card .yt{font-size:10px;padding:5px 9px;right:7px;bottom:7px}}
 
-/* ---------- web works ---------- */
-.webs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
-.site{display:block}
-.browser{border-radius:16px;overflow:hidden;background:#1b1b1f;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(0,0,0,.9);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
-.site:hover .browser,.site:focus-visible .browser{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(255,79,135,.5),0 50px 100px -40px rgba(255,79,135,.35)}
-.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+/* ---------- web works: 3D gallery ---------- */
+#web{overflow:hidden;overflow:clip}
+.cf{position:relative}
+.cf-stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.cf-card{display:block;position:relative}
+.browser{border-radius:14px;overflow:hidden;background:#1b1b1f;box-shadow:0 0 0 1px var(--line),0 50px 100px -40px rgba(0,0,0,.95)}
+.bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);background:#18181c}
 .bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
 .bar span{margin-left:12px;flex:1;min-width:0;background:#26262b;border-radius:6px;font-size:11px;color:var(--mute);padding:3px 10px;font-family:var(--en);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
-.view img{width:100%;height:auto;transform:translateY(0);transition:transform 7s cubic-bezier(.45,0,.4,1)}
-.site:hover .view img,.site:focus-visible .view img{transform:translateY(var(--shift))}
-.site .cap{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-top:24px}
-.site h3{font-size:clamp(18px,1.8vw,24px);font-weight:900;line-height:1.4}
-.site p{color:var(--sub);font-size:14px;margin-top:8px}
-.site .go{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;transition:background .35s,border-color .35s,transform .35s}
-.site:hover .go{background:var(--pink);border-color:var(--pink);transform:rotate(-45deg)}
-.hint{font-size:12px;color:var(--mute);margin-top:22px}
-@media (max-width:800px){.webs{grid-template-columns:1fr}}
-@media (hover:none){.view img{transition:none;animation:pan 14s cubic-bezier(.45,0,.4,1) infinite alternate;animation-play-state:paused}.site.inview .view img{animation-play-state:running}}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+.view img{width:100%;height:auto;transform:translateY(0)}
+.cf-meta{margin-top:16px}
+.cf-meta b{display:block;font-size:17px;font-weight:900}
+.cf-meta small{color:var(--sub);font-size:13px}
+.cf.on .cf-stage{display:block;position:relative;height:min(40vw,calc(100vh - 400px),560px);min-height:280px;perspective:1800px;transform-style:preserve-3d}
+.cf.on .cf-card{position:absolute;left:50%;top:50%;width:min(860px,62vw,calc((min(40vw,100vh - 400px,560px) - 40px) * 1.6));transform-style:preserve-3d;will-change:transform,opacity;transform:translate(-50%,-50%)}
+.cf.on .cf-meta{display:none}
+.cf.on .cf-card .browser{transition:box-shadow .6s}
+.cf.on .cf-card.act .browser{box-shadow:0 0 0 1px rgba(255,79,135,.55),0 60px 120px -40px rgba(255,79,135,.35)}
+.cf.on .cf-card.act .view img{animation:pan 16s cubic-bezier(.45,0,.4,1) 1.2s infinite alternate}
+.cf.on .cf-card.act:hover .view img{animation-play-state:paused}
 @keyframes pan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(var(--shift))}}
+.cf-ui{display:none}
+.cf.on .cf-ui{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-top:clamp(36px,5vw,64px)}
+.cf-cap .no{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--pink)}
+.cf-cap h3{font-size:clamp(22px,2.4vw,34px);font-weight:900;line-height:1.35;margin:8px 0 8px}
+.cf-cap p{color:var(--sub);font-size:14px;max-width:620px}
+.cf-cap .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.cf-cap .tagx{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sub)}
+.cf-cap .open{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:12px 22px;margin-right:8px;transition:background .3s,color .3s}
+.cf-cap .open:hover{background:var(--ink);color:var(--bg)}
+.cf-nav{display:flex;align-items:center;gap:16px}
+.cf-nav button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;transition:background .3s,border-color .3s}
+.cf-nav button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cf-nav .ix{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.1em;min-width:70px;text-align:center;color:var(--sub)}
+.cf-nav .ix b{color:var(--ink);font-size:22px}
+.cf-phone{display:none}
+.cf.on .cf-phone{display:block;position:absolute;left:calc(50% + min(430px,31vw,(min(40vw,100vh - 400px,560px) - 40px) * .8) - 50px);bottom:-30px;width:clamp(90px,10vw,150px);aspect-ratio:9/19;border-radius:22px;background:#000;padding:6px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 60px -10px rgba(0,0,0,.9);z-index:50;transform:translateZ(300px);pointer-events:none}
+.cf-phone .s{width:100%;height:100%;border-radius:17px;overflow:hidden;background:#111}
+.cf-phone img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .35s}
+.cf-list{display:none}
+.cf.on .cf-list{display:none;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none}
+.cf-list button{font:inherit;font-size:12px;color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:all .3s}
+.cf-list button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:12px;color:var(--mute);margin-top:22px}
+@media (max-width:900px){
+  .cf.on .cf-stage{height:clamp(230px,62vw,420px);min-height:0}
+  .cf.on .cf-card{width:80vw}
+  .cf.on .cf-ui{grid-template-columns:1fr;gap:22px}
+  .cf.on .cf-phone{left:auto;right:6px;bottom:-26px;width:70px;border-radius:14px;padding:4px;transform:none}.cf-phone .s{border-radius:11px}
+}
 
 /* ---------- services ---------- */
 .svc-list{border-top:1px solid var(--line);list-style:none}
@@ -236,6 +272,7 @@ html.anim [data-in]{opacity:0}
 @media (prefers-reduced-motion:reduce){
   .track{animation:none}
   .view img{transition:none!important;animation:none!important}
+  .col{animation:none!important}
   .btn-main::before,.svc::before,.browser,.card .frame video{transition:none}
 }
 </style>
@@ -263,28 +300,24 @@ html.anim [data-in]{opacity:0}
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <div class="bgword" aria-hidden="true">HARU</div>
-  <div class="wrap">
+  <div class="wall-wrap" aria-hidden="true"><div class="wall"><div class="wall-in" id="wallIn"><div class="col"><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/gym.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/gym.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/kakeibo.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/kakeibo.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-juice-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/explainer.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/kakeibo.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/kakeibo.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-flower-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/eikaiwa.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-pilates-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-1.jpg" alt="" decoding="async"></div></div><div class="col"><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-3.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-3.jpg" alt="" decoding="async"></div><div class="tile v"><img src="media/pilates.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-b2b-2.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-house-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-pilates-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-1.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-1.jpg" alt="" decoding="async"></div><div class="tile v"><img src="works/t-b2b-sp.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-juice-4.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-flower-2.jpg" alt="" decoding="async"></div><div class="tile"><img src="works/t-house-2.jpg" alt="" decoding="async"></div></div></div></div></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap solo">
     <div>
-      <p class="eyebrow" data-in>Short video / Motion / Landing page</p>
-      <h1 aria-label="見られる動画と、選ばれるページ。">
-        <span class="l" aria-hidden="true" data-hl>見られる<em>動画</em>と、</span>
-        <span class="l" aria-hidden="true" data-hl>選ばれる<em>ページ</em>。</span>
+      <p class="eyebrow" data-in>Web design / Short video / Motion</p>
+      <h1 aria-label="選ばれるページと、見られる動画。">
+        <span class="l" aria-hidden="true" data-hl>選ばれる<em>ページ</em>と、</span>
+        <span class="l" aria-hidden="true" data-hl>見られる<em>動画</em>。</span>
       </h1>
-      <p class="lead" data-in>ショート動画、SNS広告、図解アニメーション、YouTube編集。そして、その先のLP・ホームページまで。企画・構成から仕上げまで、まとめてお任せください。</p>
+      <p class="lead" data-in>お店や会社のホームページ・LPから、ショート動画、SNS広告、YouTube編集まで。企画・文章・デザイン・仕上げまで、まとめてお任せください。</p>
       <div class="ctas" data-in>
-        <a class="btn btn-main" href="#video">作品を見る <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-main" href="#web">作品を見る <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-line" data-contact href="https://crowdworks.jp/public/employees/1147293" target="_blank" rel="noopener">相談する <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div class="tags" data-in><span>修正2回無料</span><span>最短24時間納品</span><span>土日祝も対応</span></div>
-    </div>
-    <div class="phones" id="phones" role="img" aria-label="制作した縦型広告動画3本のプレビュー">
-      <div class="phone p1" data-ph><div class="scr"><video src="media/kakeibo.mp4" poster="media/kakeibo.jpg" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video></div></div>
-      <div class="phone p2" data-ph><div class="scr"><video src="media/pilates.mp4" poster="media/pilates.jpg" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video></div></div>
-      <div class="phone p3" data-ph><div class="scr"><video src="media/gym.mp4" poster="media/gym.jpg" muted loop playsinline preload="metadata" data-auto aria-hidden="true"></video></div></div>
-      <span class="lbl" aria-hidden="true">※すべて自主制作の見本です</span>
+      <div class="tags" data-in><span>修正2回無料</span><span>スマホ対応</span><span>土日祝も対応</span></div>
     </div>
   </div>
+  <div class="count" data-in aria-label="掲載作品 サイト5点・動画5本"><span><b>05</b>WEB SITES</span><span><b>05</b>VIDEOS</span></div>
   <div class="scrollcue" aria-hidden="true">SCROLL</div>
 </section>
 
@@ -355,29 +388,37 @@ html.anim [data-in]{opacity:0}
         <p data-in>広告で興味を持った人を、予約・お問い合わせまで連れていく。構成・文章・デザイン・コーディングまで一貫して制作します。</p>
       </div>
     </div>
-    <div class="webs">
-      <a class="site" href="pilates/" style="--shift:-89.5%" data-in>
-        <div class="browser">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/pilates/</span></div>
-          <div class="view"><img src="media/pilates-full.jpg" alt="ピラティススタジオの集客LPのページ全体" loading="lazy" width="900" height="5348"></div>
-        </div>
-        <div class="cap">
-          <div><h3>ピラティススタジオの集客LP</h3><p>20〜40代女性向け。お悩み → 選ばれる理由 → 料金 → 体験の流れ → 予約までの導線を設計。スマホ完全対応。</p></div>
-          <span class="go" aria-hidden="true">→</span>
-        </div>
-      </a>
-      <a class="site" href="b2b/" style="--shift:-85.4%" data-in>
-        <div class="browser">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/b2b/</span></div>
-          <div class="view"><img src="media/b2b-full.jpg" alt="B2B営業代行サービスのLPのページ全体" loading="lazy" width="900" height="3842"></div>
-        </div>
-        <div class="cap">
-          <div><h3>B2B営業代行サービスのLP</h3><p>法人向け。課題への共感から、サービス内容・導入の流れ・お問い合わせまで、信頼感を重視した構成。</p></div>
-          <span class="go" aria-hidden="true">→</span>
-        </div>
-      </a>
+    <div class="cf" id="cf">
+      <div class="cf-stage" id="cfStage">
+        <a class="cf-card" href="house/" data-i="0" style="--shift:-90.5%">
+          <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/house/</span></div><div class="view"><img src="works/house-full.jpg" alt="工務店のホームページのページ全体" loading="lazy" decoding="async"></div></div>
+          <div class="cf-meta"><b>工務店のホームページ</b><small>住まい・工務店</small></div>
+        </a>
+        <a class="cf-card" href="flower/" data-i="1" style="--shift:-83.7%">
+          <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/flower/</span></div><div class="view"><img src="works/flower-full.jpg" alt="花屋のホームページのページ全体" loading="lazy" decoding="async"></div></div>
+          <div class="cf-meta"><b>花屋のホームページ</b><small>お店・花屋</small></div>
+        </a>
+        <a class="cf-card" href="juice/" data-i="2" style="--shift:-74.8%">
+          <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/juice/</span></div><div class="view"><img src="works/juice-full.jpg" alt="ジューススタンドのLPのページ全体" loading="lazy" decoding="async"></div></div>
+          <div class="cf-meta"><b>ジューススタンドのLP</b><small>飲食・テイクアウト</small></div>
+        </a>
+        <a class="cf-card" href="pilates/" data-i="3" style="--shift:-88.2%">
+          <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/pilates/</span></div><div class="view"><img src="works/pilates-full.jpg" alt="ピラティススタジオの集客LPのページ全体" loading="lazy" decoding="async"></div></div>
+          <div class="cf-meta"><b>ピラティススタジオの集客LP</b><small>美容・健康</small></div>
+        </a>
+        <a class="cf-card" href="b2b/" data-i="4" style="--shift:-85.4%">
+          <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>haru-sample.github.io/b2b/</span></div><div class="view"><img src="works/b2b-full.jpg" alt="営業代行サービスのLPのページ全体" loading="lazy" decoding="async"></div></div>
+          <div class="cf-meta"><b>営業代行サービスのLP</b><small>法人・BtoB</small></div>
+        </a>
+        <div class="cf-phone" id="cfPhone" aria-hidden="true"><div class="s"><img src="works/house-sp.jpg" alt=""></div></div>
+      </div>
+      <div class="cf-ui">
+        <div class="cf-cap" id="cfCap" aria-live="polite"></div>
+        <div class="cf-nav"><button type="button" id="cfPrev" aria-label="前の作品">←</button><span class="ix" id="cfIx"></span><button type="button" id="cfNext" aria-label="次の作品">→</button></div>
+      </div>
+      <ul class="cf-list" id="cfList"></ul>
     </div>
-    <p class="hint">カーソルを乗せると、ページ全体をスクロールして見られます。クリックで実際に動くページが開きます。</p>
+    <p class="hint">真ん中のサイトは、ページ全体が自動でスクロールして見られます。クリックすると実際に動くページが開きます。</p>
   </div>
 </section>
 
@@ -483,7 +524,7 @@ html.anim [data-in]{opacity:0}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="HARU トップへ"><i></i>HARU</a>
-    <p class="note">※掲載している見本はすべて自主制作です。店舗名・会社名・サービス名・料金・お客様の声・数値などは架空のものです。人物の映像素材はPexels(商用利用可)を使用しています。<br>© HARU</p>
+    <p class="note">※掲載している見本はすべて自主制作です。店舗名・会社名・サービス名・料金・お客様の声・数値などは架空のものです。人物の映像素材はPexels(商用利用可)を使用しています。サイト見本の写真の一部はAIで生成したイメージです。<br>© HARU</p>
   </div>
 </footer>
 
@@ -504,6 +545,7 @@ html.anim [data-in]{opacity:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.WORKS=[{n:"house",cat:"住まい・工務店",t:"工務店のホームページ",d:"木の家を建てる工務店。夕暮れの写真と縦書きのコピーで、ていねいな仕事ぶりが伝わる構成に。施工例は横スクロールで見せます。",tags:["和の雰囲気","写真で魅せる","施工例ギャラリー"]},{n:"flower",cat:"お店・花屋",t:"花屋のホームページ",d:"暗めのトーンで花の色を引き立てる、小さな花屋のサイト。定期便の案内は、窓が広がっていくような演出で見せます。",tags:["高級感","ダークトーン","定期便の案内"]},{n:"juice",cat:"飲食・テイクアウト",t:"ジューススタンドのLP",d:"スクロールするたびに色とメニューが切り替わる、ポップなお店のLP。SNSで見かけた人が、つい予約したくなる楽しさに。",tags:["ポップ","スクロール演出","メニュー紹介"]},{n:"pilates",cat:"美容・健康",t:"ピラティススタジオの集客LP",d:"20〜40代女性向け。お悩み → 選ばれる理由 → 料金 → 体験の流れ → 予約まで、迷わず進める導線に。",tags:["やさしい雰囲気","予約導線","料金表"]},{n:"b2b",cat:"法人・BtoB",t:"営業代行サービスのLP",d:"法人向け。夜の街の3D演出で印象に残しつつ、サービス内容・流れ・お問い合わせまで信頼感を重視した構成。",tags:["3D演出","法人向け","信頼感"]}];</script>
 <script>
 (function(){
   var root = document.documentElement;
@@ -535,7 +577,6 @@ html.anim [data-in]{opacity:0}
   /* touch devices: LP screenshot pans only while in view */
   if (hasIO){
     var sio = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('inview', e.isIntersecting); }); }, {threshold:.4});
-    document.querySelectorAll('.site').forEach(function(s){ sio.observe(s); });
     var mq = document.getElementById('marquee');
     new IntersectionObserver(function(es){ mq.classList.toggle('off', !es[0].isIntersecting); }).observe(mq);
   }
@@ -547,7 +588,7 @@ html.anim [data-in]{opacity:0}
 
   /* sole smooth-scroll engine: Lenis on GSAP's ticker */
   if (window.Lenis){
-    var lenis = new Lenis({ lerp: .1, smoothWheel: true });
+    var lenis = new Lenis({ lerp: .1, smoothWheel: true }); window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -603,30 +644,28 @@ html.anim [data-in]{opacity:0}
   gsap.timeline({ defaults: { ease: 'power4.out' } })
     .fromTo(heroIn[0], { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .8 }, .1)
     .from(heroChars, { yPercent: 115, duration: 1.1, stagger: .035 }, .15)
-    .from('[data-ph]', { y: 140, opacity: 0, duration: 1.4, stagger: .12, ease: 'expo.out' }, .3)
+    .from('#wallIn', { opacity: 0, scale: .82, yPercent: 8, duration: 2.4, ease: 'power3.out' }, 0)
     .fromTo(heroIn.slice(1), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08 }, .6)
-    .from('.bgword', { opacity: 0, xPercent: 6, duration: 2, ease: 'power2.out' }, .2);
+    ;
 
-  /* hero depth on scroll */
-  var heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-  gsap.to('.p1 .scr', { yPercent: -10, ease: 'none', scrollTrigger: heroST });
-  gsap.to('.p3 .scr', { yPercent: -18, ease: 'none', scrollTrigger: Object.assign({}, heroST) });
-  gsap.to('.bgword', { yPercent: 30, ease: 'none', scrollTrigger: Object.assign({}, heroST) });
-
-  /* pointer parallax on the phones (fine pointers only, resets on leave/blur) */
+  /* hero: the wall tilts flatter, zooms and dims as you scroll away */
+  gsap.to('#wallIn', { scale: 1.18, yPercent: -10, opacity: .35, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   if (fine){
-    var phones = document.getElementById('phones'), hero = document.querySelector('.hero');
-    var qx = gsap.quickTo(phones, 'x', { duration: .9, ease: 'power3.out' });
-    var qy = gsap.quickTo(phones, 'y', { duration: .9, ease: 'power3.out' });
+    var wall = document.querySelector('.wall-wrap'), hero = document.querySelector('.hero');
+    var qx = gsap.quickTo(wall, 'x', { duration: 1.2, ease: 'power3.out' });
+    var qy = gsap.quickTo(wall, 'y', { duration: 1.2, ease: 'power3.out' });
     hero.addEventListener('pointermove', function(e){
       var r = hero.getBoundingClientRect();
-      qx(((e.clientX - r.left) / r.width - .5) * 26);
-      qy(((e.clientY - r.top) / r.height - .5) * 18);
+      qx(((e.clientX - r.left) / r.width - .5) * -40);
+      qy(((e.clientY - r.top) / r.height - .5) * -30);
     });
     function rest(){ qx(0); qy(0); }
     hero.addEventListener('pointerleave', rest);
     window.addEventListener('blur', rest);
   }
+  /* pause the wall when the hero is off screen */
+  if (hasIO){ new IntersectionObserver(function(es){ document.querySelectorAll('.col').forEach(function(c){ c.style.animationPlayState = es[0].isIntersecting ? 'running' : 'paused'; }); }).observe(document.querySelector('.hero')); }
 
   /* reveals below the fold */
   gsap.utils.toArray('main [data-in]').forEach(function(el){
@@ -643,6 +682,82 @@ html.anim [data-in]{opacity:0}
 
   if (document.fonts) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* 3D gallery of the web works: one card in front, the rest turned away */
+(function(){
+  var cf = document.getElementById('cf'); if (!cf) return;
+  var W = window.WORKS || [], cards = [].slice.call(cf.querySelectorAll('.cf-card')), N = cards.length;
+  var cap = document.getElementById('cfCap'), ix = document.getElementById('cfIx'), list = document.getElementById('cfList');
+  var phone = document.querySelector('#cfPhone img');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/[?&]shot/.test(location.search)) reduce = true;
+  cf.classList.add('on');
+  var st = { a: 0 }, idx = -1, pinST = null;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  W.forEach(function(w, i){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = w.cat; b.addEventListener('click', function(){ go(i); });
+    li.appendChild(b); list.appendChild(li);
+  });
+  var listBtns = list.querySelectorAll('button');
+  function layout(){
+    var vw = window.innerWidth, step = vw > 900 ? Math.min(vw * .3, 470) : vw * .5;
+    cards.forEach(function(c, i){
+      var d = i - st.a, ad = Math.abs(d);
+      var x = d * step * (ad > 1 ? 1 - (ad - 1) * .18 : 1);
+      var rot = Math.max(-62, Math.min(62, -d * 42));
+      var z = -Math.min(ad, 3) * 320;
+      c.style.transform = 'translate(-50%,-50%) translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+      c.style.opacity = ad > 2.4 ? 0 : (1 - ad * .22).toFixed(3);
+      c.style.zIndex = 100 - Math.round(ad * 10);
+      c.style.pointerEvents = ad > 2.2 ? 'none' : '';
+      c.style.filter = ad > .5 ? 'brightness(' + (1 - Math.min(ad, 2) * .28).toFixed(2) + ')' : '';
+    });
+    var k = Math.max(0, Math.min(N - 1, Math.round(st.a)));
+    if (k !== idx) setActive(k);
+  }
+  function setActive(k){
+    idx = k; var w = W[k] || {};
+    cards.forEach(function(c, i){ c.classList.toggle('act', i === k); c.setAttribute('tabindex', i === k ? '0' : '-1'); });
+    cap.innerHTML = '<span class="no">WEB — ' + pad(k + 1) + ' / ' + w.cat + '</span><h3>' + w.t + '</h3><p>' + w.d + '</p><div class="row"><a class="open" href="' + w.n + '/">サイトを開く <span aria-hidden="true">→</span></a>' + (w.tags || []).map(function(t){ return '<span class="tagx">' + t + '</span>'; }).join('') + '</div>';
+    ix.innerHTML = '<b>' + pad(k + 1) + '</b> / ' + pad(N);
+    listBtns.forEach(function(b, i){ b.setAttribute('aria-current', i === k ? 'true' : 'false'); });
+    if (phone){ phone.style.opacity = 0; setTimeout(function(){ phone.src = 'works/' + w.n + '-sp.jpg'; phone.style.opacity = 1; }, 180); }
+  }
+  function tweenTo(t){
+    if (reduce || !window.gsap){ st.a = t; layout(); return; }
+    gsap.to(st, { a: t, duration: .9, ease: 'power3.out', overwrite: true, onUpdate: layout });
+  }
+  function go(i){
+    i = Math.max(0, Math.min(N - 1, i));
+    if (pinST){
+      var y = pinST.start + (pinST.end - pinST.start) * (i / (N - 1)) + 1;
+      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    } else tweenTo(i);
+  }
+  cards.forEach(function(c, i){
+    c.addEventListener('click', function(e){ if (i !== idx){ e.preventDefault(); go(i); } });
+  });
+  document.getElementById('cfPrev').addEventListener('click', function(){ go(idx - 1); });
+  document.getElementById('cfNext').addEventListener('click', function(){ go(idx + 1); });
+  cf.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ go(idx + 1); } else if (e.key === 'ArrowLeft'){ go(idx - 1); } });
+  /* swipe on touch screens */
+  var sx = null;
+  cf.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+  cf.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
+  window.addEventListener('resize', layout);
+  layout();
+  /* wide screens: scrolling turns the gallery while it is pinned */
+  if (!reduce && window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 901px)').matches){
+    gsap.registerPlugin(ScrollTrigger);
+    pinST = ScrollTrigger.create({ trigger: cf, start: 'top 96px', end: '+=' + (N - 1) * 70 + '%', pin: '#web', pinSpacing: true,
+      onUpdate: function(self){ tweenTo(self.progress * (N - 1)); } });
+  }
+  if (!reduce && window.gsap){
+    gsap.from('#cfStage', { opacity: 0, y: 100, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: cf, start: 'top 88%', once: true } });
+  }
 })();
 </script>
 <script>/* load the 3D background after the page itself is ready */

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杉野工務店|木の家の見本LP</title>
+<meta name="description" content="国産杉でつくる、手ざわりの続く家。工務店のホームページ制作見本(架空)です。">
+<meta name="theme-color" content="#f3eee5">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eee5; --bg2:#ebe4d8; --ink:#25221e; --sub:#6f675c; --line:rgba(37,34,30,.14);
+  --acc:#a8602c; --dark:#1b1916;
+  --min:"Shippori Mincho",serif; --en:"Cormorant Garamond","Shippori Mincho",serif; --go:"Zen Kaku Gothic New",sans-serif;
+  --gut:clamp(16px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--go);line-height:1.9;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+.en{font-family:var(--en);font-style:italic;letter-spacing:.02em}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;background:rgba(27,25,22,.86);color:#f3eee5;font-size:11px;padding:6px 14px;border-radius:99px;letter-spacing:.06em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.sample a{text-decoration:underline;margin-left:8px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:color .5s,background .5s}
+.nav.solid{color:var(--ink);background:rgba(243,238,229,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 var(--gut)}
+.logo{font-family:var(--min);font-weight:700;font-size:20px;letter-spacing:.14em;display:flex;align-items:baseline;gap:12px}
+.logo small{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;letter-spacing:.08em;opacity:.75}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:.12em}
+.nav .cta{background:var(--acc);color:#fff;padding:11px 22px;font-size:13px;letter-spacing:.1em;transition:background .3s}
+.nav .cta:hover{background:var(--dark)}
+@media (max-width:860px){.nav ul{display:none}.logo small{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:#1d2330}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,18,.45),transparent 30%,transparent 55%,rgba(10,12,18,.65))}
+.hero .copy{position:absolute;right:calc(var(--gut) + 2vw);top:20%;z-index:2;writing-mode:vertical-rl;font-family:var(--min);font-weight:500;font-size:clamp(30px,4.2vw,62px);line-height:1.7;letter-spacing:.2em}
+.hero .copy span{display:block;overflow:hidden}
+.hero .copy span i{display:block;font-style:normal}
+.hero .bottom{position:absolute;left:var(--gut);right:var(--gut);bottom:40px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero .bottom p{font-family:var(--min);font-size:clamp(13px,1.1vw,15px);letter-spacing:.12em;line-height:2.1;max-width:420px}
+.hero .bottom .en{font-size:clamp(14px,1.2vw,17px);opacity:.85}
+.hero .scroll{width:1px;height:70px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero .scroll::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:drop 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drop{to{top:110%}}
+@media (max-width:700px){.hero .copy{top:16%;font-size:clamp(28px,8.6vw,40px)}.hero .bottom .en{display:none}}
+
+/* intro */
+.intro{padding:clamp(110px,15vw,220px) 0 clamp(80px,10vw,140px)}
+.intro .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.label{font-family:var(--en);font-style:italic;font-size:15px;color:var(--acc);letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:28px;height:1px;background:var(--acc)}
+.intro h2{font-family:var(--min);font-weight:500;font-size:clamp(28px,3.4vw,50px);line-height:1.7;letter-spacing:.08em;margin:26px 0 34px}
+.intro p{color:var(--sub);font-size:15px;line-height:2.3;max-width:520px}
+.intro .img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.intro .img img{width:100%;height:118%;object-fit:cover;position:absolute;top:-9%}
+.intro .img figcaption{position:absolute;left:-1px;bottom:-1px;background:var(--bg);padding:12px 18px 0 0;font-family:var(--en);font-style:italic;font-size:14px;color:var(--sub)}
+@media (max-width:860px){.intro .grid{grid-template-columns:1fr}.intro .img{aspect-ratio:4/3.4}}
+
+/* big band photo */
+.band{position:relative;height:clamp(380px,70vh,720px);overflow:hidden}
+.band img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover}
+.band .word{position:absolute;left:var(--gut);bottom:30px;color:#fff;font-family:var(--en);font-style:italic;font-size:clamp(54px,11vw,170px);line-height:.9;letter-spacing:-.01em;text-shadow:0 10px 40px rgba(0,0,0,.25)}
+
+/* features */
+.feat{padding:clamp(100px,13vw,190px) 0}
+.feat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(50px,7vw,100px);flex-wrap:wrap}
+.feat-head h2{font-family:var(--min);font-weight:500;font-size:clamp(28px,3.6vw,52px);letter-spacing:.1em;line-height:1.5;margin-top:18px}
+.feat-head p{color:var(--sub);max-width:380px;font-size:14px}
+.f{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,6vw,100px);align-items:center;padding:clamp(40px,5vw,70px) 0;border-top:1px solid var(--line)}
+.f:nth-child(even){grid-template-columns:1fr 1.15fr}
+.f:nth-child(even) .fi{order:2}
+.fi{overflow:hidden;aspect-ratio:5/4;position:relative}
+.fi img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.f .no{font-family:var(--en);font-style:italic;font-size:clamp(70px,8vw,120px);line-height:1;color:var(--acc);opacity:.9}
+.f h3{font-family:var(--min);font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:.1em;margin:14px 0 20px;line-height:1.6}
+.f p{color:var(--sub);font-size:15px;line-height:2.2}
+.f .kw{display:inline-block;margin-top:24px;font-size:12px;letter-spacing:.16em;border-bottom:1px solid var(--ink);padding-bottom:4px}
+@media (max-width:860px){.f,.f:nth-child(even){grid-template-columns:1fr}.f:nth-child(even) .fi{order:0}}
+
+/* numbers */
+.nums{background:var(--dark);color:#efe8dc;padding:clamp(90px,11vw,150px) 0}
+.nums ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.nums li{border-left:1px solid rgba(239,232,220,.2);padding:6px 0 6px clamp(16px,2vw,30px)}
+.nums b{display:block;font-family:var(--en);font-weight:400;font-size:clamp(54px,6.6vw,104px);line-height:1}
+.nums b small{font-family:var(--min);font-size:.26em;margin-left:6px;letter-spacing:.1em}
+.nums li>span{display:block;margin-top:12px;font-size:13px;letter-spacing:.14em;color:#a99f90}
+.nums h2{font-family:var(--min);font-weight:500;font-size:clamp(22px,2.4vw,32px);letter-spacing:.14em;margin-bottom:clamp(40px,6vw,80px)}
+@media (max-width:860px){.nums ul{grid-template-columns:1fr 1fr;gap:44px 16px}}
+
+/* works: horizontal */
+.works{position:relative;padding:clamp(100px,12vw,170px) 0 0;overflow:hidden}
+.works .head{padding:0 var(--gut);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.works h2{font-family:var(--min);font-weight:500;font-size:clamp(28px,3.6vw,52px);letter-spacing:.1em;margin-top:18px}
+.works .count{font-family:var(--en);font-style:italic;font-size:18px;color:var(--sub)}
+.rail{display:flex;gap:clamp(18px,2.4vw,36px);padding:clamp(40px,6vw,80px) var(--gut) clamp(100px,12vw,170px);width:max-content}
+.w{width:clamp(280px,38vw,560px);flex:none}
+.w .im{aspect-ratio:4/3;overflow:hidden}
+.w .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.w:hover .im img{transform:scale(1.05)}
+.w .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:16px}
+.w h3{font-family:var(--min);font-weight:500;font-size:clamp(17px,1.5vw,21px);letter-spacing:.1em}
+.w .cap span{font-family:var(--en);font-style:italic;color:var(--sub);font-size:15px;white-space:nowrap}
+.w p{color:var(--sub);font-size:13px;margin-top:6px}
+@media (max-width:860px){.rail{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.w{width:78vw;scroll-snap-align:start}}
+
+/* flow */
+.flow{background:var(--bg2);padding:clamp(100px,12vw,170px) 0}
+.flow h2{font-family:var(--min);font-weight:500;font-size:clamp(28px,3.6vw,52px);letter-spacing:.1em;margin:18px 0 clamp(40px,6vw,80px)}
+.flow ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.flow li{padding:34px 30px 40px 0;border-bottom:1px solid var(--line)}
+.flow li:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.flow li:not(:nth-child(3n+1)){padding-left:30px}
+.flow li .n{font-family:var(--en);font-style:italic;font-size:15px;color:var(--acc)}
+.flow li b{display:block;font-family:var(--min);font-weight:500;font-size:20px;letter-spacing:.1em;margin:10px 0 8px}
+.flow li p{font-size:13px;color:var(--sub);line-height:2}
+@media (max-width:860px){.flow ol{grid-template-columns:1fr}.flow li,.flow li:not(:nth-child(3n+1)){padding:26px 0;border-right:0!important}}
+
+/* voice */
+.voice{padding:clamp(100px,12vw,170px) 0}
+.voice blockquote{font-family:var(--min);font-weight:500;font-size:clamp(20px,2.6vw,36px);line-height:1.9;letter-spacing:.08em;max-width:980px}
+.voice blockquote::before{content:"“";display:block;font-family:var(--en);font-size:clamp(80px,9vw,140px);line-height:.6;color:var(--acc);margin-bottom:20px}
+.voice cite{display:block;margin-top:30px;font-style:normal;font-size:13px;color:var(--sub);letter-spacing:.12em}
+
+/* cta */
+.cta-sec{position:relative;overflow:hidden;color:#fff;padding:clamp(130px,16vw,240px) 0;text-align:center;background:#1b1f27}
+.cta-sec>img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;opacity:.55}
+.cta-sec .wrap{position:relative}
+.cta-sec h2{font-family:var(--min);font-weight:500;font-size:clamp(30px,4.4vw,64px);letter-spacing:.14em;line-height:1.6}
+.cta-sec p{margin:24px auto 44px;max-width:520px;font-size:15px;opacity:.9}
+.btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:16px;padding:20px 34px;font-size:14px;letter-spacing:.14em;transition:background .35s,color .35s}
+.b1{background:var(--acc);color:#fff}.b1:hover{background:#fff;color:var(--ink)}
+.b2{border:1px solid rgba(255,255,255,.6)}.b2:hover{background:#fff;color:var(--ink)}
+footer{background:var(--dark);color:#a99f90;font-size:12px;padding:46px 0 80px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:#efe8dc}
+
+[data-lines]>span{display:block}
+html.anim [data-in]{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero .scroll::after{animation:none}}
+</style>
+</head>
+<body>
+<p class="sample">※架空の工務店の制作見本です<a href="../#web">← 一覧へ</a></p>
+<header class="nav" id="nav">
+  <div class="in">
+    <a class="logo" href="#top">杉野工務店<small>Sugino Wood Works</small></a>
+    <nav aria-label="メイン"><ul><li><a href="#about">想い</a></li><li><a href="#feature">こだわり</a></li><li><a href="#works">施工例</a></li><li><a href="#flow">家づくりの流れ</a></li></ul></nav>
+    <a class="cta" href="#contact">見学会を予約</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="ph"><img src="images/hero.jpg" alt="夕暮れの山あいに建つ、明かりの灯った木の平屋" id="heroImg"></div>
+  <h1 class="copy" aria-label="手ざわりの、続く家。"><span aria-hidden="true"><i>手ざわりの、</i></span><span aria-hidden="true"><i>続く家。</i></span></h1>
+  <div class="bottom">
+    <p>国産の杉と、職人の手で。<br>住むほどに味わいの深まる家を、<br>この町で五十六年つくっています。</p>
+    <span class="en">Wooden House Builder — since 1968</span>
+    <span class="scroll" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div class="wrap grid">
+    <div>
+      <p class="label" data-in>Our Thought</p>
+      <h2 data-lines><span>新しいときより、</span><span>十年後のほうが</span><span>好きになる家を。</span></h2>
+      <p data-in>無垢の木は、傷も日焼けも、暮らしの記憶として刻んでいきます。わたしたちは、流行りの形よりも、長く付き合える素材と間取りを大切にしてきました。設計から施工、引き渡し後の手入れまで、同じ大工がずっと寄り添います。</p>
+    </div>
+    <figure class="img" data-par><img src="images/living.jpg" alt="朝の光が差し込む、杉の天井とオークの床のリビング" loading="lazy"><figcaption>Living — morning light</figcaption></figure>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><img src="images/hands.jpg" alt="" data-band loading="lazy"><span class="word">Made by hands.</span></div>
+
+<section class="feat" id="feature">
+  <div class="wrap">
+    <div class="feat-head">
+      <div><p class="label" data-in>Three Commitments</p><h2 data-lines><span>杉野の、三つのこだわり。</span></h2></div>
+      <p data-in>見た目の美しさだけでなく、夏の涼しさ、冬の暖かさ、そして手入れのしやすさまで。毎日の「心地いい」を、素材と設計で支えます。</p>
+    </div>
+    <div class="list">
+      <article class="f">
+        <div class="fi"><img src="images/hands.jpg" alt="カンナで杉板を削る大工の手元" loading="lazy" data-zoom></div>
+        <div data-in><span class="no">01</span><h3>木を、自分の目で選ぶ。</h3><p>柱や梁に使う杉は、社長と大工が山に入り、一本ずつ選んでいます。半年以上かけてゆっくり乾かした木は、反りや割れが少なく、香りも長く続きます。</p><span class="kw">国産材率 92%</span></div>
+      </article>
+      <article class="f">
+        <div class="fi"><img src="images/kitchen.jpg" alt="夕方の明かりが灯る、木のキッチン" loading="lazy" data-zoom></div>
+        <div data-in><span class="no">02</span><h3>光と風を、設計する。</h3><p>土地ごとに、季節の日差しと風の通り道を測ってから窓の位置を決めます。冷暖房に頼りすぎず、一年を通して過ごしやすい家になります。</p><span class="kw">断熱等級6 標準</span></div>
+      </article>
+      <article class="f">
+        <div class="fi"><img src="images/snow.jpg" alt="雪の夕暮れに明かりの灯る切妻屋根の家" loading="lazy" data-zoom></div>
+        <div data-in><span class="no">03</span><h3>建てたあとも、ずっと。</h3><p>引き渡しから30年間、定期点検を無料で行います。小さな傷の補修や、暮らしの変化に合わせたリフォームも、同じ大工が対応します。</p><span class="kw">30年間 無料点検</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="nums" aria-label="数字で見る杉野工務店">
+  <div class="wrap">
+    <h2 data-in>数字で見る、杉野工務店。</h2>
+    <ul>
+      <li data-in><b><span data-count="56">56</span><small>年</small></b><span>創業からの年数</span></li>
+      <li data-in><b><span data-count="12">12</span><small>棟</small></b><span>1年に建てる家の数</span></li>
+      <li data-in><b><span data-count="92">92</span><small>%</small></b><span>国産材の使用率</span></li>
+      <li data-in><b><span data-count="30">30</span><small>年</small></b><span>無料の定期点検</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="head">
+    <div><p class="label" data-in>Works</p><h2 data-lines><span>これまでの家。</span></h2></div>
+    <span class="count">04 houses</span>
+  </div>
+  <div class="rail" id="rail">
+    <article class="w"><div class="im"><img src="images/hero.jpg" alt="山あいの平屋の外観" loading="lazy"></div><div class="cap"><h3>霧の谷の平屋</h3><span>2024</span></div><p>延床 28坪|夫婦ふたりの、縁側のある家</p></article>
+    <article class="w"><div class="im"><img src="images/living.jpg" alt="杉天井のリビング" loading="lazy"></div><div class="cap"><h3>朝の光のリビング</h3><span>2023</span></div><p>延床 34坪|吹き抜けと大きな窓のある家</p></article>
+    <article class="w"><div class="im"><img src="images/kitchen.jpg" alt="木のキッチン" loading="lazy"></div><div class="cap"><h3>夕暮れの台所</h3><span>2023</span></div><p>延床 31坪|料理が好きなご家族の家</p></article>
+    <article class="w"><div class="im"><img src="images/snow.jpg" alt="雪の中の切妻屋根の家" loading="lazy"></div><div class="cap"><h3>雪国の切妻屋根</h3><span>2022</span></div><p>延床 36坪|冬も暖かい、高断熱の家</p></article>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <p class="label" data-in>Flow</p>
+    <h2 data-lines><span>家づくりの流れ。</span></h2>
+    <ol>
+      <li data-in><span class="n">Step 01</span><b>見学会・ご相談</b><p>完成した家やモデルハウスで、木の家の心地よさを体感してください。</p></li>
+      <li data-in><span class="n">Step 02</span><b>敷地の調査</b><p>日当たり、風、周りの景色。土地のことを、いっしょに歩いて確かめます。</p></li>
+      <li data-in><span class="n">Step 03</span><b>設計・お見積り</b><p>暮らし方をじっくりうかがい、図面と模型でご提案します。</p></li>
+      <li data-in><span class="n">Step 04</span><b>木を選ぶ</b><p>ご希望の方は、山や製材所へ。家の柱になる木をいっしょに選べます。</p></li>
+      <li data-in><span class="n">Step 05</span><b>施工</b><p>月に一度、現場で進み具合をご報告します。いつでも見学できます。</p></li>
+      <li data-in><span class="n">Step 06</span><b>お引き渡し・点検</b><p>暮らし始めてからが本番。30年間、定期的にうかがいます。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="voice">
+  <div class="wrap">
+    <p class="label" data-in>Voice</p>
+    <blockquote data-in style="margin-top:30px">冬の朝、床がひやっとしないことに驚きました。子どもが裸足で走り回るのを見るたび、この家にしてよかったと思います。</blockquote>
+    <cite data-in>— 2023年にお引き渡し|K様ご家族(4人暮らし)</cite>
+  </div>
+</section>
+
+<section class="cta-sec" id="contact">
+  <img src="images/snow.jpg" alt="" aria-hidden="true" loading="lazy" data-band>
+  <div class="wrap">
+    <p class="label" data-in style="justify-content:center;color:#e0b48a">Open House</p>
+    <h2 data-in style="margin-top:22px">木の家を、<br>体で感じてください。</h2>
+    <p data-in>毎月第2・第4週末に、完成見学会を開いています。少人数・予約制なので、気になることを何でもお聞きください。</p>
+    <div class="btns" data-in><a class="b b1" href="#contact">見学会を予約する <span aria-hidden="true">→</span></a><a class="b b2" href="#contact">資料を請求する</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span class="logo">杉野工務店</span><span>※このページは制作見本です。社名・数値・お客様の声はすべて架空です。写真はAIで生成したイメージです。</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  function ns(){ nav.classList.toggle('solid', window.scrollY > window.innerHeight * .8); }
+  window.addEventListener('scroll', ns, {passive:true}); ns();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap || /[?&]shot/.test(location.search)) return;
+  document.documentElement.classList.add('anim');
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){ var l = new Lenis({lerp:.09}); l.on('scroll', ScrollTrigger.update); gsap.ticker.add(function(t){ l.raf(t*1000); }); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var el = document.querySelector(a.getAttribute('href')); if (el){ e.preventDefault(); l.scrollTo(el); } }); }); }
+
+  /* hero: photo settles, vertical copy rises line by line */
+  gsap.to('#heroImg', {scale:1, duration:2.8, ease:'power2.out'});
+  gsap.from('.hero .copy i', {yPercent:105, duration:1.6, ease:'power4.out', stagger:.25, delay:.4});
+  gsap.from('.hero .bottom > *', {opacity:0, y:20, duration:1.2, stagger:.12, delay:1.1});
+  gsap.to('#heroImg', {yPercent:12, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+
+  /* line reveals */
+  document.querySelectorAll('[data-lines]').forEach(function(h){
+    var spans = h.querySelectorAll('span');
+    spans.forEach(function(s){ s.style.display = 'block'; s.style.overflow = 'hidden'; s.innerHTML = '<i style="display:block;font-style:normal">' + s.innerHTML + '</i>'; });
+    gsap.from(h.querySelectorAll('i'), {yPercent:110, duration:1.3, ease:'power4.out', stagger:.12, scrollTrigger:{trigger:h, start:'top 85%', once:true}});
+  });
+  gsap.utils.toArray('[data-in]').forEach(function(el){
+    gsap.to(el, {opacity:1, y:0, duration:1.2, ease:'power3.out', startAt:{y:30}, scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+  /* parallax photos */
+  gsap.utils.toArray('[data-par] img').forEach(function(im){ gsap.to(im, {yPercent:-12, ease:'none', scrollTrigger:{trigger:im.parentNode, scrub:true}}); });
+  gsap.utils.toArray('[data-band]').forEach(function(im){ gsap.fromTo(im, {yPercent:-8}, {yPercent:8, ease:'none', scrollTrigger:{trigger:im.parentNode, scrub:true}}); });
+  gsap.utils.toArray('[data-zoom]').forEach(function(im){ gsap.to(im, {scale:1, ease:'none', scrollTrigger:{trigger:im.parentNode, start:'top bottom', end:'center center', scrub:true}}); });
+  /* counters */
+  gsap.utils.toArray('[data-count]').forEach(function(el){
+    var o = {v:0}, n = +el.dataset.count;
+    gsap.to(o, {v:n, duration:2, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 85%', once:true}, onUpdate:function(){ el.textContent = Math.round(o.v); }});
+  });
+  /* works: pinned horizontal travel on wide screens */
+  ScrollTrigger.matchMedia({'(min-width: 861px)': function(){
+    var rail = document.getElementById('rail');
+    gsap.to(rail, {x:function(){ return -(rail.scrollWidth - window.innerWidth); }, ease:'none',
+      scrollTrigger:{trigger:'.works', start:'top top', end:function(){ return '+=' + (rail.scrollWidth - window.innerWidth); }, pin:true, scrub:1, invalidateOnRefresh:true}});
+  }});
+})();
+</script>
+</body>
+</html>
