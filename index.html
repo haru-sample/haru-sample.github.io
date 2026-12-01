@@ -328,6 +328,22 @@ html.light .contact{background:linear-gradient(180deg,var(--bg),#fbe3ea)}
 html.light .faq summary .pm::before,html.light .faq summary .pm::after{background:var(--ink)}
 html.light .faq details[open] .pm::before,html.light .faq details[open] .pm::after{background:#fff}
 html.light ::selection{background:var(--pink);color:#fff}
+/* light gray variant (?bg=gray) */
+html.light.gray{--bg:#eeeff1;--bg2:#e2e4e7;--sub:#54575d;--mute:#86898f}
+html.light.gray .nav.scrolled{background:rgba(238,239,241,.82)}
+html.light.gray .tile{box-shadow:0 0 0 1px rgba(24,23,27,.06),0 30px 60px -30px rgba(30,34,42,.35)}
+html.light.gray .hero-shade{background:
+  linear-gradient(90deg,rgba(238,239,241,.94) 0%,rgba(238,239,241,.84) 30%,rgba(238,239,241,.35) 52%,transparent 68%),
+  radial-gradient(ellipse 50% 70% at 22% 56%,rgba(238,239,241,.65) 0%,transparent 100%),
+  linear-gradient(180deg,rgba(238,239,241,.75) 0%,transparent 18%,transparent 70%,var(--bg) 100%)}
+@media (max-width:900px){html.light.gray .hero-shade{background:linear-gradient(180deg,rgba(238,239,241,.6) 0%,rgba(238,239,241,.86) 38%,rgba(238,239,241,.93) 70%,var(--bg) 100%)}}
+html.light.gray .marquee{background:rgba(238,239,241,.6)}
+html.light.gray .browser{box-shadow:0 0 0 1px rgba(24,23,27,.08),0 40px 80px -40px rgba(30,34,42,.45)}
+html.light.gray .bar{background:#f2f3f5}
+html.light.gray .bar i{background:#d4d6da}
+html.light.gray .card .frame{background:#e3e5e8}
+html.light.gray .why article{box-shadow:0 20px 50px -30px rgba(30,34,42,.25)}
+html.light.gray .contact{background:linear-gradient(180deg,var(--bg),#f7e2e9)}
 /* JS-only hidden start (class removed when animations finish or fail) */
 html.anim [data-in]{opacity:0}
 @media (prefers-reduced-motion:reduce){
@@ -338,7 +354,7 @@ html.anim [data-in]{opacity:0}
 }
 </style>
 <script>/* light theme is the default; ?theme=dark shows the dark version (kept within the tab) */
-(function(){var q=location.search,d=/[?&]theme=dark\b/.test(q),l=/[?&]theme=light\b/.test(q);try{if(d)sessionStorage.setItem('haru-theme','dark');if(l)sessionStorage.removeItem('haru-theme');d=d||(!l&&sessionStorage.getItem('haru-theme')==='dark');}catch(e){}if(!d){document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').setAttribute('content','#f5f2ec');}})();</script>
+(function(){var q=location.search,d=/[?&]theme=dark\b/.test(q),l=/[?&]theme=light\b/.test(q);try{if(d)sessionStorage.setItem('haru-theme','dark');if(l)sessionStorage.removeItem('haru-theme');d=d||(!l&&sessionStorage.getItem('haru-theme')==='dark');}catch(e){}var g=/[?&]bg=gray\b/.test(q);try{if(g)sessionStorage.setItem('haru-bg','gray');if(/[?&]bg=cream\b/.test(q))sessionStorage.removeItem('haru-bg');g=g||sessionStorage.getItem('haru-bg')==='gray';}catch(e){}if(!d){var h=document.documentElement;h.classList.add('light');if(g)h.classList.add('gray');document.querySelector('meta[name=theme-color]').setAttribute('content',g?'#eeeff1':'#f5f2ec');}})();</script>
 </head>
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
