@@ -81,18 +81,59 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     loader.load(src, function(tx){ tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mat.map = tx; mat.needsUpdate = true; mat.userData.ok = true; });
     return mat;
   });
+  /* pattern: ?wall=tilt (default) | tunnel | drum | float — remembered for the tab */
+  var MODE = 'tilt';
+  try { var mq = (location.search.match(/[?&]wall=(tilt|tunnel|drum|float)\b/) || [])[1];
+    if (mq) sessionStorage.setItem('haru-wall', mq); MODE = mq || sessionStorage.getItem('haru-wall') || 'tilt'; } catch (e) {}
   var TW = 2.6, TH = 1.625, GAP = .26, STEP = TH + GAP;
-  var COLS = small ? 9 : 15, ROWS = small ? 9 : 11, LOOP = ROWS * STEP;
   var tgeo = new THREE.PlaneGeometry(TW, TH);
-  var wall = new THREE.Group(); wall.rotation.set(small ? -.5 : -.78, 0, .35); scene.add(wall);
-  var cols = [];
-  for (var c = 0; c < COLS; c++){
-    var col = new THREE.Group(); col.position.x = (c - (COLS - 1) / 2) * (TW + GAP);
-    for (var r = 0; r < ROWS; r++){
-      var tm = new THREE.Mesh(tgeo, tmats[(c * 7 + r * 3) % tmats.length]);
-      tm.position.y = r * STEP - LOOP / 2; tm.renderOrder = -1; col.add(tm);
+  var wall = new THREE.Group(); scene.add(wall);
+  var nTile = 0;
+  function tile(parent){ var m = new THREE.Mesh(tgeo, tmats[(nTile * 7 + (nTile / tmats.length | 0)) % tmats.length]); nTile++; m.renderOrder = -1; parent.add(m); return m; }
+  var cols = [], LOOP = 0, rings = [], floats = [];
+  if (MODE === 'tilt'){
+    /* the hero's tilted wall, columns sliding up/down */
+    var COLS = small ? 9 : 15, ROWS = small ? 9 : 11; LOOP = ROWS * STEP;
+    wall.rotation.set(small ? -.5 : -.78, 0, .35);
+    for (var c = 0; c < COLS; c++){
+      var col = new THREE.Group(); col.position.x = (c - (COLS - 1) / 2) * (TW + GAP);
+      for (var r = 0; r < ROWS; r++) tile(col);
+      wall.add(col); cols.push({ g: col, dir: c % 2 ? 1 : -1, speed: .12 + (c % 3) * .03, off: c * 1.7 });
     }
-    wall.add(col); cols.push({ g: col, dir: c % 2 ? 1 : -1, speed: .12 + (c % 3) * .03, off: c * 1.7 });
+  } else if (MODE === 'tunnel'){
+    /* a corridor lined with sites; scrolling flies you forward through it */
+    var AROUND = small ? 10 : 14, DEEP = small ? 10 : 12, RAD = small ? 4.6 : 6.6, GAPZ = TW + .5; LOOP = DEEP * GAPZ;
+    for (var d = 0; d < DEEP; d++){
+      var ring = new THREE.Group();
+      for (var k2 = 0; k2 < AROUND; k2++){
+        var holder = new THREE.Group(); holder.rotation.z = k2 / AROUND * Math.PI * 2 + (d % 2) * Math.PI / AROUND;
+        var tm = tile(holder); tm.position.y = -RAD; tm.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+        ring.add(holder);
+      }
+      wall.add(ring); rings.push({ g: ring, base: d * GAPZ });
+    }
+  } else if (MODE === 'drum'){
+    /* you stand inside a slowly turning drum of sites */
+    var AR = small ? 26 : 40, RW = small ? 8 : 10, DR = small ? 15 : 23; LOOP = RW * STEP;
+    for (var c3 = 0; c3 < AR; c3++){
+      var arm = new THREE.Group(); arm.rotation.y = c3 / AR * Math.PI * 2;
+      var col3 = new THREE.Group(); col3.position.z = -DR; arm.add(col3);
+      for (var r3 = 0; r3 < RW; r3++) tile(col3);
+      wall.add(arm); cols.push({ g: col3, dir: c3 % 2 ? 1 : -1, speed: .08, off: c3 * 1.3 });
+    }
+  } else {
+    /* sites drifting at different depths, like a gallery in space */
+    var NF = small ? 70 : 120;
+    for (var f = 0; f < NF; f++){
+      var fm = tile(wall), side = f % 2 ? 1 : -1;
+      var fx = side * (small ? 1 + Math.random() * 4 : 2.5 + Math.random() * 11);
+      var fz = -2 - Math.random() * 15;
+      var fy = 6 - (f / NF) * 58 + (Math.random() - .5) * 3;
+      fm.position.set(fx, fy, fz);
+      fm.rotation.set((Math.random() - .5) * .5, -side * (.25 + Math.random() * .5), (Math.random() - .5) * .25);
+      var sc = .7 + Math.random() * .7; fm.scale.set(sc, sc, 1);
+      floats.push({ m: fm, y: fy, ry: fm.rotation.y, ph: Math.random() * 6.28 });
+    }
   }
 
   function size(){
@@ -128,12 +169,31 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     for (var j = 0; j < tmats.length; j++) tmats[j].opacity = tmats[j].userData.ok ? wop : 0;
     wall.visible = wop > .001;
     var camY = 1 - sy * 46 - my * .6;
-    wall.position.set(mx * -.6, camY - (small ? .5 : 1.5), small ? -9 : -12.5);
+    var sc2 = window.scrollY;
+    if (MODE === 'tilt'){
+      wall.position.set(mx * -.6, camY - (small ? .5 : 1.5), small ? -9 : -12.5);
+    } else if (MODE === 'tunnel'){
+      wall.position.set(0, camY - .6, 0);
+      wall.rotation.z = t * .025 + sc2 * .00025;
+      for (var g2 = 0; g2 < rings.length; g2++){
+        var zz = ((rings[g2].base + sc2 * .006 + t * .35) % LOOP + LOOP) % LOOP;
+        rings[g2].g.position.z = 7 - zz;
+      }
+    } else if (MODE === 'drum'){
+      wall.position.set(0, camY - .8, 10);
+      wall.rotation.y = t * .02 + sc2 * .00035 + mx * .08;
+    } else {
+      for (var h2 = 0; h2 < floats.length; h2++){
+        var fl = floats[h2];
+        fl.m.position.y = fl.y + Math.sin(t * .4 + fl.ph) * .25;
+        fl.m.rotation.y = fl.ry + Math.sin(t * .3 + fl.ph) * .08;
+      }
+    }
     for (var k = 0; k < cols.length; k++){
-      var cl = cols[k], o = (t * cl.speed + window.scrollY * .0028 + cl.off) * cl.dir;
+      var cl = cols[k], o = (t * cl.speed + sc2 * .0028 + cl.off) * cl.dir;
       o = ((o % LOOP) + LOOP) % LOOP;
       var ch = cl.g.children;
-      for (var q = 0; q < ch.length; q++){ var yy = q * STEP + o; yy = yy % LOOP; ch[q].position.y = yy - LOOP / 2; }
+      for (var q = 0; q < ch.length; q++){ var yy = (q * STEP + o) % LOOP; ch[q].position.y = yy - LOOP / 2; }
     }
     /* camera glides down through the field; nearer shapes pass faster than far ones (real parallax) */
     camera.position.set(mx * 1.2, camY, 10);

@@ -348,6 +348,20 @@ html.light.gray body{background:radial-gradient(ellipse 120% 80% at 50% 0%,#f7f8
 html.light.gray #bg3d{filter:none;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 5%,rgba(0,0,0,.42) 24%,rgba(0,0,0,.42) 76%,#000 95%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,#000 5%,rgba(0,0,0,.42) 24%,rgba(0,0,0,.42) 76%,#000 95%,#000 100%)}
 @media (max-width:760px){html.light.gray #bg3d{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.9) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.5) 22%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.9) 100%)}}
 html.light.gray #bg3d.ready{opacity:1}
+/* gray: FAQ and order flow sit on frosted panels so the moving background never fights the text */
+html.light.gray .faq,html.light.gray .steps{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-radius:24px;box-shadow:0 0 0 1px rgba(24,23,27,.05),0 30px 70px -40px rgba(30,34,42,.4)}
+html.light.gray .faq{border-top:0;padding:6px 40px}
+html.light.gray .faq details:last-child{border-bottom:0}
+html.light.gray .faq details p{color:#45484e}
+html.light.gray .steps{padding:44px 40px 40px}
+html.light.gray .steps::before,html.light.gray .steps::after{left:40px;right:40px;top:59px}
+html.light.gray .steps li::before{background:#fff}
+html.light.gray .steps span{color:#45484e}
+@media (max-width:900px){
+  html.light.gray .faq{padding:2px 22px}
+  html.light.gray .steps{padding:30px 22px}
+  html.light.gray .steps::before,html.light.gray .steps::after{left:37px;right:auto;top:30px;bottom:30px}
+}
 /* JS-only hidden start (class removed when animations finish or fail) */
 html.anim [data-in]{opacity:0}
 @media (prefers-reduced-motion:reduce){
@@ -770,7 +784,9 @@ html.anim [data-in]{opacity:0}
     ;
 
   /* hero: the wall tilts flatter, zooms and dims as you scroll away */
-  gsap.to('#wallIn', { scale: 1.18, yPercent: -10, opacity: .35, ease: 'none',
+  /* on the wrapper, not #wallIn: the intro animates #wallIn from hidden, and sharing it made the
+     wall fade back to hidden when you scrolled back to the top */
+  gsap.fromTo('.wall-wrap', { scale: 1, yPercent: 0, opacity: 1 }, { scale: 1.18, yPercent: -6, opacity: .35, ease: 'none', immediateRender: false,
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   if (fine){
     var wall = document.querySelector('.wall-wrap'), hero = document.querySelector('.hero');
@@ -926,6 +942,6 @@ html.anim [data-in]{opacity:0}
 })();
 </script>
 <script>/* load the 3D background after the page itself is ready */
-window.addEventListener('load',function(){var s=document.createElement('script');s.type='module';s.src=document.documentElement.classList.contains('gray')?'bg3d-gray.js?v=3':'bg3d.js?v=6';document.body.appendChild(s);});</script>
+window.addEventListener('load',function(){var s=document.createElement('script');s.type='module';s.src=document.documentElement.classList.contains('gray')?'bg3d-gray.js?v=5':'bg3d.js?v=6';document.body.appendChild(s);});</script>
 </body>
 </html>
