@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMO hair|美容室の見本サイト</title>
+<meta name="description" content="静かに、美しく。ひとりの時間を大切にする美容室のホームページ制作見本(架空)です。">
+<meta name="theme-color" content="#eeeae4">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eeeae4;--bg2:#e4ded5;--ink:#2a2725;--sub:#7a726a;--line:rgba(42,39,37,.15);--acc:#8f7b68;--en:"Cormorant Garamond",serif;--go:"Zen Kaku Gothic New",sans-serif;--gut:clamp(16px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--go);font-size:14px;line-height:2;letter-spacing:.04em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.en{font-family:var(--en);font-weight:300}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);font-size:11px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.sample a{text-decoration:underline;margin-left:8px}
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:26px var(--gut);mix-blend-mode:difference;color:#fff}
+.logo{font-family:var(--en);font-size:26px;letter-spacing:.3em}
+.nav ul{display:flex;gap:34px;list-style:none;font-family:var(--en);font-size:16px;letter-spacing:.14em}
+@media (max-width:760px){.nav ul{display:none}}
+/* hero: split editorial */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:120px var(--gut) 50px;gap:clamp(24px,4vw,70px)}
+.hero h1{font-family:var(--en);font-weight:300;font-size:clamp(64px,10vw,170px);line-height:.88;letter-spacing:-.02em}
+.hero h1 i{font-style:italic}
+.hero .jp{margin-top:34px;font-size:15px;letter-spacing:.2em;line-height:2.4}
+.hero .meta{display:flex;gap:30px;margin-top:40px;font-size:12px;color:var(--sub);letter-spacing:.14em}
+.hero .pic{position:relative;height:calc(100svh - 170px);min-height:440px;overflow:hidden;border-radius:999px 999px 0 0}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero .badge{position:absolute;left:20px;bottom:24px;width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font-family:var(--en);font-size:15px;line-height:1.3;letter-spacing:.1em;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:96px}.hero .pic{height:62vh;order:-1}.hero .badge{left:auto;right:10px;bottom:10px;width:96px;height:96px;font-size:12px}}
+/* concept */
+.concept{padding:clamp(110px,14vw,200px) 0}
+.concept .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px);align-items:center}
+.lab{font-family:var(--en);font-style:italic;font-size:18px;color:var(--acc);letter-spacing:.06em}
+.concept h2{font-weight:400;font-size:clamp(19px,1.9vw,26px);line-height:2;letter-spacing:.16em;margin:20px 0 28px}
+.concept p{color:var(--sub);max-width:460px}
+.concept .img{aspect-ratio:16/10;overflow:hidden}
+.concept .img img{width:100%;height:120%;object-fit:cover}
+@media (max-width:760px){.concept .grid{grid-template-columns:1fr}}
+/* menu */
+.menu{background:var(--bg2);padding:clamp(100px,12vw,170px) 0}
+.menu .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,80px)}
+.menu h2{font-family:var(--en);font-weight:300;font-size:clamp(60px,9vw,140px);line-height:.9}
+.menu .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,100px)}
+.menu dl{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
+.menu dt,.menu dd{padding:22px 0;border-bottom:1px solid var(--line)}
+.menu dt b{display:block;font-weight:500;font-size:16px;letter-spacing:.12em}
+.menu dt small{color:var(--sub);font-size:12px}
+.menu dd{font-family:var(--en);font-size:24px;text-align:right}
+.menu h3{font-family:var(--en);font-style:italic;font-weight:300;font-size:28px;margin-bottom:14px}
+@media (max-width:760px){.menu .cols{grid-template-columns:1fr;gap:40px}}
+/* stylist band */
+.band{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.band .im{overflow:hidden;position:relative}
+.band .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(50px,8vw,120px) var(--gut)}
+.band blockquote{font-family:var(--en);font-style:italic;font-weight:300;font-size:clamp(32px,3.8vw,56px);line-height:1.25;margin:22px 0 28px}
+.band p{color:var(--sub);max-width:420px}
+.band .who{margin-top:30px;font-size:12px;letter-spacing:.2em}
+@media (max-width:760px){.band{grid-template-columns:1fr}.band .im{min-height:60vh}}
+/* reserve */
+.res{padding:clamp(120px,15vw,220px) 0;text-align:center}
+.res h2{font-family:var(--en);font-weight:300;font-size:clamp(56px,10vw,160px);line-height:.9}
+.res p{margin:28px auto 40px;color:var(--sub)}
+.res .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:99px;font-size:13px;letter-spacing:.16em;border:1px solid var(--ink);transition:background .4s,color .4s}
+.b:hover,.b.f{background:var(--ink);color:var(--bg)}.b.f:hover{background:transparent;color:var(--ink)}
+.info{display:flex;justify-content:center;gap:clamp(20px,5vw,70px);margin-top:60px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.info b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+footer{border-top:1px solid var(--line);padding:30px var(--gut) 80px;font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[data-lines]>span{display:block}
+html.anim [data-in]{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero .badge{animation:none}}
+</style>
+</head>
+<body>
+<p class="sample">※架空の美容室の制作見本です<a href="../#web">← 一覧へ</a></p>
+<header class="nav"><a class="logo" href="#top">LUMO</a><nav aria-label="メイン"><ul><li><a href="#concept">Concept</a></li><li><a href="#menu">Menu</a></li><li><a href="#stylist">Stylist</a></li><li><a href="#reserve">Reserve</a></li></ul></nav></header>
+<main>
+<section class="hero" id="top" data-hero>
+  <div>
+    <h1 data-lines aria-label="Quiet beauty, for you."><span>Quiet</span><span><i>beauty,</i></span><span>for you.</span></h1>
+    <p class="jp" data-in>ひとりの時間を、いちばん美しく。<br>完全予約制・マンツーマンの美容室です。</p>
+    <div class="meta" data-in><span>OPEN 10:00 — 19:00</span><span>CLOSED TUE</span></div>
+  </div>
+  <div class="pic"><img src="images/hero.jpg" alt="ショートボブの女性のポートレート" data-zoom><span class="badge" aria-hidden="true">LUMO<br>hair<br>since 2016</span></div>
+</section>
+
+<section class="concept" id="concept">
+  <div class="wrap grid">
+    <div>
+      <p class="lab" data-in>Concept</p>
+      <h2 data-lines><span>流行りよりも、</span><span>あなたに似合うかたちを。</span></h2>
+      <p data-in>髪のクセ、骨格、毎朝のスタイリングにかけられる時間。カウンセリングでゆっくりお聞きしてから、乾かすだけでまとまるカットをご提案します。席は2つだけ。ほかのお客さまを気にせず、静かに過ごせます。</p>
+    </div>
+    <figure class="img"><img src="images/interior.jpg" alt="白い壁と丸い鏡の、明るい店内" loading="lazy" data-par="8"></figure>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head"><h2 data-in>Menu</h2><p data-in style="color:var(--sub)">表示はすべて税込です。ロング料金はいただきません。</p></div>
+    <div class="cols">
+      <div data-in><h3>Cut &amp; Color</h3><dl>
+        <dt><b>カット</b><small>シャンプー・ブロー込み</small></dt><dd>¥6,600</dd>
+        <dt><b>カット + カラー</b><small>ダメージを抑える低刺激カラー</small></dt><dd>¥13,200</dd>
+        <dt><b>イルミナカラー</b><small>透明感のある、やわらかい発色</small></dt><dd>¥15,400</dd>
+      </dl></div>
+      <div data-in><h3>Care</h3><dl>
+        <dt><b>髪質改善トリートメント</b><small>うねり・広がりをおさえる</small></dt><dd>¥11,000</dd>
+        <dt><b>ヘッドスパ 30分</b><small>頭皮のこりをほぐす</small></dt><dd>¥5,500</dd>
+        <dt><b>前髪カット</b><small>15分・カット後1か月以内は無料</small></dt><dd>¥1,650</dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stylist">
+  <div class="im"><img src="images/detail.jpg" alt="艶のある黒髪をカットする手元" loading="lazy" data-zoom></div>
+  <div class="tx">
+    <p class="lab" data-in>Stylist</p>
+    <blockquote data-in>“Your hair should be easy on Monday morning.”</blockquote>
+    <p data-in>表参道のサロンで12年。地元に戻って、ひとりで小さなお店を開きました。「家でも再現できること」をいちばん大切にしています。</p>
+    <p class="who" data-in>OWNER STYLIST — 森川 ゆい</p>
+  </div>
+</section>
+
+<section class="res" id="reserve">
+  <div class="wrap">
+    <p class="lab" data-in>Reservation</p>
+    <h2 data-in>See you<br><i>soon.</i></h2>
+    <p data-in>ご予約はLINEまたはWebから。24時間受け付けています。</p>
+    <div class="btns" data-in><a class="b f" href="#reserve">LINEで予約する</a><a class="b" href="#reserve">Webで予約する</a></div>
+    <div class="info" data-in><span><b>〇〇市 中央町 4-2 2F</b>ADDRESS</span><span><b>10:00 — 19:00</b>OPEN(火曜定休)</span><span><b>駅から徒歩3分</b>ACCESS</span></div>
+  </div>
+</section>
+</main>
+<footer><span>LUMO hair</span><span>※このページは制作見本です。店名・人名・料金は架空です。写真はAIで生成したイメージです。</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/lp.js"></script>
+</body>
+</html>

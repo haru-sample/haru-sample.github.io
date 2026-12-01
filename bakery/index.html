@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パン屋 むぎとあかり|ベーカリーの見本サイト</title>
+<meta name="description" content="朝7時、焼きたての香りから。まちのパン屋さんのホームページ制作見本(架空)です。">
+<meta name="theme-color" content="#f7efe2">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7efe2;--card:#fffaf2;--ink:#3b2a1e;--sub:#80695a;--acc:#d0692b;--acc2:#f2c48d;--leaf:#6f8a4f;--jp:"Zen Maru Gothic",sans-serif;--en:"Fraunces",serif;--gut:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.9;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gut)}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-size:11px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.sample a{text-decoration:underline;margin-left:8px}
+.nav{position:fixed;inset:12px var(--gut) auto;z-index:60;display:flex;justify-content:space-between;align-items:center;background:rgba(255,250,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:99px;padding:10px 12px 10px 24px;box-shadow:0 8px 30px -12px rgba(59,42,30,.25)}
+.logo{font-weight:900;font-size:19px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:700}
+.nav .c{background:var(--acc);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;font-size:14px}
+@media (max-width:760px){.nav ul{display:none}}
+/* hero */
+.hero{padding:120px var(--gut) 0;position:relative}
+.hero .box{position:relative;border-radius:40px;overflow:hidden;height:min(78vh,760px);min-height:460px}
+.hero .box img{width:100%;height:100%;object-fit:cover}
+.hero .box::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,25,15,.55),transparent 60%)}
+.hero .tx{position:absolute;left:clamp(24px,5vw,70px);bottom:clamp(30px,6vw,80px);z-index:2;color:#fff}
+.hero h1{font-weight:900;font-size:clamp(38px,6vw,90px);line-height:1.25;letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:var(--acc2)}
+.hero .tx p{margin-top:18px;font-size:15px}
+.open{position:absolute;right:calc(var(--gut) + 30px);top:90px;z-index:3;width:clamp(130px,14vw,180px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.2;transform:rotate(8deg);box-shadow:0 14px 30px -10px rgba(208,105,43,.6)}
+.open b{display:block;font-family:var(--en);font-size:clamp(36px,4vw,54px);font-weight:600}
+.open small{font-size:12px;font-weight:700}
+@media (max-width:760px){.open{top:84px;right:22px}.hero .box{height:70vh;border-radius:28px}}
+/* wave */
+.wave{display:block;width:100%;height:60px;color:var(--card)}
+/* today */
+.today{background:var(--card);padding:clamp(80px,10vw,130px) 0}
+.ttl{text-align:center;margin-bottom:clamp(40px,6vw,70px)}
+.ttl .en{font-family:var(--en);font-style:italic;color:var(--acc);font-size:20px}
+.ttl h2{font-weight:900;font-size:clamp(28px,3.6vw,48px);line-height:1.4}
+.breads{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bread{background:var(--bg);border-radius:28px;padding:22px;text-align:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bread:hover{transform:translateY(-8px) rotate(-2deg)}
+.bread .ic{width:min(130px,70%);aspect-ratio:1;margin:0 auto 4px;border-radius:50%;background:url(images/hero.jpg) no-repeat;background-size:520% auto;box-shadow:0 10px 24px -12px rgba(59,42,30,.5)}
+.bread h3{font-weight:900;font-size:18px;margin:8px 0 2px}
+.bread p{font-size:12px;color:var(--sub)}
+.bread .pr{display:inline-block;margin-top:12px;background:#fff;border-radius:99px;padding:3px 14px;font-family:var(--en);font-weight:600;font-size:18px}
+.bread .time{display:block;font-size:11px;color:var(--leaf);font-weight:700;margin-top:8px}
+@media (max-width:860px){.breads{grid-template-columns:1fr 1fr}}
+/* story */
+.story{padding:clamp(100px,12vw,170px) 0}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story .im{border-radius:200px 200px 30px 30px;overflow:hidden;aspect-ratio:4/5}
+.story .im img{width:100%;height:115%;object-fit:cover}
+.story h2{font-weight:900;font-size:clamp(22px,2.5vw,34px);line-height:1.6;margin:14px 0 22px}
+.story p{color:var(--sub);font-size:15px;margin-bottom:14px}
+.story .en{font-family:var(--en);font-style:italic;color:var(--acc);font-size:20px}
+.tl{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.tl span{background:var(--card);border-radius:16px;padding:12px 16px;font-size:13px;line-height:1.5}
+.tl b{display:block;font-family:var(--en);font-size:20px;color:var(--acc)}
+@media (max-width:760px){.story .grid{grid-template-columns:1fr}}
+/* shop */
+.shop{padding:0 0 clamp(100px,12vw,160px)}
+.shop .card{display:grid;grid-template-columns:1.1fr 1fr;background:var(--leaf);color:#fff;border-radius:40px;overflow:hidden}
+.shop .im img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.shop .tx{padding:clamp(36px,5vw,64px)}
+.shop h2{font-weight:900;font-size:clamp(26px,3vw,40px)}
+.shop dl{display:grid;grid-template-columns:70px 1fr;gap:8px 14px;margin:22px 0 30px;font-size:14px}
+.shop dt{opacity:.7}
+.pill{display:inline-flex;gap:10px;background:#fff;color:var(--leaf);font-weight:900;padding:14px 26px;border-radius:99px}
+@media (max-width:760px){.shop .card{grid-template-columns:1fr}}
+footer{text-align:center;font-size:11px;color:var(--sub);padding:0 var(--gut) 90px}
+[data-lines]>span{display:block}
+html.anim [data-in]{opacity:0}
+</style>
+</head>
+<body>
+<p class="sample">※架空のパン屋の制作見本です<a href="../#web">← 一覧へ</a></p>
+<header class="nav"><a class="logo" href="#top"><i aria-hidden="true">麦</i>むぎとあかり</a><nav aria-label="メイン"><ul><li><a href="#today">今日のパン</a></li><li><a href="#story">こだわり</a></li><li><a href="#shop">お店</a></li></ul></nav><a class="c" href="#shop">取り置き予約</a></header>
+<main>
+<section class="hero" id="top" data-hero>
+  <div class="box"><img src="images/hero.jpg" alt="木のカウンターに並ぶ焼きたてのパン" data-zoom>
+    <div class="tx"><h1 data-lines aria-label="朝7時、焼きたての香りから。"><span>朝7時、</span><span><em>焼きたて</em>の香りから。</span></h1><p data-in>国産小麦と天然酵母。まちの小さなパン屋です。</p></div>
+  </div>
+  <div class="open" data-in><span><b>7:00</b><small>OPEN<br>月曜・火曜 定休</small></span></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 0 720 30 S 1200 70 1440 20 V60 H0 Z" fill="currentColor"/></svg>
+<section class="today" id="today">
+  <div class="wrap">
+    <div class="ttl"><p class="en" data-in>Today's bread</p><h2 data-in>きょうの焼きあがり</h2></div>
+    <div class="breads">
+      <article class="bread" data-in><div class="ic" aria-hidden="true" style="background-position:22% 72%"></div><h3>山型食パン</h3><p>もっちり、ほんのり甘い</p><span class="pr">¥420</span><span class="time">7:00 / 11:00 焼きあがり</span></article>
+      <article class="bread" data-in><div class="ic" aria-hidden="true" style="background-position:49% 62%"></div><h3>発酵バタークロワッサン</h3><p>サクッと軽い、26層</p><span class="pr">¥260</span><span class="time">7:00 焼きあがり</span></article>
+      <article class="bread" data-in><div class="ic" aria-hidden="true" style="background-position:63% 72%"></div><h3>メロンパン</h3><p>こどもに一番人気</p><span class="pr">¥220</span><span class="time">10:00 焼きあがり</span></article>
+      <article class="bread" data-in><div class="ic" aria-hidden="true" style="background-position:12% 66%"></div><h3>カンパーニュ</h3><p>3日かけて発酵させる</p><span class="pr">¥580</span><span class="time">12:00 焼きあがり</span></article>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 40 C 240 0 480 0 720 30 S 1200 70 1440 20 V60 H0 Z" fill="currentColor"/></svg>
+<section class="story" id="story">
+  <div class="wrap grid">
+    <div class="im"><img src="images/hands.jpg" alt="粉をふった台の上で生地をまるめる手" loading="lazy" data-par="7"></div>
+    <div>
+      <p class="en" data-in>Our story</p>
+      <h2 data-lines><span>まいにち食べても、</span><span>からだにやさしいパンを。</span></h2>
+      <p data-in>小麦は北海道と地元の農家さんから。保存料やマーガリンは使いません。夜中の2時から仕込みをはじめて、開店の7時には30種類のパンが並びます。</p>
+      <div class="tl" data-in><span><b>2:00</b>仕込みスタート</span><span><b>5:30</b>最初の窯入れ</span><span><b>7:00</b>開店</span><span><b>15:00</b>売り切れ次第終了</span></div>
+    </div>
+  </div>
+</section>
+<section class="shop" id="shop">
+  <div class="wrap"><div class="card">
+    <div class="im"><img src="images/shop.jpg" alt="住宅街にある、木の扉の小さなパン屋の外観" loading="lazy"></div>
+    <div class="tx"><h2 data-in>お店へのアクセス</h2>
+      <dl data-in><dt>住所</dt><dd>〇〇市 さくら町 1-5-3</dd><dt>営業</dt><dd>7:00 — 15:00(売り切れ次第終了)</dd><dt>定休</dt><dd>月曜・火曜</dd><dt>駐車場</dt><dd>3台</dd></dl>
+      <a class="pill" href="#shop" data-in>LINEで取り置きする →</a></div>
+  </div></div>
+</section>
+</main>
+<footer>パン屋 むぎとあかり ※このページは制作見本です。店名・住所・料金は架空です。写真はAIで生成したイメージです。</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/lp.js"></script>
+</body>
+</html>

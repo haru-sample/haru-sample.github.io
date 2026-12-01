@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あおば歯科クリニック|歯科医院の見本サイト</title>
+<meta name="description" content="痛みの少ない治療と、通いやすさを大切にする歯科医院のホームページ制作見本(架空)です。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#eef6f5;--ink:#1d3a40;--sub:#5c7276;--line:#dbe7e6;--acc:#1f9a8c;--acc2:#e9f7f4;--warm:#f6b44c;--jp:"Zen Kaku Gothic New",sans-serif;--en:"Outfit",sans-serif;--gut:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}html.lenis,html.lenis body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.9;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gut)}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-size:11px;padding:6px 14px;border-radius:99px;white-space:nowrap}
+.sample a{text-decoration:underline;margin-left:8px}
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px;padding:0 var(--gut);max-width:1320px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.logo small{display:block;font-family:var(--en);font-size:10px;color:var(--sub);letter-spacing:.14em;font-weight:600;line-height:1}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:700}
+.tel{display:flex;align-items:center;gap:12px}
+.tel .n{font-family:var(--en);font-weight:700;font-size:20px;line-height:1.1;text-align:right}
+.tel .n small{display:block;font-family:var(--jp);font-size:10px;color:var(--sub);font-weight:500}
+.tel .r{background:var(--warm);color:#3a2a10;font-weight:900;padding:12px 20px;border-radius:12px;font-size:14px}
+@media (max-width:980px){.nav ul,.tel .n{display:none}}
+@media (max-width:560px){.logo{font-size:15px;gap:8px;white-space:nowrap}.logo small{display:none}.logo i{width:28px;height:28px}.tel .r{padding:10px 14px;font-size:13px;white-space:nowrap}.nav .in{height:64px}}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--acc2),#fff);padding:clamp(40px,5vw,70px) 0 clamp(60px,8vw,110px)}
+.hero .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--acc)}
+.hero h1{font-weight:900;font-size:clamp(28px,3.5vw,50px);line-height:1.45;margin:22px 0 18px;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--acc);background:linear-gradient(transparent 70%,#c9efe8 70%)}
+.hero p{color:var(--sub)}
+.hero .ctas{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;font-weight:900;font-size:15px;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(31,154,140,.5)}
+.btn.p{background:var(--acc);color:#fff}.btn.s{background:#fff;border:2px solid var(--acc);color:var(--acc)}
+.hero .pic{position:relative}
+.hero .pic .main{border-radius:32px;overflow:hidden;aspect-ratio:16/11}
+.hero .pic .main img{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -18px rgba(29,58,64,.35);font-size:13px;line-height:1.5}
+.float b{display:block;font-family:var(--en);font-size:26px;color:var(--acc)}
+.f1{left:-22px;bottom:-26px}.f2{right:-14px;top:22px}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.f1{left:10px}.f2{right:10px}}
+/* worries */
+.sec{padding:clamp(80px,10vw,130px) 0}
+.ttl{text-align:center;margin-bottom:clamp(36px,5vw,60px)}
+.ttl .en{font-family:var(--en);font-weight:700;color:var(--acc);letter-spacing:.2em;font-size:13px}
+.ttl h2{font-weight:900;font-size:clamp(26px,3.2vw,40px);line-height:1.5;margin-top:6px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--soft);border-radius:24px;padding:30px 28px}
+.feat .no{font-family:var(--en);font-weight:700;font-size:44px;line-height:1;color:var(--acc)}
+.feat h3{font-weight:900;font-size:19px;margin:14px 0 8px}
+.feat p{font-size:14px;color:var(--sub)}
+@media (max-width:860px){.feats{grid-template-columns:1fr}}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.split .im{border-radius:28px;overflow:hidden;aspect-ratio:4/3.4}
+.split .im img{width:100%;height:100%;object-fit:cover}
+.split h2{font-weight:900;font-size:clamp(24px,2.8vw,36px);line-height:1.5;margin:8px 0 16px}
+.split p{color:var(--sub)}
+.split ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.split li{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px}
+.split li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--acc) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat}
+.split.rev .im{order:2}
+@media (max-width:860px){.split{grid-template-columns:1fr}.split.rev .im{order:0}}
+/* hours */
+.hours{background:var(--soft)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;font-size:15px;text-align:center}
+th,td{padding:16px 6px;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-weight:700}
+td:first-child{font-family:var(--en);font-weight:600;text-align:left;padding-left:22px}
+td.o{color:var(--acc);font-weight:900;font-size:18px}td.x{color:#c9c9c9}td.t{color:var(--warm);font-weight:900}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+.access{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.access div{background:#fff;border-radius:20px;padding:26px}
+.access b{display:block;font-size:17px;margin-bottom:6px}
+@media (max-width:860px){.access{grid-template-columns:1fr}th,td{padding:12px 2px;font-size:13px}td:first-child{padding-left:10px}}
+.cta{background:var(--acc);color:#fff;text-align:center;padding:clamp(70px,9vw,110px) 0}
+.cta h2{font-weight:900;font-size:clamp(24px,3vw,38px)}
+.cta p{opacity:.9;margin:10px 0 28px}
+.cta .btn.s{border-color:#fff;color:var(--acc)}
+footer{text-align:center;font-size:11px;color:var(--sub);padding:24px var(--gut) 80px}
+[data-lines]>span{display:block}
+html.anim [data-in]{opacity:0}
+</style>
+</head>
+<body>
+<p class="sample">※架空の歯科医院の制作見本です<a href="../#web">← 一覧へ</a></p>
+<header class="nav"><div class="in">
+  <a class="logo" href="#top"><i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c-2-1.4-5-1.6-6.8.2C3.4 5 3.6 8 4.6 10.6c.8 2 1 4 1.4 6.2.4 2.3 1 4.2 2.2 4.2 1.5 0 1.6-2.6 2-4.4.3-1.2.8-2 1.8-2s1.5.8 1.8 2c.4 1.8.5 4.4 2 4.4 1.2 0 1.8-1.9 2.2-4.2.4-2.2.6-4.2 1.4-6.2 1-2.6 1.2-5.6-.6-7.4C17 1.4 14 1.6 12 3z"/></svg></i><span>あおば歯科クリニック<small>AOBA DENTAL CLINIC</small></span></a>
+  <nav aria-label="メイン"><ul><li><a href="#feature">特徴</a></li><li><a href="#kids">小児歯科</a></li><li><a href="#hours">診療時間</a></li></ul></nav>
+  <div class="tel"><span class="n">0X-XXXX-XXXX<small>平日 9:00〜19:00</small></span><a class="r" href="#hours">Web予約</a></div>
+</div></header>
+<main>
+<section class="hero" id="top" data-hero>
+  <div class="wrap grid">
+    <div>
+      <div class="chips" data-in><span>駅から徒歩2分</span><span>土曜も診療</span><span>キッズスペースあり</span></div>
+      <h1 data-lines aria-label="「痛くない」から、通いつづけられる歯医者さんへ。"><span>「<em>痛くない</em>」から、</span><span>通いつづけられる</span><span>歯医者さんへ。</span></h1>
+      <p data-in>麻酔の前の表面麻酔と、細い針。治療の前には、何をするのかを必ず説明します。歯医者が苦手な方こそ、一度ご相談ください。</p>
+      <div class="ctas" data-in><a class="btn p" href="#hours">Webで予約する →</a><a class="btn s" href="#hours">診療時間を見る</a></div>
+    </div>
+    <div class="pic" data-in>
+      <div class="main"><img src="images/hero.jpg" alt="窓から緑が見える、明るい診療室" data-zoom></div>
+      <div class="float f1"><b><span data-count="4.8">4.8</span></b>患者さまの満足度(架空)</div>
+      <div class="float f2"><b>24h</b>Web予約 受付中</div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="feature">
+  <div class="wrap">
+    <div class="ttl"><p class="en" data-in>FEATURE</p><h2 data-in>あおば歯科の3つの約束</h2></div>
+    <div class="feats">
+      <article class="feat" data-in><span class="no">01</span><h3>できるだけ痛くない治療</h3><p>表面麻酔・電動の麻酔器・細い針を使い、チクッとする痛みを減らします。</p></article>
+      <article class="feat" data-in><span class="no">02</span><h3>説明してから治療する</h3><p>写真や模型を使って、今の状態と治療の選択肢を、費用も含めてお伝えします。</p></article>
+      <article class="feat" data-in><span class="no">03</span><h3>待ち時間を短く</h3><p>完全予約制。Web予約なら24時間、空いている時間をその場で選べます。</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div class="wrap split">
+    <div class="im"><img src="images/staff.jpg" alt="ほほえむ歯科衛生士" loading="lazy" data-par="5"></div>
+    <div><p class="ttl en" style="text-align:left;margin:0" data-in><span class="en">STAFF</span></p><h2 data-lines><span>女性の歯科衛生士が、</span><span>やさしく担当します。</span></h2><p data-in>クリーニングや定期検診は、毎回同じ衛生士が担当。お口の変化に早く気づけます。</p><ul data-in><li>歯のクリーニング(保険適用)</li><li>歯周病の検査と予防</li><li>ホワイトニングのご相談</li></ul></div>
+  </div>
+</section>
+<section class="sec" id="kids" style="padding-top:0">
+  <div class="wrap split rev">
+    <div class="im"><img src="images/kids.jpg" alt="絵本と小さな椅子が並ぶキッズスペース" loading="lazy" data-par="5"></div>
+    <div><p class="ttl" style="text-align:left;margin:0" data-in><span class="en">KIDS</span></p><h2 data-lines><span>お子さまの「はじめて」も、</span><span>楽しい思い出に。</span></h2><p data-in>最初は椅子に座る練習から。無理に治療はしません。待合室には、絵本とおもちゃのキッズスペースがあります。</p><ul data-in><li>フッ素塗布・シーラント</li><li>ベビーカーのまま診療室へ</li><li>保護者の方の同席OK</li></ul></div>
+  </div>
+</section>
+<section class="sec hours" id="hours">
+  <div class="wrap">
+    <div class="ttl"><p class="en" data-in>HOURS &amp; ACCESS</p><h2 data-in>診療時間・アクセス</h2></div>
+    <div data-in><table><thead><tr><th scope="col">時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead>
+      <tbody><tr><td>9:00 — 13:00</td><td class="o">●</td><td class="o">●</td><td class="o">●</td><td class="x">—</td><td class="o">●</td><td class="o">●</td><td class="x">—</td></tr>
+      <tr><td>14:30 — 19:00</td><td class="o">●</td><td class="o">●</td><td class="o">●</td><td class="x">—</td><td class="o">●</td><td class="t">▲</td><td class="x">—</td></tr></tbody></table>
+      <p class="note">▲ 土曜の午後は17:00まで/休診日:木曜・日曜・祝日</p></div>
+    <div class="access" data-in><div><b>〇〇市 青葉町 2-8-1 1F</b>〇〇駅 東口から徒歩2分。1階が薬局のビルです。</div><div><b>駐車場 6台</b>クリニック裏に専用駐車場があります。</div></div>
+  </div>
+</section>
+<section class="cta"><div class="wrap"><h2 data-in>気になることがあれば、まずはご相談ください。</h2><p data-in>Web予約は24時間受付。お電話でも承ります。</p><div data-in><a class="btn s" href="#hours">Webで予約する →</a></div></div></section>
+</main>
+<footer>あおば歯科クリニック ※このページは制作見本です。医院名・住所・数値は架空です。写真はAIで生成したイメージです。</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="../assets/lp.js"></script>
+</body>
+</html>
