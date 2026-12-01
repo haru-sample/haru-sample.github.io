@@ -66,6 +66,35 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     items.push({ m: m, y: d[3], spin: (.06 + Math.random() * .12) * (i % 2 ? 1 : -1), bob: Math.random() * 6.28, depth: d[4] });
   });
 
+
+  /* the hero's wall of sample sites, continued as a real 3D wall behind the whole page.
+     It stays with the camera and its columns slide with scroll, so it never runs out. */
+  var SITES = ['house','salon','ramen','dental','flower','tax','juice','ryokan','bakery','pilates','b2b'];
+  var srcs = [];
+  SITES.forEach(function(n){ for (var k = 1; k <= (small ? 2 : 4); k++) srcs.push('works/t-' + n + '-' + k + '.jpg'); });
+  var round = (function(){ var c = document.createElement('canvas'); c.width = 256; c.height = 160; var g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 256, 160); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(2, 2, 252, 156, 12); g.fill();
+    return new THREE.CanvasTexture(c); })();
+  var loader = new THREE.TextureLoader();
+  var tmats = srcs.map(function(src){
+    var mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, alphaMap: round, depthWrite: false });
+    loader.load(src, function(tx){ tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mat.map = tx; mat.needsUpdate = true; mat.userData.ok = true; });
+    return mat;
+  });
+  var TW = 2.6, TH = 1.625, GAP = .26, STEP = TH + GAP;
+  var COLS = small ? 9 : 15, ROWS = small ? 9 : 11, LOOP = ROWS * STEP;
+  var tgeo = new THREE.PlaneGeometry(TW, TH);
+  var wall = new THREE.Group(); wall.rotation.set(small ? -.5 : -.78, 0, .35); scene.add(wall);
+  var cols = [];
+  for (var c = 0; c < COLS; c++){
+    var col = new THREE.Group(); col.position.x = (c - (COLS - 1) / 2) * (TW + GAP);
+    for (var r = 0; r < ROWS; r++){
+      var tm = new THREE.Mesh(tgeo, tmats[(c * 7 + r * 3) % tmats.length]);
+      tm.position.y = r * STEP - LOOP / 2; tm.renderOrder = -1; col.add(tm);
+    }
+    wall.add(col); cols.push({ g: col, dir: c % 2 ? 1 : -1, speed: .12 + (c % 3) * .03, off: c * 1.7 });
+  }
+
   function size(){
     var w = window.innerWidth, h = window.innerHeight;
     renderer.setSize(w, h, false);
@@ -92,8 +121,22 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
       it.m.rotation.x += it.spin * .01; it.m.rotation.y += it.spin * .014;
       it.m.position.y = it.y + Math.sin(t * .5 + it.bob) * .35;
     }
+
+    /* wall: invisible over the hero (the page's own wall is there), fades in below it */
+    var heroK = Math.min(1, Math.max(0, (window.scrollY / window.innerHeight - .55) / .6));
+    var wop = heroK * (small ? .42 : .5);
+    for (var j = 0; j < tmats.length; j++) tmats[j].opacity = tmats[j].userData.ok ? wop : 0;
+    wall.visible = wop > .001;
+    var camY = 1 - sy * 46 - my * .6;
+    wall.position.set(mx * -.6, camY - (small ? .5 : 1.5), small ? -9 : -12.5);
+    for (var k = 0; k < cols.length; k++){
+      var cl = cols[k], o = (t * cl.speed + window.scrollY * .0028 + cl.off) * cl.dir;
+      o = ((o % LOOP) + LOOP) % LOOP;
+      var ch = cl.g.children;
+      for (var q = 0; q < ch.length; q++){ var yy = q * STEP + o; yy = yy % LOOP; ch[q].position.y = yy - LOOP / 2; }
+    }
     /* camera glides down through the field; nearer shapes pass faster than far ones (real parallax) */
-    camera.position.set(mx * 1.2, 1 - sy * 46 - my * .6, 10);
+    camera.position.set(mx * 1.2, camY, 10);
     camera.lookAt(mx * .3, -sy * 46 - 1, -8);
     camera.rotation.z = mx * -.02;
     renderer.render(scene, camera);
