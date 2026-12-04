@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OMC.SA — SNS動画・画像・Webの制作パートナー</title>
+<meta name="description" content="制作会社・代理店さまの外部制作パートナー。ショート動画・広告バナー・SNS画像・LPを、まとめて速く。">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1b2d; --navy2:#16263d; --ink:#0f1b2d; --paper:#f6f4ef; --white:#fff;
+  --sub:#5b6575; --line:rgba(15,27,45,.12); --acc:#ff6a3d; --acc2:#ffb199;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif; --en:"Syne","Zen Kaku Gothic New",sans-serif;
+  --gut:clamp(18px,4.5vw,56px); --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(15,27,45,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--en);font-weight:800;font-size:22px;letter-spacing:.04em;text-decoration:none}
+.logo b{color:var(--acc)}
+.nav{display:flex;gap:22px;font-size:14px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1}
+.hd .mail{background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+@media (max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:80px}
+.eyebrow{font-family:var(--en);font-size:13px;letter-spacing:.22em;color:var(--acc2)}
+.hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.3;font-weight:900;letter-spacing:.01em;margin-top:14px}
+.ib{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{margin-top:20px;font-size:clamp(15px,1.6vw,18px);opacity:.88;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;font-size:15px}
+.btn.p{background:var(--acc);color:#fff}
+.btn.g{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.d{background:var(--navy);color:#fff}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.phone{width:31%;max-width:190px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45);border:3px solid #24344d}
+.phone:nth-child(2){margin-top:48px}
+.phone video{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:52px}.phone:nth-child(2){margin-top:28px}}
+
+/* sections */
+section{padding:clamp(64px,9vw,110px) 0}
+.sh{margin-bottom:36px}
+.sh .en{font-family:var(--en);font-size:13px;letter-spacing:.22em;color:var(--acc);font-weight:700}
+.sh h2{font-size:clamp(26px,3.6vw,40px);line-height:1.4;font-weight:900;margin-top:6px}
+.sh p{color:var(--sub);margin-top:10px;max-width:42em}
+.dark{background:var(--navy);color:#fff}
+.dark .sh p{color:rgba(255,255,255,.7)}
+.white{background:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.card .q{font-weight:900;font-size:19px;line-height:1.5}
+.card p{color:var(--sub);font-size:15px;margin-top:10px}
+.card .ic{font-family:var(--en);color:var(--acc);font-weight:800;font-size:14px;letter-spacing:.1em}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc > div{border-top:3px solid var(--acc);background:var(--navy2);border-radius:0 0 14px 14px;padding:24px}
+.svc h3{font-size:22px;font-weight:900}
+.svc h3 small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--acc2);font-weight:700}
+.svc ul{list-style:none;margin-top:14px}
+.svc li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.svc li:last-child{border-bottom:0}
+.tools{margin-top:22px;font-size:13px;color:rgba(255,255,255,.65)}
+@media (max-width:860px){.svc{grid-template-columns:1fr}}
+
+/* works */
+.sub-h{font-size:18px;font-weight:900;margin:44px 0 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sub-h:first-of-type{margin-top:0}
+.sub-h span{font-size:13px;font-weight:500;color:var(--sub)}
+.vids{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.vid{margin:0}
+.vid .f{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid figcaption{font-size:13px;margin-top:8px;line-height:1.5}
+.vid a{display:inline-block;margin-top:2px;color:var(--acc);font-weight:700;text-decoration:none}
+@media (max-width:860px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gut)*-1);padding:0 var(--gut) 8px}.vid{flex:0 0 44%;scroll-snap-align:start}}
+
+.imgs{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;align-items:start}
+.im{margin:0;cursor:zoom-in}
+.im button{all:unset;display:block;cursor:zoom-in;border-radius:10px;overflow:hidden;background:#ddd;box-shadow:0 6px 18px rgba(15,27,45,.1)}
+.im button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.im button:hover img{transform:scale(1.03)}
+.im figcaption{font-size:13px;margin-top:8px;color:var(--sub);line-height:1.5}
+.im figcaption b{color:var(--ink)}
+.s4{grid-column:span 4}.s6{grid-column:span 6}.s3{grid-column:span 3}
+.sq button{aspect-ratio:1}.wd button{aspect-ratio:1200/628}.pt button{aspect-ratio:4/5}.a4 button{aspect-ratio:210/297}
+@media (max-width:860px){.imgs{grid-template-columns:repeat(2,1fr)}.s3,.s4,.s6{grid-column:span 1}.wd{grid-column:span 2}}
+
+.webs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.web{text-decoration:none;display:block}
+.web .t{aspect-ratio:1200/750;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(15,27,45,.1)}
+.web img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.web:hover img{transform:scale(1.03)}
+.web p{font-size:14px;margin-top:8px;font-weight:700}
+.web p span{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
+@media (max-width:860px){.webs{grid-template-columns:repeat(2,1fr);gap:12px}}
+.small{font-size:13px;color:var(--sub);margin-top:18px}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(8,14,24,.88)}
+dialog img{max-width:min(92vw,1100px);max-height:86vh;width:auto;height:auto;border-radius:8px}
+dialog .x{position:fixed;top:14px;right:16px;background:#fff;color:var(--navy);border:0;border-radius:999px;font:700 14px var(--jp);padding:8px 16px;cursor:pointer}
+dialog p{color:#fff;text-align:center;font-size:14px;margin-top:8px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.num{background:var(--navy2);border-radius:16px;padding:28px 24px}
+.num b{font-family:var(--jp);font-size:clamp(40px,5vw,56px);line-height:1;color:#fff;font-weight:900}
+.num b small{font-family:var(--jp);font-size:18px;margin-left:4px}
+.num p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.8)}
+.check{margin-top:18px;background:rgba(255,106,61,.12);border:1px solid rgba(255,106,61,.4);border-radius:12px;padding:16px 20px;font-size:15px}
+@media (max-width:860px){.nums{grid-template-columns:1fr}}
+
+.str{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.str > div{border-top:1px solid var(--line);padding-top:20px}
+.str > div:before{counter-increment:s;content:"0" counter(s);font-family:var(--en);font-weight:800;color:var(--acc);font-size:15px}
+.str h3{font-size:20px;line-height:1.5;margin-top:6px;font-weight:900}
+.str p{color:var(--sub);font-size:15px;margin-top:10px}
+@media (max-width:860px){.str{grid-template-columns:1fr;gap:20px}}
+
+/* pricing */
+.tabs{display:inline-flex;background:#e7e4dc;border-radius:999px;padding:5px;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;font:700 14px var(--jp);padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--sub)}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+@media (max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:14px}.tabs button{font-size:13px;padding:10px 8px;border-radius:10px}}
+.panel{margin-top:26px}
+.panel[hidden]{display:none}
+.panel .who{font-size:15px;color:var(--sub);margin-bottom:20px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pack{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.pack h3{font-size:16px;font-weight:900}
+.pack .pr{color:var(--ink);font-family:var(--jp);font-weight:900;font-size:30px;letter-spacing:.01em;margin-top:6px;line-height:1.1}
+.pack .pr small{font-family:var(--jp);font-size:14px;font-weight:700;margin-left:2px}
+.pack p{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.7}
+.pack.hl{border:2px solid var(--acc)}
+.pack .per{display:inline-block;background:var(--paper);font-size:12px;padding:2px 10px;border-radius:999px;margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.tbl caption{text-align:left;font-weight:900;font-size:17px;padding-bottom:10px}
+.tbl th,.tbl td{padding:12px 18px;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+.tbl td{text-align:right;white-space:nowrap;font-weight:700}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.trial{margin-top:20px;background:var(--navy);color:#fff;border-radius:14px;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.trial b{color:var(--acc2);font-size:13px;letter-spacing:.12em;font-family:var(--en)}
+.trial p{font-size:16px;font-weight:700}
+.rules{margin-top:24px;font-size:14px;color:var(--sub);list-style:none}
+.rules li{padding-left:1.1em;text-indent:-1.1em;margin-top:4px}
+.rules li:before{content:"・"}
+@media (max-width:600px){.tbl th,.tbl td{padding:11px 12px;font-size:14px}}
+
+/* flow */
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:f}
+.flow li{background:#fff;border-radius:14px;padding:20px 18px;border:1px solid var(--line);position:relative}
+.flow li:before{counter-increment:f;content:"STEP " counter(f);font-family:var(--en);font-weight:800;font-size:12px;color:var(--acc);letter-spacing:.1em}
+.flow b{display:block;font-size:16px;margin-top:4px}
+.flow span{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.7}
+@media (max-width:860px){.flow{grid-template-columns:1fr}}
+
+.vol{width:100%;border-collapse:collapse;font-size:15px;margin-top:36px}
+.vol caption{text-align:left;font-weight:900;font-size:17px;padding-bottom:10px}
+.vol th,.vol td{padding:12px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+.vol td{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-family:var(--en);color:var(--acc);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq p{color:var(--sub);margin-top:10px;font-size:15px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.4}
+.contact .addr{font-family:var(--en);font-size:clamp(18px,3vw,28px);font-weight:700;margin-top:18px;word-break:break-all}
+.contact .btn{margin-top:22px;font-size:16px;padding:16px 34px}
+.ask{max-width:560px;margin:34px auto 0;text-align:left;background:var(--navy2);border-radius:14px;padding:22px 26px}
+.ask h3{font-size:15px;color:var(--acc2)}
+.ask ul{list-style:none;margin-top:8px;font-size:15px}
+.ask li{padding:4px 0}
+.ask li:before{content:"□ ";color:var(--acc2)}
+
+footer{background:#0a1220;color:rgba(255,255,255,.7);font-size:13px;padding:34px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+footer .logo{color:#fff;font-size:18px}
+footer p{max-width:46em}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top">OMC<b>.</b>SA</a>
+    <nav class="nav" aria-label="ページ内">
+      <a href="#service">できること</a><a href="#works">見本</a><a href="#price">料金</a><a href="#flow">流れ</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="mail" href="#contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">VIDEO / DESIGN / WEB PARTNER</p>
+      <h1><span class="ib">SNS動画と</span><span class="ib">画像・Webを、</span><br><em>まとめて速く。</em></h1>
+      <p class="lead">制作会社・代理店さまの外部制作パートナーです。ショート動画の本数が足りないとき、動画に合わせたバナーが欲しいとき、LPまで同じ担当にまとめたいときに。</p>
+      <div class="btns"><a class="btn p" href="#works">見本を見る</a><a class="btn g" href="#price">料金を見る</a></div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone"><video src="../media/pilates.mp4" poster="../media/pilates.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="phone"><video src="../media/explainer.mp4" poster="../media/explainer.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="phone"><video src="../media/gym.mp4" poster="../media/gym.jpg" muted loop playsinline preload="none" data-auto></video></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><p class="en">CASES</p><h2><span class="ib">こんなときに、</span><span class="ib">お使いください</span></h2></div>
+    <div class="cards">
+      <div class="card"><p class="ic">VIDEO</p><p class="q">ショート動画の本数が、<br>社内では足りない</p><p>月の本数が増えたときの「もう一人」として。テロップの型を合わせて、同じトーンで量産します。</p></div>
+      <div class="card"><p class="ic">DESIGN</p><p class="q">動画に合わせた<br>バナーも欲しい</p><p>同じ素材から、広告バナー・SNS画像・サイズ違いまで。発注先を分けずに揃えられます。</p></div>
+      <div class="card"><p class="ic">WEB</p><p class="q">LPまで同じ担当に<br>まとめたい</p><p>動画・画像と同じ見た目で、LPやホームページの構成・デザイン・コーディングまで対応します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="service">
+  <div class="wrap">
+    <div class="sh"><p class="en">SERVICE</p><h2>できること</h2></div>
+    <div class="svc">
+      <div><h3><small>VIDEO</small>動画</h3><ul><li>ショート動画(TikTok・リール・YouTubeショート)</li><li>縦型の広告動画・サイズ違い</li><li>YouTube長尺のカット・テロップ</li><li>長尺からの切り抜き</li><li>図解・解説動画</li><li>チャンネルのオープニング</li></ul></div>
+      <div><h3><small>DESIGN</small>画像</h3><ul><li>広告バナー(サイズ展開も)</li><li>SNS投稿画像・カルーセル</li><li>YouTubeサムネイル</li><li>フライヤー・チラシ</li><li>ロゴ案</li></ul></div>
+      <div><h3><small>WEB</small>Web</h3><ul><li>LP(1ページ)</li><li>ホームページ(数ページ)</li><li>構成・デザイン・コーディング</li><li>スマホ表示の調整</li></ul></div>
+    </div>
+    <p class="tools">使用ソフト:CapCut Pro・DaVinci Resolve・Canva・Photopea(PSD形式での納品可)・生成AIツール。Premiere Pro・After Effectsのプロジェクトファイルでの納品には対応していません(書き出したファイルでの納品です)。</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sh"><p class="en">WORKS</p><h2>見本</h2><p>ここに載せているのは自主制作の見本です。店名・会社名・料金などはすべて架空のものです。</p></div>
+
+    <h3 class="sub-h">ショート・広告動画<span>縦型 9:16・15〜35秒。ここでは音なしで流れます。</span></h3>
+    <div class="vids">
+      <figure class="vid"><div class="f"><video src="../media/pilates.mp4" poster="../media/pilates.jpg" muted loop playsinline preload="none" data-auto aria-label="ピラティススタジオの広告動画"></video></div><figcaption>ピラティススタジオの広告<br><a href="https://youtube.com/shorts/WEC7AKjEpbA" target="_blank" rel="noopener">▶ 音ありで見る</a></figcaption></figure>
+      <figure class="vid"><div class="f"><video src="../media/gym.mp4" poster="../media/gym.jpg" muted loop playsinline preload="none" data-auto aria-label="ジムの広告動画"></video></div><figcaption>ジムの広告<br><a href="https://youtube.com/shorts/sTiiwXWG-rE" target="_blank" rel="noopener">▶ 音ありで見る</a></figcaption></figure>
+      <figure class="vid"><div class="f"><video src="../media/explainer.mp4" poster="../media/explainer.jpg" muted loop playsinline preload="none" data-auto aria-label="図解アニメーションの解説動画"></video></div><figcaption>図解アニメの解説動画<br><a href="https://youtube.com/shorts/mbrXomaCfL4" target="_blank" rel="noopener">▶ 音ありで見る</a></figcaption></figure>
+      <figure class="vid"><div class="f"><video src="../media/kakeibo.mp4" poster="../media/kakeibo.jpg" muted loop playsinline preload="none" data-auto aria-label="家計簿アプリの広告動画"></video></div><figcaption>家計簿アプリの広告<br><a href="https://youtube.com/shorts/-b0DG3bByC8" target="_blank" rel="noopener">▶ 音ありで見る</a></figcaption></figure>
+      <figure class="vid"><div class="f"><video src="../media/eikaiwa.mp4" poster="../media/eikaiwa.jpg" muted loop playsinline preload="none" data-auto aria-label="英会話スクールの広告動画"></video></div><figcaption>英会話スクールの広告<br><a href="https://youtube.com/shorts/tn8CDbmpUMo" target="_blank" rel="noopener">▶ 音ありで見る</a></figcaption></figure>
+    </div>
+
+    <h3 class="sub-h">広告バナー・SNS画像・フライヤー<span>画像をタップすると大きく見られます。</span></h3>
+    <div class="imgs">
+      <figure class="im s4 sq"><button type="button" data-full="img/01-salon.jpg"><img src="img/01-salon.jpg" alt="美容室の広告バナー(1080×1080)" loading="lazy" width="1080" height="1080"></button><figcaption><b>美容室</b> 1080×1080</figcaption></figure>
+      <figure class="im s4 sq"><button type="button" data-full="img/03-ramen.jpg"><img src="img/03-ramen.jpg" alt="ラーメン店の広告バナー(1080×1080)" loading="lazy" width="1080" height="1080"></button><figcaption><b>飲食</b> 1080×1080</figcaption></figure>
+      <figure class="im s4 sq"><button type="button" data-full="img/05-recruit.jpg"><img src="img/05-recruit.jpg" alt="パン屋の採用バナー(1080×1080)" loading="lazy" width="1080" height="1080"></button><figcaption><b>採用</b> 1080×1080</figcaption></figure>
+      <figure class="im s6 wd"><button type="button" data-full="img/02-koumuten.jpg"><img src="img/02-koumuten.jpg" alt="工務店の完成見学会バナー(1200×628)" loading="lazy" width="1200" height="628"></button><figcaption><b>工務店</b> 1200×628</figcaption></figure>
+      <figure class="im s6 wd"><button type="button" data-full="img/04-ec-apparel.jpg"><img src="img/04-ec-apparel.jpg" alt="アパレル通販のバナー(1200×628)" loading="lazy" width="1200" height="628"></button><figcaption><b>EC・アパレル</b> 1200×628</figcaption></figure>
+      <figure class="im s3 pt"><button type="button" data-full="img/06-sns-1.jpg"><img src="img/06-sns-1.jpg" alt="花屋のSNSカルーセル 1枚目(表紙)" loading="lazy" width="1080" height="1350"></button><figcaption><b>SNSカルーセル 1/3</b> 1080×1350</figcaption></figure>
+      <figure class="im s3 pt"><button type="button" data-full="img/06-sns-2.jpg"><img src="img/06-sns-2.jpg" alt="花屋のSNSカルーセル 2枚目" loading="lazy" width="1080" height="1350"></button><figcaption><b>SNSカルーセル 2/3</b></figcaption></figure>
+      <figure class="im s3 pt"><button type="button" data-full="img/06-sns-3.jpg"><img src="img/06-sns-3.jpg" alt="花屋のSNSカルーセル 3枚目" loading="lazy" width="1080" height="1350"></button><figcaption><b>SNSカルーセル 3/3</b></figcaption></figure>
+      <figure class="im s3 a4"><button type="button" data-full="img/07-flyer.jpg"><img src="img/07-flyer.jpg" alt="ジューススタンドの開店フライヤー(A4縦)" loading="lazy" width="1400" height="1980"></button><figcaption><b>フライヤー</b> A4縦(印刷用PDFも作成)</figcaption></figure>
+    </div>
+
+    <h3 class="sub-h">ホームページ・LP<span>タップすると見本サイトが開きます。</span></h3>
+    <div class="webs">
+      <a class="web" href="../house/" target="_blank" rel="noopener"><div class="t"><img src="../works/house.jpg" alt="" loading="lazy"></div><p>工務店<span>ホームページ</span></p></a>
+      <a class="web" href="../tax/" target="_blank" rel="noopener"><div class="t"><img src="../works/tax.jpg" alt="" loading="lazy"></div><p>税理士事務所<span>ホームページ</span></p></a>
+      <a class="web" href="../b2b/" target="_blank" rel="noopener"><div class="t"><img src="../works/b2b.jpg" alt="" loading="lazy"></div><p>法人向けサービス<span>LP</span></p></a>
+      <a class="web" href="../dental/" target="_blank" rel="noopener"><div class="t"><img src="../works/dental.jpg" alt="" loading="lazy"></div><p>歯科医院<span>ホームページ</span></p></a>
+      <a class="web" href="../salon/" target="_blank" rel="noopener"><div class="t"><img src="../works/salon.jpg" alt="" loading="lazy"></div><p>美容室<span>ホームページ</span></p></a>
+      <a class="web" href="../juice/" target="_blank" rel="noopener"><div class="t"><img src="../works/juice.jpg" alt="" loading="lazy"></div><p>テイクアウト店<span>LP</span></p></a>
+    </div>
+    <p class="small">ほかの業種の見本(旅館・ラーメン店・パン屋・花屋・ピラティススタジオなど)もご用意しています。</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sh"><p class="en">EXPERIENCE</p><h2>これまでの経験</h2></div>
+    <div class="nums">
+      <div class="num"><b>約54<small>万人</small></b><p>フォロワー約54万人のTikTokグループアカウントで、ショート動画の企画・編集を担当(現在は卒業)</p></div>
+      <div class="num"><b>約5<small>年</small></b><p>動画編集の経験年数</p></div>
+      <div class="num"><b>3<small>領域</small></b><p>動画・画像・Webをまとめて対応。長尺YouTube(約30本の編集経験)からショート、バナー、LPまで一つの窓口で</p></div>
+    </div>
+    <p class="check">クラウドワークスで受注したMeta広告用の縦型動画を、修正なしで検収いただきました。</p>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <div class="sh"><p class="en">STRENGTHS</p><h2>選ばれる理由</h2></div>
+    <div class="str">
+      <div><h3>SNSの「見られ方」から考えた編集</h3><p>冒頭1〜2秒のつかみ、音なしでも伝わるテロップ、最後まで見られるテンポ。大きなアカウントの中で、数字を見ながら作ってきました。</p></div>
+      <div><h3>AIを使った速さと量</h3><p>文字起こし・カット候補・テロップ・画像の素案はAIで下ごしらえし、仕上げと確認は人の目で行います。冒頭違い・尺違い・サイズ違いも短時間で作れます。</p></div>
+      <div><h3>動画・画像・Webをまとめて</h3><p>ショート動画と同じトーンで、バナーやLPも作れます。発注先を分けずに、見た目を揃えられます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sh"><p class="en">PRICE</p><h2>料金</h2><p>金額はすべて税抜きです。内容に合わせて、お見積もりもお出しします。</p></div>
+    <div class="tabs" role="tablist" aria-label="料金の種類">
+      <button type="button" role="tab" id="t-p" aria-controls="p-p" aria-selected="true">制作会社・代理店さま</button>
+      <button type="button" role="tab" id="t-d" aria-controls="p-d" aria-selected="false" tabindex="-1">お店・企業さま</button>
+    </div>
+
+    <div class="panel" id="p-p" role="tabpanel" aria-labelledby="t-p">
+      <p class="who">パートナー価格:お客さまへの再販を前提にした価格です。</p>
+      <div class="packs">
+        <div class="pack"><h3>ショート 月12本</h3><p class="pr">60,000<small>円/月</small></p><span class="per">1本 5,000円</span><p>60秒以内・素材支給・カット/テロップ/BGM/効果音・修正2回</p></div>
+        <div class="pack hl"><h3>ショート 月20本</h3><p class="pr">90,000<small>円/月</small></p><span class="per">1本 4,500円</span><p>内容は月12本と同じ</p></div>
+        <div class="pack"><h3>ショート 月30本</h3><p class="pr">120,000<small>円/月</small></p><span class="per">1本 4,000円</span><p>テロップの型を固定する前提</p></div>
+        <div class="pack"><h3>画像 月10枚</h3><p class="pr">30,000<small>円/月</small></p><span class="per">1枚 3,000円</span><p>バナー・SNS画像(1サイズ)・修正2回</p></div>
+        <div class="pack"><h3>画像 月20枚</h3><p class="pr">50,000<small>円/月</small></p><span class="per">1枚 2,500円</span><p>内容は月10枚と同じ</p></div>
+      </div>
+      <table class="tbl">
+        <caption>単品</caption>
+        <tr><th>ショート動画(60秒以内)</th><td>5,000円</td></tr>
+        <tr><th>縦型の広告動画(新規・30秒以内)</th><td>8,000円</td></tr>
+        <tr><th>広告動画の差し替え・サイズ違い</th><td>3,000円</td></tr>
+        <tr><th>長尺からの切り抜き(元60分 → ショート5本)</th><td>20,000円</td></tr>
+        <tr><th>YouTube長尺(〜15分・カット/テロップ)</th><td>12,000円〜</td></tr>
+        <tr><th>図解・解説動画(〜3分)</th><td>25,000円〜</td></tr>
+        <tr><th>チャンネルのオープニング(〜10秒)</th><td>10,000円〜</td></tr>
+        <tr><th>YouTubeサムネイル</th><td>2,000円</td></tr>
+        <tr><th>バナー(1サイズ)</th><td>3,500円</td></tr>
+        <tr><th>バナーのサイズ違い</th><td>1,000円/サイズ</td></tr>
+        <tr><th>フライヤー(A4片面)</th><td>15,000円</td></tr>
+        <tr><th>ロゴ案(3案)</th><td>20,000円〜</td></tr>
+        <tr><th>LP デザインのみ</th><td>30,000円〜</td></tr>
+        <tr><th>LP デザイン+コーディング</th><td>60,000円〜</td></tr>
+        <tr><th>HP(5ページまで・デザイン+コーディング)</th><td>100,000円〜</td></tr>
+      </table>
+      <div class="trial"><b>FIRST TRIAL</b><p>初回お試し:ショート1本 3,000円/バナー1枚 2,000円(1社1回)</p></div>
+    </div>
+
+    <div class="panel" id="p-d" role="tabpanel" aria-labelledby="t-d" hidden>
+      <p class="who">直接価格:企画案や台本の下書きなど、運用に必要な手間も含めた価格です。</p>
+      <div class="packs">
+        <div class="pack"><h3>SNSショート 月8本</h3><p class="pr">72,000<small>円/月</small></p><p>企画案(月1回)・台本の下書き・編集・修正2回。撮影と投稿はお客さま</p></div>
+        <div class="pack hl"><h3>SNSショート 月12本</h3><p class="pr">98,000<small>円/月</small></p><p>内容は月8本と同じ</p></div>
+        <div class="pack"><h3>SNS画像 月10枚</h3><p class="pr">40,000<small>円/月</small></p><p>投稿画像・カルーセル。テンプレートを作って見た目を統一</p></div>
+        <div class="pack"><h3>動画+画像セット</h3><p class="pr">100,000<small>円/月</small></p><p>ショート8本+画像8枚</p></div>
+      </div>
+      <table class="tbl">
+        <caption>単品</caption>
+        <tr><th>LP(1ページ・構成+デザイン+コーディング/文章と写真はご支給)</th><td>120,000円〜</td></tr>
+        <tr><th>HP(5ページまで)</th><td>180,000円〜</td></tr>
+        <tr><th>採用・紹介動画(1〜2分・素材支給)</th><td>40,000円〜</td></tr>
+        <tr><th>バナー(1サイズ)</th><td>5,000円</td></tr>
+      </table>
+    </div>
+
+    <ul class="rules">
+      <li>素材(動画・写真・ロゴ・BGM)はお客さまのご支給です。BGM・効果音は商用利用できるものだけを使います。</li>
+      <li>修正は各2回まで。3回目からは1回 1,000円(動画)/500円(画像)。作り直しになる大きな変更は別にお見積もりします。</li>
+      <li>お急ぎ(48時間以内)は +30%です。</li>
+      <li>月額パックは、前の月の終わりまでに本数を決めてください。使わなかった本数は翌月に1か月だけ持ち越せます。</li>
+      <li>お支払いは月末締め・翌月末払い(貴社の決まりに合わせます)。</li>
+      <li>撮影・現地での作業・ナレーション収録は対象外です(ご相談ください)。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="white" id="flow">
+  <div class="wrap">
+    <div class="sh"><p class="en">FLOW</p><h2>制作の流れ</h2><p>やりとりは基本チャット・メールです。必要な場合はオンラインでの打ち合わせにも対応します。</p></div>
+    <ol class="flow">
+      <li><b>ご依頼内容の共有</b><span>内容・素材・参考動画をお送りください</span></li>
+      <li><b>見積もり・納期のご連絡</b><span>原則1営業日以内にお返事します</span></li>
+      <li><b>1本目(ラフ)を提出</b><span>方向性をすり合わせます</span></li>
+      <li><b>制作・チェック</b><span>誤字・音量・はみ出し・尺・解像度を確認</span></li>
+      <li><b>納品・修正対応</b><span>修正の回数はプランごとに決まっています</span></li>
+    </ol>
+    <table class="vol">
+      <caption>月にお受けできる量の目安(素材支給の場合)</caption>
+      <tr><th>ショート動画(60秒以内・テロップ/BGM/効果音)</th><td>月30〜40本</td></tr>
+      <tr><th>YouTube長尺(10〜15分・カット/テロップ)</th><td>月6〜8本</td></tr>
+      <tr><th>バナー・SNS画像</th><td>月40〜60枚</td></tr>
+      <tr><th>LP(1ページ)</th><td>月1〜2本</td></tr>
+    </table>
+    <p class="small">同じ月に複数の種類が重なる場合は、合計で調整します。お急ぎ(24〜48時間)は事前にご相談ください。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sh"><p class="en">FAQ</p><h2>よくある質問</h2></div>
+    <details><summary>Premiere Proのプロジェクトファイルで納品できますか?</summary><p>いいえ。書き出した動画ファイル(MP4など)での納品です。画像はPSD形式(Photopea)でもお渡しできます。</p></details>
+    <details><summary>打ち合わせは必要ですか?</summary><p>基本はチャット・メールで進めます。必要な場合はオンラインでも対応します。</p></details>
+    <details><summary>AIを使っていますか?</summary><p>文字起こし・下書き・素案づくりに使い、仕上げと確認は人が行います。AIを使わない指定にも対応します。</p></details>
+    <details><summary>テストをお願いできますか?</summary><p>初回はショート1本3,000円・バナー1枚2,000円のお試しがあります(1社1回)。</p></details>
+    <details><summary>素材の権利はどうなりますか?</summary><p>素材はご支給のものを使い、BGM・効果音は商用利用できるものだけを使います。ご依頼の前に、素材の権利をお持ちかどうかを確認させてください。納品物の扱いはご契約内容に合わせます。</p></details>
+    <details><summary>秘密保持契約(NDA)は結べますか?</summary><p>ご相談ください。内容を確認したうえで対応します。</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">CONTACT</p>
+    <h2><span class="ib">まずは、</span><span class="ib">お気軽にご相談ください</span></h2>
+    <p class="addr">omcsa.studio@gmail.com</p>
+    <a class="btn p" href="mailto:omcsa.studio@gmail.com?subject=%E3%80%90OMC.SA%E3%80%91%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+    <div class="ask">
+      <h3>メールに書いていただきたいこと</h3>
+      <ul><li>会社名・ご担当者さま</li><li>ご依頼の内容(動画・画像・Web)</li><li>本数・枚数</li><li>ご希望の納期</li><li>素材の有無</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">OMC<b style="color:var(--acc)">.</b>SA</span><p>代表 澤田 昂佑/愛知県</p></div>
+    <p>※本ページの見本は自主制作です。店舗名・会社名・料金・日付などは架空のものです。人物の映像素材はPexels(商用利用可)を使用し、見本の写真の一部はAIで生成したイメージです。</p>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="画像の拡大表示"><button class="x" type="button">閉じる ×</button><img alt=""><p></p></dialog>
+
+<script>
+// autoplay muted videos only while visible
+const vids=document.querySelectorAll('video[data-auto]');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window && !reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+  vids.forEach(v=>io.observe(v));
+}
+// lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbp=lb.querySelector('p');
+document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=b.dataset.full;lbi.alt=i.alt;lbp.textContent=i.alt;lb.showModal()}));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()});
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length])}})});
+</script>
+</body>
+</html>
