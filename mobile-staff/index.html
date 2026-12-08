@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ブースリンク|携帯販促のお仕事・日当で選べる単発募集(制作見本)</title>
+<meta name="description" content="家電量販店・モール内の携帯コーナーでの販促スタッフ募集。キャッチャー・クローザーの今週の募集を日当・エリア・日程で探せます。(架空の会社の制作見本です)">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14161c;--sub:#5d6470;--mute:#8a909b;--line:#e7e9ee;--bg:#f3f4f7;--card:#fff;
+  --brand:#3b3ff2;--brand-d:#2b2fd0;--brand-soft:#eceeff;
+  --catch:#0a7fa3;--catch-soft:#e2f4fa;
+  --close:#4a35c9;--close-soft:#efeaff;
+  --hot:#d93a3f;--hot-soft:#fdecec;
+  --line-g:#05924a;--line-g-d:#047a3e;
+  --num:"Outfit","Noto Sans JP",sans-serif;
+  --r:16px;--gut:18px;--hd:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px)}
+body{font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.num{font-family:var(--num);font-feature-settings:"tnum";letter-spacing:-.01em}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* sample notice */
+.note{background:var(--ink);color:#fff;font-size:11px;text-align:center;padding:6px 12px;line-height:1.5}
+.note a{text-decoration:underline;margin-left:10px;opacity:.85}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.hd .in{height:var(--hd);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:.02em;line-height:1.1}
+.logo .mk{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.logo .mk svg{width:18px;height:18px}
+.logo small{display:block;font-size:10px;font-weight:500;color:var(--sub);letter-spacing:.04em;margin-top:2px}
+.hd nav ul{display:none;list-style:none;gap:22px;font-size:14px;font-weight:500;color:var(--sub)}
+.hd nav a:hover{color:var(--ink)}
+.btn-line-s{display:inline-flex;align-items:center;gap:6px;background:var(--line-g);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px;white-space:nowrap;transition:background .2s}
+.btn-line-s:hover{background:var(--line-g-d)}
+@media (min-width:960px){.hd nav ul{display:flex}}
+
+/* hero */
+.hero{background:#fff;padding:22px 0 26px;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;gap:22px}
+.upd{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:5px 12px 5px 9px;border-radius:99px}
+.upd i{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(59,63,242,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(59,63,242,0)}100%{box-shadow:0 0 0 0 rgba(59,63,242,0)}}
+.hero h1{font-size:clamp(27px,7.4vw,46px);font-weight:900;line-height:1.38;letter-spacing:-.01em;margin:14px 0 10px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9dcff 62%)}
+.hero .lead{color:var(--sub);font-size:14.5px;max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;max-width:520px}
+.facts li{list-style:none;background:var(--bg);border-radius:12px;padding:10px 8px 9px;text-align:center}
+.facts b{display:block;font-size:17px;font-weight:800;line-height:1.25}
+.facts span{display:block;font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:520px}
+.pick button{text-align:left;border-radius:14px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:2px;transition:transform .15s,box-shadow .2s;border:1.5px solid transparent}
+.pick button:active{transform:scale(.98)}
+.pick .c1{background:var(--catch-soft);color:var(--catch)}
+.pick .c2{background:var(--close-soft);color:var(--close)}
+.pick button:hover{border-color:currentColor}
+.pick b{font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+.pick small{font-size:12px;color:var(--ink);opacity:.75;font-weight:500}
+.pick .yen{font-family:var(--num);font-weight:700;font-size:13px;color:var(--ink);margin-top:4px}
+.hero .ph{display:none}
+@media (min-width:960px){
+  .hero{padding:48px 0 52px}
+  .hero .grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+  .hero .ph{display:block;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.3}
+  .hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+  .float{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.96);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(20,22,28,.18);font-size:12px;line-height:1.5}
+  .float b{font-family:var(--num);font-size:22px;font-weight:800;display:block}
+  .float .t{display:inline-block;font-size:11px;font-weight:700;color:var(--close);background:var(--close-soft);border-radius:6px;padding:1px 7px;margin-right:6px}
+}
+
+/* jobs */
+.jobs{padding:22px 0 40px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sh h2{font-size:21px;font-weight:900;line-height:1.35}
+.sh p{font-size:12px;color:var(--sub)}
+.count{font-size:13px;color:var(--sub);white-space:nowrap}
+.count b{font-family:var(--num);font-size:20px;color:var(--ink);font-weight:800;margin-right:2px}
+.fbar{position:sticky;top:var(--hd);z-index:30;background:rgba(243,244,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(var(--gut) * -1);padding:10px var(--gut) 10px}
+.frow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.frow::-webkit-scrollbar{display:none}
+.frow+.frow{margin-top:7px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:#c9cdd6}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.t[aria-pressed="true"]{background:var(--brand);border-color:var(--brand)}
+.sep{flex:none;width:1px;background:var(--line);margin:6px 2px}
+.sort{flex:none;position:relative}
+.sort select{appearance:none;-webkit-appearance:none;height:36px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 32px 0 14px;color:var(--ink);cursor:pointer}
+.sort svg{position:absolute;right:11px;top:10px;pointer-events:none}
+.list{display:grid;gap:12px;margin-top:6px}
+@media (min-width:720px){.list{grid-template-columns:1fr 1fr}}
+@media (min-width:1080px){.list{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:15px 16px 14px;text-align:left;width:100%;display:flex;flex-direction:column;gap:9px;transition:box-shadow .2s,transform .2s,border-color .2s;position:relative}
+.card:hover{box-shadow:0 8px 24px rgba(20,22,28,.08);border-color:#d6d9e0}
+.card:active{transform:scale(.99)}
+.card .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;line-height:1.6}
+.b.hot{background:var(--hot);color:#fff}
+.b.catch{background:var(--catch-soft);color:var(--catch)}
+.b.close{background:var(--close-soft);color:var(--close)}
+.b.new{background:var(--brand-soft);color:var(--brand)}
+.card .id{margin-left:auto;font-size:11px;color:var(--mute);font-family:var(--num);font-weight:600}
+.card .jt{display:block;font-size:15px;font-weight:700;line-height:1.5}
+.pay{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;line-height:1.1}
+.pay .num{font-size:27px;font-weight:800}
+.pay .u{font-size:13px;font-weight:700}
+.pay .x{font-size:11.5px;color:var(--sub);margin-left:4px}
+.meta{display:grid;gap:3px;font-size:13px;color:#2f343d}
+.meta>span{display:flex;align-items:center;gap:7px}
+.meta svg{color:var(--mute)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11.5px;color:var(--sub);background:var(--bg);border-radius:6px;padding:2px 8px;font-weight:500}
+.tag.ok{color:#0b7a4b;background:#e6f6ee}
+.card .more{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;font-size:13px;font-weight:700;color:var(--brand)}
+.card .more span:first-child{color:var(--sub);font-weight:500;font-size:12px}
+.empty{background:#fff;border-radius:var(--r);border:1px dashed #cfd3db;padding:30px 20px;text-align:center;font-size:14px;color:var(--sub)}
+.empty button{margin-top:12px;font-weight:700;color:var(--brand);text-decoration:underline}
+.jobs .foot{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.7}
+
+/* sections */
+.sec{padding:52px 0}
+.sec.w{background:#fff}
+.st{margin-bottom:22px}
+.st .k{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--brand)}
+.st h2{font-size:clamp(22px,5.6vw,32px);font-weight:900;line-height:1.4;margin-top:2px}
+.st p{color:var(--sub);font-size:14px;margin-top:8px;max-width:640px}
+@media (min-width:960px){.sec{padding:84px 0}.st{margin-bottom:34px}}
+
+/* roles */
+.roles{display:grid;gap:14px}
+@media (min-width:860px){.roles{grid-template-columns:1fr 1fr;gap:20px}}
+.role{background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.role .im{aspect-ratio:16/10;overflow:hidden}
+.role .im img{width:100%;height:100%;object-fit:cover}
+.role .bd{padding:18px 18px 20px}
+.role h3{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role h3 .b{font-size:12px}
+.role .one{font-size:14.5px;font-weight:700;margin:6px 0 10px}
+.role ul{list-style:none;display:grid;gap:6px;font-size:14px}
+.role li{display:flex;gap:8px;align-items:flex-start}
+.role li svg{margin-top:5px;color:var(--brand)}
+.role .fit{margin-top:14px;background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;color:var(--sub)}
+.role .fit b{color:var(--ink);display:block;font-size:12px;margin-bottom:2px}
+
+/* simulator */
+.sim{background:var(--ink);color:#fff;border-radius:24px;padding:22px 18px;display:grid;gap:20px}
+@media (min-width:860px){.sim{grid-template-columns:1fr 1fr;padding:36px;gap:40px;align-items:center}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.08);border-radius:12px;padding:4px;gap:4px}
+.seg button{border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:700;line-height:1.35;color:rgba(255,255,255,.75)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.sim label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:18px 0 8px}
+.sim label output{font-family:var(--num);font-size:18px}
+.sim input[type=range]{width:100%;accent-color:#9fa2ff;height:28px}
+.sim .rate{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:4px}
+.res{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px}
+.res small{font-size:12px;color:rgba(255,255,255,.7)}
+.res .big{white-space:nowrap;font-family:var(--num);font-weight:800;font-size:clamp(25px,7.6vw,44px);line-height:1.15;margin:4px 0 6px;letter-spacing:-.02em}
+.res .big span{font-size:.45em;font-family:"Noto Sans JP";font-weight:700;margin-left:2px}
+.res p{font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.7}
+.ups{display:grid;gap:10px;margin-top:16px}
+@media (min-width:860px){.ups{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}}
+.up{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.up b{display:flex;align-items:center;gap:8px;font-size:15px}
+.up b .n{font-family:var(--num);color:var(--brand);font-size:13px}
+.up p{font-size:13px;color:var(--sub);margin-top:4px}
+
+/* day flow */
+.flowimg{border-radius:20px;overflow:hidden;aspect-ratio:16/8;margin-bottom:22px}
+.flowimg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tl{list-style:none;position:relative;display:grid;gap:4px}
+.tl::before{content:"";position:absolute;left:60px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:50px 1fr;gap:26px;padding:10px 0}
+.tl time{font-family:var(--num);font-weight:700;font-size:15px;text-align:right;padding-top:1px}
+.tl .c{position:relative}
+.tl .c::before{content:"";position:absolute;left:-21px;top:8px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--brand)}
+.tl b{font-size:15px;display:block;line-height:1.5}
+.tl p{font-size:13px;color:var(--sub)}
+@media (min-width:960px){.flowgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.flowimg{aspect-ratio:4/3.4;margin:0}}
+
+/* steps */
+.steps{list-style:none;display:grid;gap:10px;counter-reset:s}
+@media (min-width:860px){.steps{grid-template-columns:repeat(5,1fr)}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;position:relative;counter-increment:s}
+.steps li::before{content:"STEP " counter(s);font-family:var(--num);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--brand)}
+.steps b{display:block;font-size:15.5px;margin:2px 0 4px}
+.steps p{font-size:13px;color:var(--sub)}
+.sheetbox{margin-top:16px;background:var(--brand-soft);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+@media (min-width:860px){.sheetbox{grid-template-columns:1fr 1fr;gap:24px;padding:22px 26px}}
+.sheetbox h3{font-size:14.5px;font-weight:900;margin-bottom:6px}
+.sheetbox ul{list-style:none;display:grid;gap:5px;font-size:13.5px}
+.sheetbox li{display:flex;gap:8px;align-items:flex-start}
+.sheetbox li svg{margin-top:5px;color:var(--brand)}
+
+/* b2b */
+.biz{background:#16181f;color:#fff}
+.biz .st .k{color:#a9abff}
+.biz .st p{color:rgba(255,255,255,.72)}
+.bgrid{display:grid;gap:12px}
+@media (min-width:860px){.bgrid{grid-template-columns:1fr 1fr;gap:18px}}
+.bc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px}
+.bc .k{font-size:12px;font-weight:700;color:#a9abff}
+.bc h3{font-size:18px;font-weight:900;margin:4px 0 10px}
+.bc ul{list-style:none;display:grid;gap:7px;font-size:14px;color:rgba(255,255,255,.86)}
+.bc li{display:flex;gap:9px;align-items:flex-start}
+.bc li svg{margin-top:5px;color:#a9abff}
+.need{margin-top:12px;border:1px dashed rgba(255,255,255,.22);border-radius:18px;padding:18px 20px;display:grid;gap:14px}
+@media (min-width:860px){.need{grid-template-columns:1.3fr 1fr;align-items:center}}
+.need h3{font-size:15px;font-weight:900;margin-bottom:8px}
+.need ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.need ol li{background:rgba(255,255,255,.08);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
+.need ol li span{font-family:var(--num);color:#a9abff;margin-right:6px}
+.need .bt{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:700;font-size:15px;padding:0 18px;transition:background .2s,color .2s}
+.btn.g{background:var(--line-g);color:#fff}.btn.g:hover{background:var(--line-g-d)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#e9eaef}
+.btn.o{border:1px solid rgba(255,255,255,.3);color:#fff}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand-d)}
+
+/* faq */
+.faq{display:grid;gap:8px;max-width:820px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px}
+.faq summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-weight:700;font-size:14.5px;position:relative;display:flex;gap:10px;line-height:1.55}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:var(--num);color:var(--brand);font-weight:800}
+.faq summary::after{content:"";position:absolute;right:18px;top:21px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:24px}
+.faq .a{padding:0 16px 16px 37px;font-size:14px;color:#3a404a}
+
+/* final cta */
+.end{background:var(--brand);color:#fff;border-radius:24px;padding:28px 20px;text-align:center}
+.end h2{font-size:clamp(21px,5.4vw,30px);font-weight:900;line-height:1.45}
+.end p{font-size:14px;opacity:.88;margin:8px 0 18px}
+.end .bt{display:grid;gap:8px;max-width:420px;margin:0 auto}
+
+footer{padding:30px 0 20px;font-size:12px;color:var(--sub);line-height:1.8}
+footer .co{font-weight:700;color:var(--ink);font-size:14px}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}
+footer dt{color:var(--mute)}
+footer .fk{margin-top:12px;font-size:11px;color:var(--mute)}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:8px}
+.bar .btn{min-height:50px}
+.bar .btn.ghost{background:var(--bg);color:var(--ink);font-size:14px;padding:0 16px}
+@media (min-width:960px){
+  body{padding-bottom:0}
+  .bar{left:auto;right:24px;bottom:24px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;grid-template-columns:auto}
+  .bar .ghost{display:none}
+  .bar .btn.g{box-shadow:0 10px 30px rgba(5,146,74,.35);border-radius:99px;padding:0 24px}
+}
+
+/* sheet */
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:90vh;max-height:90dvh;border-radius:22px 22px 0 0;background:#fff;color:var(--ink);overflow:hidden;display:none;flex-direction:column}
+dialog.sheet[open]{display:flex;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+dialog.sheet::backdrop{background:rgba(14,16,22,.5);animation:fd .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@keyframes fd{from{opacity:0}}
+@media (min-width:720px){dialog.sheet{margin:auto;max-width:560px;border-radius:22px;max-height:86vh}.sheet .grab{visibility:hidden}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:#d5d8de;margin:8px auto 0;flex:none}
+.sheet .sx{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.sheet .sc{overflow-y:auto;padding:14px 20px 18px;overscroll-behavior:contain}
+.sheet h3{font-size:18px;font-weight:900;line-height:1.5;margin:8px 0 8px;padding-right:30px}
+.sheet .pay .num{font-size:32px}
+.dl{margin-top:14px;border-top:1px solid var(--line)}
+.dl div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dl dt{color:var(--sub);font-size:12.5px;font-weight:700;padding-top:2px}
+.dl dd ul{padding-left:1.1em}
+.sheet .sf{flex:none;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;background:#fff}
+.sheet .hint{font-size:12px;color:var(--sub);text-align:center}
+.sheet .hint button{font-family:var(--num);font-weight:700;color:var(--brand);text-decoration:underline;margin-left:4px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="shop" viewBox="0 0 24 24"><path d="M4 9h16l-1 11H5L4 9z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></symbol>
+  <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.6 7.1-.3 1.1-1 2.2-1.6 2.9 2.6-.3 5.3-1.9 7-3.7 3-1.3 5-3.6 5-6.3 0-4-4-7.2-9-7.2z"/></symbol>
+</svg>
+
+<p class="note">※架空の会社の求人サイトです(自主制作の見本)<a href="../#web">← 見本の一覧へ</a></p>
+
+<header class="hd">
+  <div class="wrap in">
+    <a class="logo" href="#top" aria-label="ブースリンク トップへ">
+      <span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+      <span>ブースリンク<small>携帯販促のお仕事</small></span>
+    </a>
+    <nav aria-label="ページ内メニュー"><ul>
+      <li><a href="#jobs">募集一覧</a></li><li><a href="#work">仕事の内容</a></li><li><a href="#pay">日当の目安</a></li><li><a href="#day">1日の流れ</a></li><li><a href="#flow">応募の流れ</a></li><li><a href="#biz">会社様へ</a></li><li><a href="#faq">よくある質問</a></li>
+    </ul></nav>
+    <a class="btn-line-s js-line" href="#line"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>LINEで相談</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="upd"><i aria-hidden="true"></i><span>12/8(火) 更新・今週の募集 <span id="hcount">6</span>件</span></p>
+      <h1>携帯販促のお仕事、<br><em>日当で選んで</em>1日から。</h1>
+      <p class="lead">家電量販店やショッピングモールの携帯コーナーで、お客さんに声をかけたり、プランを案内したりするお仕事です。土日だけ・1日だけでもOK。</p>
+      <ul class="facts">
+        <li><b class="num">1.6〜3.5<small style="font-size:.7em">万円</small></b><span>日当(交通費込み)</span></li>
+        <li><b>1日から</b><span>土日だけでもOK</span></li>
+        <li><b>1都3県</b><span>東京・神奈川<br>埼玉・千葉</span></li>
+      </ul>
+      <div class="pick">
+        <button class="c1" type="button" data-pick="catch"><b>キャッチャー<svg class="i" aria-hidden="true"><use href="#chev"/></svg></b><small>声かけ・呼び込み<br>未経験OKあり</small><span class="yen">日当 1.6〜2.2万円</span></button>
+        <button class="c2" type="button" data-pick="close"><b>クローザー<svg class="i" aria-hidden="true"><use href="#chev"/></svg></b><small>ご説明〜ご契約<br>経験者向け</small><span class="yen">日当 2.4〜3.5万円</span></button>
+      </div>
+    </div>
+    <div class="ph">
+      <img src="images/closer.jpg" alt="家電量販店の携帯コーナーで、スタッフがタブレットを使ってお客さんに説明している様子" width="1400" height="1045">
+      <div class="float"><span class="t">クローザー</span>新着の募集<b class="num">30,000〜35,000円<small style="font-size:.5em;font-family:'Noto Sans JP'">/日</small></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs" aria-labelledby="jobs-h">
+  <div class="wrap">
+    <div class="sh"><div><h2 id="jobs-h">今週の募集</h2><p>カードを押すと、くわしい条件が見られます</p></div><p class="count" aria-live="polite"><b class="num" id="count">6</b>件</p></div>
+    <div class="fbar" role="group" aria-label="募集の絞り込み">
+      <div class="frow">
+        <button class="chip" type="button" data-f="role" data-v="all" aria-pressed="true">すべて</button>
+        <button class="chip" type="button" data-f="role" data-v="catch" aria-pressed="false">キャッチャー</button>
+        <button class="chip" type="button" data-f="role" data-v="close" aria-pressed="false">クローザー</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="chip t" type="button" data-t="beginner" aria-pressed="false">未経験OK</button>
+        <button class="chip t" type="button" data-t="single" aria-pressed="false">1日だけOK</button>
+        <button class="chip t" type="button" data-t="daypay" aria-pressed="false">日払い相談OK</button>
+      </div>
+      <div class="frow">
+        <button class="chip" type="button" data-f="area" data-v="all" aria-pressed="true">全エリア</button>
+        <button class="chip" type="button" data-f="area" data-v="東京" aria-pressed="false">東京</button>
+        <button class="chip" type="button" data-f="area" data-v="神奈川" aria-pressed="false">神奈川</button>
+        <button class="chip" type="button" data-f="area" data-v="埼玉" aria-pressed="false">埼玉</button>
+        <button class="chip" type="button" data-f="area" data-v="千葉" aria-pressed="false">千葉</button>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="sort"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">並べ替え</span>
+          <select id="sort"><option value="new">新着順</option><option value="pay">日当が高い順</option><option value="date">日程が近い順</option></select>
+          <svg class="i" aria-hidden="true"><use href="#down"/></svg></label>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="foot">※日当はすべて交通費込みの金額です。店舗名は、顔合わせのあとにお知らせします。<br>※掲載の募集・金額はすべて見本用の架空のものです。</p>
+  </div>
+</section>
+
+<section class="sec w" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="st"><p class="k">WORK</p><h2 id="work-h">どんなお仕事?</h2><p>お店の携帯コーナーで、新しいスマホやお得なプランを案内するお仕事です。役割は2つ。はじめての方は、キャッチャーからがおすすめです。</p></div>
+    <div class="roles">
+      <article class="role">
+        <div class="im"><img src="images/catcher.jpg" alt="ショッピングモールの通路で、スタッフが買い物中の二人に笑顔で声をかけている様子" loading="lazy" width="1400" height="1045"></div>
+        <div class="bd">
+          <h3>キャッチャー<span class="b catch">未経験OKあり</span></h3>
+          <p class="one">売り場で声をかけて、席まで案内する役</p>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>「スマホの料金、見直してみませんか?」と声をかける</li>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>興味がある人を、席(クローザー)まで案内する</li>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>チラシを渡す・アンケートをお願いする</li>
+          </ul>
+          <p class="fit"><b>こんな人に向いています</b>人と話すのが好き・明るくあいさつできる・立ち仕事が苦にならない</p>
+        </div>
+      </article>
+      <article class="role">
+        <div class="im"><img src="images/closer.jpg" alt="携帯コーナーのカウンターで、スタッフがタブレットでプランを説明している様子" loading="lazy" width="1400" height="1045"></div>
+        <div class="bd">
+          <h3>クローザー<span class="b close">経験者向け</span></h3>
+          <p class="one">席でじっくり説明して、ご契約までを担当する役</p>
+          <ul>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>今の使い方を聞いて、合うプランや機種を提案する</li>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>料金のちがいを、わかりやすく説明する</li>
+            <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>納得いただけたら、お申し込みの手続きを進める</li>
+          </ul>
+          <p class="fit"><b>こんな人に向いています</b>携帯販売やショップ店員の経験がある・数字の目標に向けて動ける</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pay" aria-labelledby="pay-h">
+  <div class="wrap">
+    <div class="st"><p class="k">PAY</p><h2 id="pay-h">日当の目安と、収入シミュレーター</h2><p>役割と、月に何日入るかを選ぶと、ひと月の目安がわかります。</p></div>
+    <div class="sim">
+      <div>
+        <div class="seg" role="group" aria-label="役割を選ぶ">
+          <button type="button" data-r="0" aria-pressed="true">キャッチャー<br>未経験</button>
+          <button type="button" data-r="1" aria-pressed="false">キャッチャー<br>経験あり</button>
+          <button type="button" data-r="2" aria-pressed="false">クローザー</button>
+        </div>
+        <label for="days">月に入る日数<output id="dout" class="num" for="days">8日</output></label>
+        <input type="range" id="days" min="1" max="20" value="8">
+        <p class="rate" id="rate">日当の目安:16,000〜19,000円(交通費込み)</p>
+      </div>
+      <div class="res" aria-live="polite">
+        <small>ひと月の収入の目安</small>
+        <p class="big" id="sum">128,000〜152,000<span>円</span></p>
+        <p>土日だけ(月8日)で計算した例です。金額は交通費込みの日当で計算した目安で、案件・日程・経験によって変わります。収入をお約束するものではありません。</p>
+      </div>
+    </div>
+    <div class="ups">
+      <div class="up"><b><span class="n">01</span>経験と実績</b><p>キャッチャーで経験を積むと、クローザーの募集にも応募できます。</p></div>
+      <div class="up"><b><span class="n">02</span>2日続けて入る</b><p>土日セットの募集は、単日より日当が高めのことが多いです。</p></div>
+      <div class="up"><b><span class="n">03</span>行けるエリアを広げる</b><p>行けるエリアが広いほど、選べる募集が増えます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="day" aria-labelledby="day-h">
+  <div class="wrap">
+    <div class="st"><p class="k">ONE DAY</p><h2 id="day-h">1日の流れ(10〜18時の例)</h2></div>
+    <div class="flowgrid">
+      <div class="flowimg"><img src="images/team.jpg" alt="開店前の携帯売り場で、リーダーを囲んで朝の打ち合わせをするスタッフたち" loading="lazy" width="1400" height="1045"></div>
+      <ol class="tl">
+        <li><time class="num">9:40</time><div class="c"><b>集合・朝の打ち合わせ</b><p>現場のリーダーと、今日の目標やお店のルールを確認します。</p></div></li>
+        <li><time class="num">10:00</time><div class="c"><b>開店・売り場の準備</b><p>のぼりやチラシ、タブレットを準備します。</p></div></li>
+        <li><time class="num">10:30</time><div class="c"><b>声かけ・ご案内</b><p>キャッチャーが声をかけ、クローザーが席でご説明します。</p></div></li>
+        <li><time class="num">13:00</time><div class="c"><b>休憩(60分)</b><p>交代で休憩します。お昼はフードコートなどで。</p></div></li>
+        <li><time class="num">14:00</time><div class="c"><b>午後の声かけ・ご案内</b><p>夕方は家族連れが増えて、いちばん忙しい時間です。</p></div></li>
+        <li><time class="num">17:45</time><div class="c"><b>片付け・報告</b><p>今日の件数をLINEで報告して、18時に終わりです。</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flow" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="st"><p class="k">FLOW</p><h2 id="flow-h">応募から当日まで</h2><p>やりとりはLINEで完結。面接ではなく、15分ほどの顔合わせだけです。</p></div>
+    <ol class="steps">
+      <li><b>LINEで応募</b><p>募集番号(例:A-1212)と、入れる日を送ってください。</p></li>
+      <li><b>プロフィールを送る</b><p>経験がある方はスキルシート、はじめての方はかんたんな自己紹介でOK。</p></li>
+      <li><b>顔合わせ(15分)</b><p>オンラインか電話で。お仕事の内容と条件をご説明します。</p></li>
+      <li><b>決定・集合のご案内</b><p>店舗名・集合時間・服装をLINEでお送りします。</p></li>
+      <li><b>当日・お支払い</b><p>終わったら件数を報告。日当は月末締め・翌月15日に振り込みます。</p></li>
+    </ol>
+    <div class="sheetbox">
+      <div><h3>経験者の方:スキルシートに書くこと</h3><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>直近で入った店舗(エリア・お店の種類)と時期</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>1日あたりの獲得件数などの実績</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>経験のある役割(キャッチャー/クローザー)</li>
+      </ul></div>
+      <div><h3>はじめての方:送ってほしいこと</h3><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>お名前・年代・行けるエリア</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>接客などのアルバイト経験(なくてもOK)</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>顔合わせができる日時</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec biz" id="biz" aria-labelledby="biz-h">
+  <div class="wrap">
+    <div class="st"><p class="k">FOR PARTNERS</p><h2 id="biz-h">人材・案件をお持ちの会社様へ</h2><p>協力会社様を随時募集しています。急な欠員の穴埋めや週末の増員など、人材・案件どちらのご相談もお気軽にどうぞ。</p></div>
+    <div class="bgrid">
+      <div class="bc"><p class="k">人材をお持ちの会社様</p><h3>週末ごとの案件をご案内します</h3><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>量販店・モール内の携帯コーナーの案件を、毎週LINEでご案内</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>キャッチャー・クローザーどちらも、1名から</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>12月以降の各週末も、継続して募集しています</li>
+      </ul></div>
+      <div class="bc"><p class="k">案件をお持ちの会社様</p><h3>欠員・増員にすぐ対応します</h3><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>経験者を中心に、スキルシート付きでご提案</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>キャッチャーとクローザーのセットでも手配できます</li>
+        <li><svg class="i" aria-hidden="true"><use href="#chk"/></svg>可能な限り、事前の顔合わせをお受けします</li>
+      </ul></div>
+    </div>
+    <div class="need">
+      <div><h3>ご提案のときにいただくもの</h3><ol>
+        <li><span>1</span>スキルシート</li><li><span>2</span>直近の稼働店舗と実績</li><li><span>3</span>顔合わせできる日時</li>
+      </ol></div>
+      <div class="bt"><a class="btn g js-line" href="#line"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>協力会社としてLINEで相談</a><a class="btn o js-line" href="#mail">メールで問い合わせる</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec w" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="st"><p class="k">FAQ</p><h2 id="faq-h">よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>携帯販売の経験がなくても大丈夫?</summary><p class="a">はい。キャッチャーには「未経験OK」の募集があります。はじめての日は経験者と同じ店舗に入り、声のかけ方から教われます。クローザーは経験のある方向けです。</p></details>
+      <details><summary>1日だけ・土日だけでも働けますか?</summary><p class="a">はい、単日の募集がたくさんあります。「2日間とも出られる方」が条件の募集は、カードと詳細にそう書いてあります。</p></details>
+      <details><summary>服装や持ち物は?</summary><p class="a">黒か紺の無地のポロシャツ(または白いシャツ)、黒っぽいパンツ、歩きやすい黒い靴が基本です。ユニフォームを貸してくれる店舗もあります。くわしくは募集ごとにお知らせします。</p></details>
+      <details><summary>件数の目標(ノルマ)はありますか?</summary><p class="a">募集によって「1日の目安件数」がある場合は、応募の前に詳細へ書いています。日当の条件はすべて顔合わせのときにご説明し、あとから変わることはありません。</p></details>
+      <details><summary>お給料はいつ、どうやってもらえますか?</summary><p class="a">月末締め・翌月15日に銀行振込です。「日払い相談OK」の募集は、相談のうえ稼働の翌営業日に振り込むこともできます。</p></details>
+      <details><summary>交通費は出ますか?</summary><p class="a">表示している日当は、交通費込みの金額です。行きやすいエリアを選んでご応募ください。</p></details>
+      <details><summary>雇用ですか?業務委託ですか?</summary><p class="a">業務委託(個人事業主としての参加)が基本です。確定申告が必要になる場合があります。不安な方は、顔合わせのときに遠慮なく聞いてください。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="end">
+      <h2>気になる募集があったら、<br>まずはLINEで気軽に。</h2>
+      <p>「話だけ聞きたい」「この日だけ入れる」でも大丈夫です。</p>
+      <div class="bt"><a class="btn w js-line" href="#line"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>LINEで応募・相談する</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="co">株式会社ブースリンク(架空)</p>
+    <dl><dt>事業内容</dt><dd>携帯電話の販売促進スタッフの手配・運営</dd><dt>エリア</dt><dd>東京・神奈川・埼玉・千葉</dd><dt>受付</dt><dd>LINE 9:00〜21:00(土日も受付)</dd></dl>
+    <p class="fk">※このページは、ホームページ制作の見本として作った架空の会社のサイトです。会社名・募集・金額・連絡先はすべて架空で、実在の企業・携帯会社とは関係ありません。写真はAIで作ったイメージです。実際のサイトでは、会社の所在地や、必要な事業の許可番号などをここに記載します。</p>
+  </div>
+</footer>
+
+<div class="bar"><a class="btn ghost" href="#jobs">募集を見る</a><a class="btn g js-line" href="#line"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>LINEで応募・相談</a></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="s-title">
+  <div class="grab" aria-hidden="true"></div>
+  <button class="sx" type="button" id="sclose" aria-label="閉じる"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button>
+  <div class="sc" id="sbody"></div>
+  <div class="sf"><a class="btn g js-line" href="#line" id="sapply"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>この募集にLINEで応募</a><p class="hint">応募のときは募集番号<button type="button" id="scopy"></button>を送ってください</p></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== 募集データ(ここを書きかえるだけで一覧が更新されます) =====
+   role: "catch"=キャッチャー / "close"=クローザー
+   dates: 日付(年-月-日)   min/max: 日当(円・交通費込み)
+   beginner: 未経験OK / daypay: 日払い相談OK / hot: 急募 / fresh: 新着 */
+var JOBS = [
+  {id:"A-1212", role:"close", hot:true, fresh:true, title:"量販店の携帯コーナーで、ご契約まで担当", place:"家電量販店", area:["埼玉","千葉","東京"], dates:["2026-12-12","2026-12-13"], time:["10:00〜18:00","11:00〜19:00"], min:30000, max:35000, people:"複数名", need:["携帯販売のクローザー経験がある方","1日だけの参加もOK"], goal:"", daypay:true},
+  {id:"A-1213", role:"catch", hot:true, fresh:true, title:"量販店の売り場で、声かけ・ご案内", place:"家電量販店", area:["東京","千葉"], dates:["2026-12-12","2026-12-13"], time:["10:00〜18:00","11:00〜19:00"], min:19000, max:22000, people:"複数名", need:["キャッチャーの経験がある方","12/12・13の2日間とも出られる方"], goal:"", both:true},
+  {id:"B-1219", role:"close", fresh:true, title:"モール内の携帯コーナーで、ご契約まで担当", place:"ショッピングモール", area:["神奈川"], dates:["2026-12-19"], time:["10:00〜18:00","11:00〜19:00"], min:24000, max:32000, people:"1名", need:["携帯販売のクローザー経験がある方"], goal:"1日の総販5件以上"},
+  {id:"B-1220", role:"catch", beginner:true, title:"モールの通路で、声かけ・チラシ配り", place:"ショッピングモール", area:["神奈川"], dates:["2026-12-19","2026-12-20"], time:["10:00〜18:00"], min:16000, max:19000, people:"2名", need:["未経験OK(初日は経験者と同じ店舗です)","1日だけの参加もOK"], goal:"", daypay:true},
+  {id:"C-1226", role:"catch", beginner:true, title:"量販店の携帯コーナーで、声かけ・ご案内", place:"家電量販店", area:["埼玉"], dates:["2026-12-26"], time:["11:00〜19:00"], min:16000, max:18000, people:"1名", need:["未経験OK","人と話すのが好きな方"], goal:""},
+  {id:"C-1227", role:"close", title:"駅近の量販店で、ご契約まで担当", place:"家電量販店", area:["東京"], dates:["2026-12-26","2026-12-27"], time:["10:00〜18:00"], min:28000, max:33000, people:"1名", need:["クローザー経験1年以上の方","2日間とも出られる方"], goal:"", both:true}
+];
+
+(function(){
+  var W = ["日","月","火","水","木","金","土"];
+  var ROLE = {catch:"キャッチャー", close:"クローザー"};
+  var state = {role:"all", area:"all", tags:{}, sort:"new"};
+  var $ = function(s){ return document.querySelector(s); };
+  var list = $("#list"), toast = $("#toast"), sheet = $("#sheet"), tt;
+
+  function d(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function md(s){ var x = d(s); return (x.getMonth()+1) + "/" + x.getDate() + "(" + W[x.getDay()] + ")"; }
+  function dates(j){ if (j.dates.length === 1) return md(j.dates[0]); var a = j.dates.map(md); return a[0] + "・" + a.slice(1).map(function(t){ return t.split("/")[1]; }).join("・"); }
+  function yen(n){ return n.toLocaleString("ja-JP"); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function ic(n){ return '<svg class="i" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
+  function tags(j){
+    var t = [];
+    if (j.beginner) t.push('<span class="tag ok">未経験OK</span>');
+    if (j.dates.length > 1 && !j.both) t.push('<span class="tag">1日だけOK</span>');
+    if (j.dates.length === 1) t.push('<span class="tag">単日</span>');
+    if (j.both) t.push('<span class="tag">2日間とも</span>');
+    if (j.daypay) t.push('<span class="tag ok">日払い相談OK</span>');
+    return t.join("");
+  }
+  function badges(j){
+    return (j.hot ? '<span class="b hot">急募</span>' : "") + '<span class="b ' + j.role + '">' + ROLE[j.role] + '</span>' + (j.fresh && !j.hot ? '<span class="b new">NEW</span>' : "");
+  }
+  function single(j){ return j.dates.length === 1 || !j.both; }
+  function pass(j){
+    if (state.role !== "all" && j.role !== state.role) return false;
+    if (state.area !== "all" && j.area.indexOf(state.area) < 0) return false;
+    if (state.tags.beginner && !j.beginner) return false;
+    if (state.tags.single && !single(j)) return false;
+    if (state.tags.daypay && !j.daypay) return false;
+    return true;
+  }
+  function render(){
+    var a = JOBS.filter(pass);
+    if (state.sort === "pay") a.sort(function(x, y){ return y.max - x.max || y.min - x.min; });
+    if (state.sort === "date") a.sort(function(x, y){ return d(x.dates[0]) - d(y.dates[0]); });
+    $("#count").textContent = a.length;
+    if (!a.length){ list.innerHTML = '<div class="empty">条件に合う募集が、いまはありません。<br>LINEで希望を送ってもらえれば、合う募集が出たときにお知らせします。<br><button type="button" id="reset">条件をリセット</button></div>'; $("#reset").onclick = reset; return; }
+    list.innerHTML = a.map(function(j){
+      return '<button class="card" type="button" data-id="' + j.id + '" aria-haspopup="dialog">' +
+        '<span class="top">' + badges(j) + '<span class="id">No.' + j.id + '</span></span>' +
+        '<span class="pay"><span class="num">' + yen(j.min) + '〜' + yen(j.max) + '</span><span class="u">円/日</span><span class="x">交通費込み</span></span>' +
+        '<span class="jt">' + esc(j.title) + '</span>' +
+        '<span class="meta"><span>' + ic("cal") + dates(j) + '</span>' +
+        '<span>' + ic("pin") + j.area.join("・") + '/' + esc(j.place) + '</span>' +
+        '<span>' + ic("clk") + j.time.join(" または ") + '</span></span>' +
+        '<span class="tags">' + tags(j) + '</span>' +
+        '<span class="more"><span>' + (j.goal ? "件数の目安:" + esc(j.goal) : "服装・支払いなどの条件") + '</span><span style="display:flex;align-items:center;gap:2px">詳しく見る' + ic("chev") + '</span></span>' +
+      '</button>';
+    }).join("");
+  }
+  function reset(){ state.role = "all"; state.area = "all"; state.tags = {}; syncChips(); render(); }
+  function syncChips(){
+    document.querySelectorAll("[data-f]").forEach(function(b){ b.setAttribute("aria-pressed", state[b.dataset.f] === b.dataset.v); });
+    document.querySelectorAll("[data-t]").forEach(function(b){ b.setAttribute("aria-pressed", !!state.tags[b.dataset.t]); });
+  }
+  document.querySelectorAll("[data-f]").forEach(function(b){ b.addEventListener("click", function(){ state[b.dataset.f] = b.dataset.v; syncChips(); render(); }); });
+  document.querySelectorAll("[data-t]").forEach(function(b){ b.addEventListener("click", function(){ state.tags[b.dataset.t] = !state.tags[b.dataset.t]; syncChips(); render(); }); });
+  $("#sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+  document.querySelectorAll("[data-pick]").forEach(function(b){ b.addEventListener("click", function(){ state.role = b.dataset.pick; syncChips(); render(); document.getElementById("jobs").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }); });
+
+  /* detail sheet */
+  function open(id){
+    var j = JOBS.filter(function(x){ return x.id === id; })[0]; if (!j) return;
+    var rows = [
+      ["日程", dates(j) + (j.both ? "<br><small>2日間とも出られる方</small>" : (j.dates.length > 1 ? "<br><small>1日だけの参加もOK</small>" : ""))],
+      ["時間", j.time.join("<br>") + "<br><small>休憩60分</small>"],
+      ["場所", j.area.join("・") + "の" + esc(j.place) + "<br><small>店舗名は顔合わせのあとにお知らせします</small>"],
+      ["お仕事", ROLE[j.role] + (j.role === "catch" ? "(声かけ・ご案内)" : "(ご説明〜ご契約)")],
+      ["応募の条件", "<ul>" + j.need.map(function(n){ return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>"],
+      j.goal ? ["件数の目安", esc(j.goal)] : null,
+      ["日当", yen(j.min) + "〜" + yen(j.max) + "円(交通費込み)<br><small>経験・実績によって決まります</small>"],
+      ["お支払い", j.daypay ? "月末締め・翌月15日振込<br><small>日払いの相談もできます</small>" : "月末締め・翌月15日振込"],
+      ["服装", "黒か紺の無地のポロシャツ、黒っぽいパンツ、黒い靴"],
+      ["募集人数", esc(j.people)]
+    ].filter(Boolean);
+    $("#sbody").innerHTML = '<div class="top" style="display:flex;gap:6px;flex-wrap:wrap">' + badges(j) + '</div>' +
+      '<h3 id="s-title">' + esc(j.title) + '</h3>' +
+      '<p class="pay"><span class="num">' + yen(j.min) + '〜' + yen(j.max) + '</span><span class="u">円/日</span><span class="x">交通費込み</span></p>' +
+      '<p class="tags" style="margin-top:10px">' + tags(j) + '</p>' +
+      '<dl class="dl">' + rows.map(function(r){ return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + '</dl>';
+    $("#scopy").textContent = j.id; $("#scopy").dataset.id = j.id;
+    $("#sbody").scrollTop = 0;
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+  }
+  list.addEventListener("click", function(e){ var c = e.target.closest(".card"); if (c) open(c.dataset.id); });
+  $("#sclose").addEventListener("click", function(){ sheet.close(); });
+  sheet.addEventListener("click", function(e){ if (e.target === sheet) sheet.close(); });
+  $("#scopy").addEventListener("click", function(){
+    var id = this.dataset.id;
+    if (navigator.clipboard) navigator.clipboard.writeText(id).then(function(){ say("募集番号「" + id + "」をコピーしました"); }, function(){ say("募集番号は「" + id + "」です"); });
+    else say("募集番号は「" + id + "」です");
+  });
+
+  /* dummy LINE / mail links (見本なので移動しない) */
+  function say(t){ toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 2400); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest(".js-line"); if (!a) return;
+    e.preventDefault();
+    say(a.getAttribute("href") === "#mail" ? "見本のため、メールは開きません" : "見本のため、LINEには移動しません(実際はここでLINEが開きます)");
+  });
+
+  /* simulator */
+  var R = [[16000,19000],[19000,22000],[24000,35000]], r = 0, days = $("#days");
+  function sim(){
+    var n = +days.value;
+    $("#dout").textContent = n + "日";
+    $("#rate").textContent = "日当の目安:" + yen(R[r][0]) + "〜" + yen(R[r][1]) + "円(交通費込み)";
+    $("#sum").innerHTML = yen(R[r][0] * n) + "〜" + yen(R[r][1] * n) + "<span>円</span>";
+    $("#sum").nextElementSibling.textContent = (n === 8 ? "土日だけ(月8日)で計算した例です。" : "月" + n + "日で計算した例です。") + "金額は交通費込みの日当で計算した目安で、案件・日程・経験によって変わります。収入をお約束するものではありません。";
+  }
+  document.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ r = +b.dataset.r; document.querySelectorAll("[data-r]").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); sim(); }); });
+  days.addEventListener("input", sim);
+
+  $("#hcount").textContent = JOBS.length;
+  render(); sim();
+})();
+</script>
+</body>
+</html>
