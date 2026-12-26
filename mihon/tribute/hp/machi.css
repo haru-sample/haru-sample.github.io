@@ -3,10 +3,11 @@ body{font-size:19px;line-height:1.85}
 .in{max-width:1080px;margin:0 auto;padding:0 20px}section{padding:68px 0}
 h2{font-size:31px;line-height:1.5}.lead{margin-top:12px;max-width:33em}
 .sub{font-size:16px;line-height:1.75;color:var(--usu)}
-.mihon{font-size:13px}.kiku{font-size:16px}
-.ita{background:var(--midori) var(--ita);color:#fff}.kiri{background:var(--kiri)}
+.mihon{font-size:13px;background:#fff0b5;color:#4b3a07}.kiku{font-size:16px}
+.ita{background:#fff}.kiri{background:var(--kiri)}
+header.ita{border-bottom:1px solid var(--sen)}footer.ita{background:#fff;border-top:3px solid var(--midori)}
 .atama{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;max-width:1080px;margin:0 auto;min-height:62px;gap:14px}
-.logo{font:500 26px/1.1 var(--mi);text-decoration:none}.logo small{display:block;font:400 13px/1.5 var(--ho)}
+.logo{font:500 26px/1.1 var(--mi);text-decoration:none;color:var(--midori);padding-left:44px;background:url("yane.svg") 0 50%/34px auto no-repeat}.logo small{display:block;color:var(--usu);font:400 13px/1.5 var(--ho)}
 .atama nav{display:flex;gap:18px;font-size:16px}.atama nav a{min-height:44px;display:flex;align-items:center}
 .den{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 14px;background:var(--renga);color:#fff;text-decoration:none;border-radius:6px;padding:14px 16px;line-height:1.3;text-align:left}
 .den:hover{background:#8a3725}.den svg{width:38px;height:38px;grid-row:1/3}.den b{font-size:17px}.den strong{font:500 31px/1.15 var(--mi);letter-spacing:.02em;white-space:nowrap}
@@ -18,11 +19,12 @@ footer{padding:44px 0 120px;font-size:16px}footer p{margin-top:12px}
 input[type=text],textarea{font-size:19px}label.f{font-weight:700;display:block}label.f input,label.f textarea{font-weight:400;margin-top:6px}
 .err{color:var(--renga);font-weight:700}
 /* 見本の時だけの物は、全部この黄色。本番では消す */
-.mo2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;padding:0 12px}.mo2 p{padding:3px 0}.mo2 a{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;color:#ffe48f}
+.mo2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;padding:0 12px}.mo2 p{padding:3px 0}.mo2 a{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;color:#33290a}
 .kae{display:table;background:#fff0b5;color:#4b3a07;font:700 14px/1.55 var(--ho);padding:5px 11px;border-left:5px solid #c79a16}
 .tsugi{background:#fff0b5;color:#33290a;border-top:5px solid #c79a16;padding:26px 20px 124px;text-align:center}.tsugi>div{max-width:480px;margin:0 auto}.tsugi p{font-size:15px;font-weight:700;color:#5f4a0a}.tsugi b{display:block;font:500 clamp(20px,5.9vw,24px)/1.5 var(--mi);margin:4px 0 14px}.tsugi .btn{width:100%;min-height:68px;padding:8px 6px;font-size:clamp(16px,4.9vw,20px);background:#33290a;border-color:#33290a;color:#fff}.tsugi .btn:hover{background:#000}.tsugi .mo{display:inline-flex;align-items:center;min-height:52px;margin-top:6px}
 footer:has(+.tsugi){padding-bottom:44px}
 /* 写真がどこに出るかの絵 */
 .doko2{display:grid;grid-template-columns:86px 26px minmax(0,1fr);align-items:center;gap:8px;max-width:330px}.doko2 .a{border:5px solid #fff;outline:2px solid var(--midori);background:#fff}.doko2 img{width:100%;aspect-ratio:1;object-fit:cover}.doko2 small{display:block;font-size:14px;line-height:1.4;text-align:center;font-weight:700;color:var(--sumi);padding-top:3px}.doko2 svg{width:26px;color:var(--renga)}
 .doko2 .b{border:2px solid var(--midori);background:#fff}.doko2 .b>span{display:block;background:var(--midori);color:#fff;font-size:13px;line-height:1.6;padding:1px 8px}.doko2 .b div{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:6px}.doko2 .b i{display:block;position:relative;font-style:normal}.doko2 .b i.n{outline:4px solid var(--renga);z-index:1}.doko2 .b i.n::after{content:"ここ";position:absolute;inset:auto 0 0;background:var(--renga);color:#fff;font:700 13px/1.5 var(--ho);text-align:center}
+@media(max-width:359px){.mihon{font-size:11px}.kae{font-size:12.5px;padding-inline:9px 7px}.den{gap:0 10px;padding-inline:10px}.den svg{width:30px}.den b{font-size:15px;white-space:nowrap}.den strong{font-size:27px}}
 @media(min-width:820px){.tsugi{padding-bottom:40px}section{padding:96px 0}h2{font-size:40px}.in,.atama{padding-inline:32px}.shita{display:none}footer{padding-bottom:50px}}
