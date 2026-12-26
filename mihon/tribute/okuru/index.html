@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no">
+<title>写真を送る|美容室トリビュート(ご提案用の見本)</title><meta name="description" content="ご提案用の見本です。お店の公式ページではありません。"><meta name="theme-color" content="#1d4a3c"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../hp/kihon.css"><link rel="stylesheet" href="../hp/machi.css"><style>
+main{max-width:560px;margin:0 auto;padding:22px 20px 60px}h1{font-size:30px;line-height:1.5}
+.ho{position:relative;margin-top:18px;background:var(--kiri);border:3px dashed var(--midori);min-height:210px;display:grid;place-items:center;text-align:center;cursor:pointer;font:500 26px/1.5 var(--mi);color:var(--midori);overflow:hidden}.ho svg{width:58px;margin:0 auto 6px}.ho input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.ho img{width:100%;max-height:330px;object-fit:cover}.ho:has(img){border-style:solid}.ho:has(:focus-visible){outline:3px solid #2a7fd4}
+.dai{width:100%;min-height:74px;font:500 27px/1.3 var(--mi);margin-top:20px}label.f{margin-top:20px;font-size:21px}textarea{min-height:90px}
+.txt{background:none;border:0;text-decoration:underline;min-height:48px;padding:0;color:var(--midori);font-size:16px}
+.tsuzuki{border-top:2px solid var(--sen);margin-top:34px;padding-top:18px}
+.ita2{border:2px solid var(--midori);background:#fff;margin-top:18px}.ita2 img{width:100%;aspect-ratio:4/3;object-fit:cover}.ita2 p{padding:16px 18px;white-space:pre-line;line-height:1.75}
+.koko{font-size:20px;font-weight:700;line-height:1.65;margin:8px 0 16px}.don{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:14px;line-height:1.4;text-align:center;margin-bottom:22px}.don li{border-top:6px solid var(--sen);padding-top:6px;color:var(--usu)}.don .z{border-color:var(--midori)}.don .i{border-color:var(--renga);color:var(--sumi);font-weight:700}.don small{display:block;font-size:13px}
+.done{display:grid;gap:12px;margin-top:20px}.ins{border:1px solid var(--sen);background:#fff}.ins div{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:700;font-size:16px}.ins div::before{content:"T";width:34px;height:34px;border-radius:50%;background:var(--midori);color:#fff;font:500 19px/34px var(--mi);text-align:center}.ins img{width:100%;aspect-ratio:1;object-fit:cover}.ins p{padding:12px 14px;font-size:16px;white-space:pre-line;line-height:1.7}
+</style></head><body>
+<div class="mihon mo2"><p>ご提案用の見本です。お店の公式ページではありません。</p><a href="../index.html">見本の入口へもどる</a></div>
+<header class="ita"><div class="atama"><span class="logo">Tribute<small>お店の人の画面</small></span><nav><a href="../hp/index.html#shiagari">お店のページ</a></nav></div></header><main id="m"></main>
+<script src="../hp/mise.js"></script><script>
+const $=s=>document.querySelector(s),E=M.esc,R='../hp/';let ph='',wo='';
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>';
+const don=i=>`<ol class="don" aria-label="今どこか">${[['お店','送る'],['こちら','文を整える'],['お店','「はい」'],['こちら','のせる']].map((x,k)=>`<li class="${k<i?'z':k==i?'i':''}"><small>${x[0]}</small>${x[1]}</li>`).join('')}</ol>`;
+const dk=i=>`<div class="doko2" aria-hidden="true"><div><div class="a"><img src="${E(M.img(i,R))}" alt=""></div><small>送る写真</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><div class="b"><span>新しいホームページ</span><div><i class="n"><img src="${E(M.img(i,R))}" alt=""></i><i><img src="${R}gazou/kami1.webp" alt=""></i></div></div></div>`;
+const bun=w=>{if(!/[。!?!?]$/.test(w))w+='。';return w+'\n\n気になる方は、お電話でどうぞ。今日・明日のご予約も受けています。\n059-333-1818'};
+const st=n=>{M.change(s=>{s.box.st=n});draw();scrollTo(0,0)};
+function draw(){const b=M.s.box;
+ if(!b){$('#m').innerHTML=`<h1>写真を送ってください</h1><p class="koko">ここから写真を送ると、新しいホームページのギャラリーに追加されます。</p>${dk(ph||'kami4')}<label class="ho">${ph?`<img src="${E(M.img(ph,R))}" alt="選んだ写真">`:`<span>${CAM}写真を選ぶ</span>`}<input type="file" accept="image/*" id="f" aria-label="写真を選ぶ"></label>${ph?'':'<button class="txt" id="ms">見本の絵を使う</button>'}
+ <label class="f">ひとこと<textarea id="w" maxlength="80" placeholder="例:毛先を5センチ切りました">${E(wo)}</textarea></label><p class="err" role="alert" id="er" hidden></p><button class="btn aka dai" id="ok">送る</button><p class="sub" style="margin-top:14px">お客さんに「のせてもいいですか」と聞いてから、送ってください。</p>`;
+  const er=t=>{$('#er').hidden=false;$('#er').textContent=t};
+  $('#f').onchange=async e=>{wo=$('#w').value;if(!e.target.files[0])return;try{ph=await M.small(e.target.files[0]);draw()}catch(x){er('この写真は開けませんでした。別の写真を選んでください。')}};
+  if($('#ms'))$('#ms').onclick=()=>{ph='kami4';wo=$('#w').value||'えりあしを短く、上に丸みをつけました';draw()};
+  $('#ok').onclick=()=>{wo=$('#w').value.trim();if(!ph)return er('写真を選んでください。');if(!wo)return er('ひとことを書いてください。短くて大丈夫です。');if(!M.change(s=>{s.box={img:ph,w:wo,st:1,tx:bun(wo)}})){M.change(s=>{s.box=null});return er('写真が大きすぎました。別の写真で試してください。')}ph=wo='';draw();scrollTo(0,0)};return}
+ if(b.st==1){$('#m').innerHTML=`${don(1)}<h1>届きました</h1><p style="margin-top:10px">あとは、こちらでします。文ができたら、お知らせします。</p><div class="ita2"><img src="${E(M.img(b.img,R))}" alt=""><p>${E(b.w)}</p></div><div class="tsuzuki"><p class="sub">見本なので、実際には送っていません。</p><button class="btn mid" style="width:100%;margin-top:10px" id="n">見本の続き:文ができた所を見る</button></div>`;$('#n').onclick=()=>st(2)}
+ if(b.st==2){$('#m').innerHTML=`${don(2)}<h1>これで、<br>のせていいですか</h1><div class="ita2"><img src="${E(M.img(b.img,R))}" alt=""><p>${E(b.tx)}</p></div><button class="btn aka dai" id="h">はい、のせてください</button><button class="btn" style="width:100%;margin-top:10px" id="na">直してほしい</button><div id="nb"></div><p class="sub" style="margin-top:14px">「はい」を押すまで、どこにも出ません。見本では、決まった形の文を付けています。本番は、こちらで読んで書きます。</p>`;
+  $('#h').onclick=()=>{for(const n of[12,7,4])if(M.change(s=>{s.posts.unshift({id:'p'+s.no++,img:b.img,w:b.w,d:M.today(),k:M.shu(b.w)});s.posts=s.posts.slice(0,n);s.box.st=3}))break;draw();scrollTo(0,0)};
+  $('#na').onclick=()=>{$('#nb').innerHTML='<label class="f">どう直しますか<textarea id="nw" placeholder="例:電話番号はいらない"></textarea></label><button class="btn mid" style="width:100%;margin-top:10px" id="ns">送る</button>';$('#nw').focus();$('#ns').onclick=()=>{if(!$('#nw').value.trim())return $('#nw').focus();$('#nb').innerHTML='<p class="ita2" style="padding:16px 18px"><b>分かりました。</b><br>直したら、もう一度お見せします。(見本はここまでです。「はい」で先へ進めます)</p>'}}}
+ if(b.st==3){$('#m').innerHTML=`${don(4)}<h1>のりました</h1><p style="margin-top:8px">ホームページの「きょうの仕上がり」と、写真のページの、両方に出ています。</p><div class="done"><a class="btn aka dai" style="margin:0" href="../hp/index.html#shiagari">ホームページで見る</a><a class="btn mid" href="../hp/shashin.html">写真のページで見る</a><button class="btn" id="mo">もう1枚送る</button></div><div class="tsuzuki"><h2 style="font-size:23px">インスタにも、同じ物を</h2><p class="sub" style="margin:6px 0 14px">やりたい時だけ。お店の人が始めるのを、横で手伝います。</p><div class="ins"><div>美容室トリビュート(見本)</div><img src="${E(M.img(b.img,R))}" alt=""><p>${E(b.tx)}</p></div></div>`;$('#mo').onclick=()=>{M.change(s=>{s.box=null});draw();scrollTo(0,0)}}}
+draw();
+</script></body></html>
