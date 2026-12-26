@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>専門家のYouTubeチャンネル整備|架空の見本</title>
+<style>
+@font-face{font-family:LS;src:url(fonts/ls-r.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:LS;src:url(fonts/ls-b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:LS;src:url(fonts/ls-e.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--ink:#10271F;--sub:#4A5C54;--pale:#ECF2EE;--line:#C9D5CD;--yel:#FFC61A;--red:#D62A1C;--grn:#0C7A55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:LS,"Hiragino Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.85;font-size:16px;line-break:strict;overflow-wrap:anywhere}
+img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:800;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(26px,3.05vw,43px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.9vw,36px)}
+h3{font-size:19px;font-weight:700}
+p{max-width:46em}
+h2 span{display:inline-block}
+p,dd,li,td,.col div,.cut{word-break:auto-phrase;text-wrap:pretty}
+section{padding:88px 0}
+.pale{background:var(--pale)}
+.lead{margin-top:14px;color:var(--sub)}
+.note{background:var(--ink);color:#fff;font-size:13px;line-height:1.6;padding:8px 0}
+.note p{max-width:none}.note .in{max-width:1248px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* 最初の画面:くらべる */
+.hero{padding:26px 0 72px}
+.hero .in{max-width:1248px}
+.hero .top{margin-bottom:26px}
+.pair{display:grid;grid-template-columns:.68fr 1fr;gap:28px;align-items:start}
+.pair h2{font-size:18px;line-height:1;display:inline-block;padding:11px 16px;margin-bottom:-1px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--pale)}
+.pair .aft h2{background:var(--yel);border-color:var(--yel)}
+.pair .scr{border:1px solid var(--line);border-radius:0 10px 10px 10px;overflow:hidden}
+.pair .aft .scr{border:3px solid var(--yel)}
+.sponly{display:none}
+.hero .top p{color:var(--sub);margin-top:8px}
+.cmp{--x:36%;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:1280/880}
+.cmp picture{position:absolute;inset:0}
+.cmp img{width:100%;height:100%;object-fit:cover}
+.cmp .bef{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--red);pointer-events:none}
+.cmp .bar span{position:absolute;top:58%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--red)}
+.cmp .bar span::before,.cmp .bar span::after{content:"";position:absolute;top:19px;border:7px solid transparent}
+.cmp .bar span::before{left:7px;border-right-color:#fff}
+.cmp .bar span::after{right:7px;border-left-color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.lab{position:absolute;bottom:0;font-weight:800;font-size:17px;line-height:1;padding:13px 18px;pointer-events:none}
+.lab.l{left:0;background:#fff;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.lab.r{right:0;background:var(--yel)}
+.how{font-size:14px;color:var(--sub);margin-top:12px}
+.four{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.four b{display:block;font-weight:700;font-size:17px;margin-bottom:4px}
+.four li{font-size:15px;line-height:1.75;color:var(--sub)}.four b{color:var(--ink)}
+
+/* サムネイル */
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sw{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;flex:none}
+.sw button{font:700 15px/1 LS,sans-serif;padding:14px 20px;border:0;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.sw button[aria-pressed=true]{background:var(--ink);color:#fff}
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.six div{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px}
+.six img{position:absolute;inset:0;height:100%}
+.six .b{opacity:0}
+.six.old .b{opacity:1}
+.small{display:grid;grid-template-columns:1fr auto auto;gap:56px;align-items:center;margin-top:64px}
+.small p{margin-top:10px;color:var(--sub)}
+.phone{width:236px}
+.phone h4{font-size:14px;margin-bottom:10px;line-height:1.4}
+.phone div{display:grid;grid-template-columns:repeat(2,112px);gap:12px}
+.phone img{border-radius:5px;border:1px solid rgba(16,39,31,.14)}
+
+/* 道順 */
+.way{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.lane{padding:26px;border-radius:12px}
+.lane h3{font-size:21px}
+.lane p{font-size:15px;line-height:1.75}
+.lane ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.lane li{font-size:14px;font-weight:700;line-height:1.6}
+.lane img{border-radius:6px;margin-bottom:8px;border:2px solid #fff}
+.first{grid-column:1/-1;background:var(--yel);display:grid;grid-template-columns:1fr 1.35fr;gap:32px;align-items:center}
+.first ol{margin:0}
+.r1{background:var(--red);color:#fff}.g1{background:var(--grn);color:#fff}
+.q{grid-column:1/-1;text-align:center;font-weight:800;font-size:20px;line-height:1.5;padding:22px 0 0}
+.q p{max-width:none}
+.stem{display:grid;grid-template-columns:1fr 1fr;font-size:16px;margin-top:8px}
+.stem span{display:block}
+.stem span::after{content:"";display:block;width:6px;height:22px;background:currentColor;margin:6px auto 0}
+.stem span:first-child{color:var(--red)}.stem span:last-child{color:var(--grn)}
+.goal{grid-column:1/-1;margin-top:20px;border:2px solid var(--ink);border-radius:12px;padding:18px 26px;font-weight:700}
+.goal p{max-width:none}
+
+/* 概要欄 */
+.two{display:grid;grid-template-columns:1fr 1.35fr;gap:32px;margin-top:36px;align-items:start}
+.desc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;font-size:15px;line-height:1.85;user-select:none;-webkit-user-select:none}
+.two h3{margin-bottom:12px}
+.desc .cut{border-top:2px dashed var(--red);margin:14px 0;padding-top:5px;font-size:13px;line-height:1.6;color:var(--red);font-weight:700}
+.desc p+p{margin-top:14px}
+mark{background:var(--yel);color:inherit;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.key{font-size:14px;color:var(--sub);margin-top:12px}
+
+/* 決まり */
+.rule{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;margin-top:36px;align-items:start}
+.fig{position:relative}
+.fig img{border-radius:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.rule dl{display:grid;gap:18px}
+.rule dt{font-weight:700;font-size:17px;line-height:1.5}
+.rule dd{font-size:15px;line-height:1.75;color:var(--sub)}
+.num{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;line-height:26px;text-align:center;margin-right:8px}
+.col{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-radius:12px;overflow:hidden}
+.col div{padding:24px 26px 26px;font-size:15px;line-height:1.7}
+.col b{display:block;font-weight:700;font-size:19px;margin-bottom:4px}
+.face{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center;margin-top:52px}
+.face p{margin-top:8px;color:var(--sub);font-size:15px}
+
+/* 届くもの */
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:15px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--sub);font-weight:700;border-bottom:2px solid var(--ink);padding-top:0}
+tbody th{font-weight:700;width:27%}
+td.day{white-space:nowrap;width:15%;font-weight:700}
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.pt p{font-size:15px;color:var(--sub);line-height:1.8;margin-top:4px}
+.end{background:var(--yel)}
+.end ul{margin:22px 0 0 1.2em;font-size:17px;font-weight:700;line-height:2}
+footer{padding:36px 0 48px;font-size:13px;line-height:1.85;color:var(--sub)}
+footer p{max-width:62em}footer p+p{margin-top:8px}
+
+@media(max-width:800px){
+ .in{padding:0 16px}
+ section{padding:60px 0}
+ .hero{padding:18px 0 52px}
+ .hero .top{margin-bottom:16px}
+ .pair{grid-template-columns:1fr 1fr;gap:10px}
+ .pair h2{font-size:14px;padding:9px 10px}
+ .sponly{display:block;margin-top:36px}
+ .sponly h3{margin-bottom:12px}
+ .hero .top p{font-size:14px;line-height:1.7}
+ .cmp{aspect-ratio:390/690}
+ .lab{font-size:14px;padding:10px 12px}
+ .four{grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:32px}
+ .four li{font-size:14px}
+ .six{grid-template-columns:1fr 1fr;gap:10px}
+ .small{grid-template-columns:1fr 1fr;gap:24px 16px;margin-top:44px}
+ .small>div:first-child{grid-column:1/-1}
+ .phone{width:auto}.phone div{grid-template-columns:minmax(0,112px)}
+ .way{grid-template-columns:1fr}
+ .first{grid-template-columns:1fr;gap:16px}
+ .lane{padding:20px 16px}
+ .lane ol{gap:12px}
+ .stem{grid-template-columns:1fr;margin-top:4px}
+ .stem span:last-child{display:none}
+ .r1 h3::before{content:none}
+ .g1{margin-top:44px;position:relative}
+ .g1::before{content:"いいえ、これから備える";position:absolute;left:0;right:0;top:-37px;text-align:center;font-weight:800;color:var(--grn);font-size:16px}
+ .two,.rule,.face{grid-template-columns:1fr;gap:28px}
+ .desc{padding:18px 16px;font-size:14px}
+ .col{grid-template-columns:1fr}
+ .col div{padding:18px 18px 20px}
+ .pt{grid-template-columns:1fr;gap:22px}
+ table,tbody,tr,th,td{display:block;width:auto!important}
+ thead{display:none}
+ tbody tr{border-bottom:1px solid var(--line);padding:16px 0}
+ tbody th,td{border:0;padding:0}
+ tbody th{font-size:17px;margin-bottom:2px}
+ td.day{margin-top:4px}
+ .goal{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="note"><div class="in"><p>架空の見本です。実在のチャンネル、税理士、動画ではありません。</p></div></div>
+
+<main>
+<section class="hero"><div class="in">
+  <div class="top">
+    <h1>専門家のチャンネルを、初めての人が迷わない形に整えます</h1>
+    <p>動画はそのまま。入口、サムネイル、見る順番、概要欄を、ひとつの決まりでそろえます。</p>
+  </div>
+  <div class="pair">
+    <div><h2>整える前</h2><div class="scr"><picture><source media="(max-width:800px)" srcset="img/sp_b.webp"><img src="img/pc_b.webp" draggable="false" alt="整える前のチャンネル画面。バナーがなく、見た目の違う動画が新しい順に並んでいる"></picture></div></div>
+    <div class="aft"><h2>整えた後</h2><div class="scr"><picture><source media="(max-width:800px)" srcset="img/sp_a.webp"><img src="img/pc_a.webp" draggable="false" alt="整えた後のチャンネル画面。バナー、最初に見る動画、状況別の3つの再生リストが並び、サムネイルの形がそろっている"></picture></div></div>
+  </div>
+  <ul class="four">
+    <li><b>バナー</b>だれの、何に答えるチャンネルかを一目で伝えます。</li>
+    <li><b>最初の1本</b>初めて来た人に見せる動画を、いちばん上に置きます。</li>
+    <li><b>再生リスト</b>投稿した順ではなく、見る人の状況で選べるようにします。</li>
+    <li><b>サムネイル</b>写真で目を止め、そろえた色と文字で、同じ先生の動画だと伝えます。</li>
+  </ul>
+  <div class="sponly"><h3>大きくして、重ねてくらべる</h3>
+  <div class="cmp" id="cmp">
+    <picture><source media="(max-width:800px)" srcset="img/sp_a.webp"><img src="img/pc_a.webp" draggable="false" alt="整えた後のチャンネル画面。バナー、最初に見る動画、状況別の3つの再生リストが並び、サムネイルの形がそろっている"></picture>
+    <picture class="bef"><source media="(max-width:800px)" srcset="img/sp_b.webp"><img src="img/pc_b.webp" draggable="false" alt="整える前のチャンネル画面。バナーがなく、見た目の違う動画が新しい順に並んでいる"></picture>
+    <span class="lab l">整える前</span><span class="lab r">整えた後</span>
+    <div class="bar"><span></span></div>
+    <input type="range" min="0" max="100" value="36" step="1" id="rng" aria-label="整える前と後の境目を動かす">
+  </div>
+  <p class="how">赤い線を左右に動かしてください。</p>
+  </div>
+</div></section>
+
+<section class="pale"><div class="in">
+  <div class="hdr">
+    <div><h2><span>写真は1枚ずつ。</span><span>見た目の決まりは、ひとつ</span></h2>
+    <p class="lead">変えるのは、写真と言葉と、分類の色。書体、文字の位置、光と影の付け方は6枚ともそろえています。</p></div>
+    <div class="sw" role="group" aria-label="サムネイルの切りかえ"><button type="button" aria-pressed="false" data-old="1">整える前</button><button type="button" aria-pressed="true" data-old="">整えた後</button></div>
+  </div>
+  <div class="six" id="six"></div>
+  <div class="small">
+    <div><h3>スマホの一覧と同じくらい小さくしても、読めるか</h3>
+    <p>一覧の中では、サムネイルは指2本ぶんほどの幅になります。主役の言葉をひとつ選び、いちばん大きく置くのはそのためです。</p></div>
+    <div class="phone"><h4>整える前</h4><div data-s="b"></div></div>
+    <div class="phone"><h4>整えた後</h4><div data-s="a"></div></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2><span>見る順番は、</span><span>その人の状況で分けます</span></h2>
+  <p class="lead">最初の2本は全員に共通。そのあとは、質問ひとつで見る動画が決まります。サムネイルの札と帯の色が、そのまま道しるべになります。</p>
+  <div class="way">
+    <div class="lane first">
+      <div><h3>はじめての方へ</h3><p>自分に関係がある話かどうかと、全体の流れをつかむ2本です。チャンネルの一番上に置きます。</p></div>
+      <ol><li><img src="img/a1.webp" draggable="false" alt="">1本目 うちは相続税がかかる?</li><li><img src="img/a2.webp" draggable="false" alt="">2本目 10か月でやること</li></ol>
+    </div>
+    <div class="q"><p>ご家族は、もう亡くなっていますか</p><div class="stem"><span>はい</span><span>いいえ、これから備える</span></div></div>
+    <div class="lane r1"><h3>亡くなったあとの手続き</h3><p>急ぐものから順に見られます。</p>
+      <ol><li><img src="img/a3.webp" draggable="false" alt="">1本目 家族の口座</li><li><img src="img/a4.webp" draggable="false" alt="">2本目 子ども名義の通帳</li></ol></div>
+    <div class="lane g1"><h3>元気なうちの準備</h3><p>家族で話すきっかけになる順です。</p>
+      <ol><li><img src="img/a5.webp" draggable="false" alt="">1本目 実家の分け方</li><li><img src="img/a6.webp" draggable="false" alt="">2本目 贈与の決まり</li></ol></div>
+    <div class="goal"><p>どちらの道も、最後の動画の終わりに相談の案内をひとつだけ置きます。</p></div>
+  </div>
+</div></section>
+
+<section class="pale"><div class="in">
+  <h2><span>概要欄は、</span><span>最初の2行で答えます</span></h2>
+  <p class="lead">概要欄は、はじめは数行しか表示されません。あいさつより先に、「この動画で何が分かるか」を書きます。</p>
+  <div class="two">
+    <div><h3>整える前</h3>
+      <div class="desc">
+        <p>ご視聴ありがとうございます。相続の段取り室です。<br>今回は相続税の基礎控除について解説しました。</p>
+        <div class="cut">ここから下は「もっと見る」を押さないと見えません</div>
+        <p>チャンネル登録と高評価をよろしくお願いします。</p>
+        <p>お問い合わせはホームページからお願いいたします。</p>
+        <p>#相続 #相続税 #基礎控除 #税理士 #節税 #遺産 #相続対策 #解説</p>
+      </div>
+    </div>
+    <div><h3>整えた後の型</h3>
+      <div class="desc">
+        <p><mark>相続税がかかるかどうかを、ご家族の人数と財産の合計で確かめる動画です。</mark><br>次に見る動画:<mark>申告まで10か月。やることを順番に</mark>(リンク)</p>
+        <div class="cut">ここから下は「もっと見る」を押すと見えます</div>
+        <p>目次<br><mark>0:00 この動画で分かること<br>0:40 数える人、数えない人<br>3:05 財産に入れるもの<br>6:20 計算してみる<br>7:30 次にやること</mark></p>
+        <p>状況から選ぶ<br>亡くなったあとの手続き(再生リスト)<br>元気なうちの準備(再生リスト)</p>
+        <p>相談のお申し込み<br>事務所のページ(リンク)</p>
+        <p>ご注意<br><mark>2026年12月</mark>時点の制度をもとにしています。個別の判断は、税理士または税務署にご相談ください。</p>
+        <p><mark>#相続税 #基礎控除</mark></p>
+      </div>
+      <p class="key"><mark>黄色</mark>の所だけ、動画ごとに書きかえます。ほかは毎回同じです。</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <h2>だれが作ってもそろう、デザインの決まり</h2>
+  <p class="lead">お渡しするPDFには、次のような決まりを書きます。編集の担当が代わっても、見た目をそろえられます。</p>
+  <div class="rule">
+    <div class="fig"><img src="img/a3.webp" draggable="false" alt="サムネイルの各部分に番号を付けた図">
+      <svg viewBox="0 0 1280 720" aria-hidden="true" font-family="LS,sans-serif" font-weight="800">
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"><rect x="34" y="130" width="648" height="572"/><rect x="694" y="26" width="560" height="590"/></g>
+        <rect x="1070" y="636" width="194" height="68" fill="#10271F"/><text x="1167" y="681" fill="#fff" font-size="32" text-anchor="middle">空ける</text>
+        <g font-size="36" text-anchor="middle"><g fill="#10271F"><circle cx="366" cy="77" r="31"/><circle cx="640" cy="130" r="31"/><circle cx="740" cy="58" r="31"/><circle cx="1070" cy="636" r="31"/></g><g fill="#fff"><text x="366" y="90">1</text><text x="640" y="143">2</text><text x="740" y="71">3</text><text x="1070" y="649">4</text></g></g>
+      </svg></div>
+    <dl>
+      <div><dt><span class="num">1</span>分類の札</dt><dd>左上に、分類の色の札。再生リストの名前を短くして入れます。</dd></div>
+      <div><dt><span class="num">2</span>言葉は3行まで</dt><dd>真ん中の行が主役。4文字までにして、上下の行の2倍より大きくします。下の行は分類の色の帯に入れます。</dd></div>
+      <div><dt><span class="num">3</span>写真はひとつの場面</dt><dd>人物か手元を右側に大きく。左は影を濃くして文字の場所を作り、手前の人や物を文字のはしに少し重ねて奥行きを出します。</dd></div>
+      <div><dt><span class="num">4</span>右下は空ける</dt><dd>動画の長さが表示される場所です。文字を置くと隠れます。</dd></div>
+    </dl>
+  </div>
+  <div class="col">
+    <div style="background:#FFC61A"><b>黄色</b>はじめての方へ。帯の文字は黒、主役の言葉は金色。</div>
+    <div style="background:#D62A1C;color:#fff"><b>赤</b>亡くなったあとの手続き。帯の文字も主役の言葉も白。</div>
+    <div style="background:#0C7A55;color:#fff"><b>緑</b>元気なうちの準備。帯の文字も主役の言葉も白。</div>
+  </div>
+  <div class="face">
+    <div class="fig"><img src="img/a2.webp" draggable="false" alt="先生の写真を入れる場所を点線で示した図"><svg viewBox="0 0 1280 720" aria-hidden="true" font-family="LS,sans-serif" font-weight="800"><rect x="748" y="16" width="516" height="604" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="16 11"/><rect x="838" y="592" width="336" height="66" rx="8" fill="#fff"/><text x="1006" y="637" font-size="36" fill="#10271F" text-anchor="middle">ここに先生の写真</text></svg></div>
+    <div><h3>人物は、先生の写真に入れかえます</h3><p>この見本の人物は、AIで作った架空の人です。実際のご依頼では、いただいた写真を点線の所に入れ、文字の位置は同じままにします。</p></div>
+  </div>
+</div></section>
+
+<section class="pale"><div class="in">
+  <h2>何が、何日目に、どの形で届くか</h2>
+  <p class="lead">公開中の動画が10本までの場合の目安です。必要な素材と権限がそろった日を1日目と数えます。</p>
+  <table>
+    <thead><tr><th>届くもの</th><th>中身と形</th><th>届く日</th></tr></thead>
+    <tbody>
+      <tr><th>今の状態と直す所の一覧</th><td>動画ごとに、直す所と残す所をまとめた表</td><td class="day">3日目</td></tr>
+      <tr><th>サムネイルの型</th><td>文字と写真を入れかえて使える型と、試しに作った2枚</td><td class="day">7日目</td></tr>
+      <tr><th>そろえたサムネイル</th><td>公開中の動画のぶん。1280×720の画像</td><td class="day">12日目</td></tr>
+      <tr><th>再生リストと概要欄の案</th><td>並べる順番、リストの名前と説明、動画ごとの文面。文書ファイル</td><td class="day">12日目</td></tr>
+      <tr><th>ホーム画面</th><td>バナー画像、チャンネルの説明文、並べ方。確認のあとチャンネルに反映</td><td class="day">17日目</td></tr>
+      <tr><th>デザインの決まり</th><td>色、文字、位置、公開前の確認表をまとめたPDF</td><td class="day">21日目</td></tr>
+    </tbody>
+  </table>
+  <div class="pt">
+    <div><h3>確認は2回</h3><p>7日目に型を、12日目に全部の案を見ていただきます。直しは、それぞれ2回まで含みます。</p></div>
+    <div><h3>パスワードは預かりません</h3><p>YouTubeの「権限」で招待していただきます。作業が終わったら、外してください。</p></div>
+    <div><h3>元に戻せます</h3><p>変える前のタイトル、概要欄、サムネイルを控えてから反映します。</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="in">
+  <h2>あなたのチャンネルなら、どこから直すか</h2>
+  <p style="margin-top:12px">次の3つを教えていただければ、先に手を付ける所をお伝えします。</p>
+  <ul><li>チャンネルのURL</li><li>いちばん見てほしい動画</li><li>見終わった人に、次にしてほしいこと</li></ul>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>制作:ハル。このページは、仕事の進め方をお見せするための架空の見本です。画面はYouTubeを参考に作った図で、YouTubeの公式なものではありません。登録者数や再生数は載せていません。整えることで再生数が増えるとお約束するものでもありません。</p>
+  <p>整えた後のサムネイルとバナーの写真は、AIで作ったものです。写っている人、家、通帳は実在しません。</p>
+  <p>画像と文章は、見るだけの見本です。保存や転載はご遠慮ください。</p>
+  <p>サムネイルの中の制度の話は、国税庁のページ(相続税の計算、申告と納税、贈与財産の加算)を2026年12月に確かめて書いています。贈与の加算は、3年から7年へ段階的に延びていく途中です。</p>
+</div></footer>
+
+<script>
+const N=['うちは相続税がかかる?','申告まで10か月でやること','家族の口座はいつ止まる?','子ども名義の通帳も相続税?','兄弟で実家をどう分ける?','贈与は7年さかのぼる?'];
+const six=document.getElementById('six');
+six.innerHTML=N.map((n,i)=>`<div><img src="img/a${i+1}.webp" draggable="false" alt="整えた後のサムネイル「${n}」"><img class="b" src="img/b${i+1}.webp" draggable="false" alt=""></div>`).join('');
+document.querySelectorAll('[data-s]').forEach(e=>e.innerHTML=[2,3,4,6].map(i=>`<img src="img/${e.dataset.s}${i}.webp" draggable="false" alt="">`).join(''));
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{six.classList.toggle('old',!!b.dataset.old);document.querySelectorAll('.sw button').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');let go=true;
+const set=v=>cmp.style.setProperty('--x',v+'%');
+rng.addEventListener('input',()=>{go=false;set(rng.value)});
+// 画面に入った時に1回だけ、前から後へ線が動く
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  set(88);
+  new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();let s;const f=t=>{if(!go)return;s??=t;const k=Math.min(1,(t-s)/1100);set(88-52*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.35}).observe(cmp);
+}
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,.cmp,.desc,svg'))e.preventDefault()});
+document.addEventListener('dragstart',e=>e.preventDefault());
+</script>
+</body>
+</html>
